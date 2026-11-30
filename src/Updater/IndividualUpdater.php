@@ -141,10 +141,9 @@ class IndividualUpdater extends BaseUpdater
 
         $package_names = [];
         foreach ($item->getData() as $data) {
-            if (empty($data->name) || !is_string($data->name)) {
-                continue;
+            if (!empty($data->name) && is_string($data->name)) {
+                $package_names[] = $data->name;
             }
-            $package_names[] = $data->name;
         }
         return $package_names;
     }

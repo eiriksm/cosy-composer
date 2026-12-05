@@ -642,7 +642,7 @@ class CosyComposer
             $this->log($this->getLastStdErr());
             throw new \Exception('There was an error trying to configure default branch');
         }
-        if ($this->execCommand(['git', 'fetch', 'origin', $default_branch])) {
+        if ($this->execCommand(['git', 'fetch', 'origin', $default_branch], true, 240)) {
             // We had a problem.
             $this->log($this->getLastStdOut());
             $this->log($this->getLastStdErr());

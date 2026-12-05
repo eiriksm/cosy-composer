@@ -16,6 +16,7 @@ use GuzzleHttp\Psr7\Request;
 use Http\Adapter\Guzzle7\Client as GuzzleClient;
 use League\Flysystem\FilesystemAdapter;
 use Psr\Http\Client\ClientInterface;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 use Violinist\AllowListHandler\AllowListHandler;
 use Violinist\ComposerLockData\ComposerLockData;
@@ -642,7 +643,27 @@ class CosyComposer
             $this->log($this->getLastStdErr());
             throw new \Exception('There was an error trying to configure default branch');
         }
-        if ($this->execCommand(['git', 'fetch', 'origin', $default_branch], true, 240)) {
+        // Use --progress and -v so git writes what it is doing to stderr even
+        // without a tty, and GIT_TRACE so we can see which subcommands it runs.
+        // Disable the terminal prompt so a credential prompt fails instead of
+        // hanging until the timeout.
+        $fetch_env = [
+            'GIT_TRACE' => '1',
+            'GIT_TERMINAL_PROMPT' => '0',
+        ];
+        try {
+            $fetch_result = $this->execCommand(['git', 'fetch', '-v', '--progress', 'origin', $default_branch], true, 240, $fetch_env);
+        } catch (ProcessTimedOutException $e) {
+            $this->log('Fetching the default branch timed out. Output up until the timeout follows.');
+            try {
+                $this->log('stdout: ' . $this->getLastStdOut());
+                $this->log('stderr: ' . $this->getLastStdErr());
+            } catch (\Throwable $output_exception) {
+                $this->log('Could not read the output of the command: ' . $output_exception->getMessage());
+            }
+            throw $e;
+        }
+        if ($fetch_result) {
             // We had a problem.
             $this->log($this->getLastStdOut());
             $this->log($this->getLastStdErr());

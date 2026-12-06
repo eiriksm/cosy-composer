@@ -3,6 +3,7 @@
 namespace eiriksm\CosyComposerTest\unit\Providers;
 
 use eiriksm\CosyComposer\Exceptions\PullRequestNotOpenException;
+use eiriksm\CosyComposer\Helpers;
 use eiriksm\CosyComposer\ProviderInterface;
 use eiriksm\CosyComposer\Providers\Gitlab;
 use Gitlab\Api\MergeRequests;
@@ -224,6 +225,276 @@ class GitlabProviderTest extends ProvidersTestBase
             ->willReturn([]);
         $provider = new Gitlab($mock_client);
         $this->assertNull($provider->getDefaultBaseTimestamp($slug, 'main'));
+    }
+
+    public function testAuthenticatePersonalAccessToken() : void
+    {
+        $mock_client = $this->getMockClient();
+        $mock_client->expects($this->once())
+            ->method('authenticate')
+            ->with('user-token', Client::AUTH_OAUTH_TOKEN);
+        $provider = $this->getGitlabProvider($mock_client);
+        $provider->authenticatePersonalAccessToken('user-token', null);
+    }
+
+    public function testPrsNamedSkipsClosedMergeRequestsAndReadsPackageFromCommit() : void
+    {
+        $slug = Slug::createFromUrl('http://gitlab.com/testUser/testRepo');
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->method('all')
+            ->willReturn([
+                [
+                    'state' => Gitlab::MERGE_REQUEST_STATE_OPENED,
+                    'source_branch' => 'psrlog100114',
+                    'target_branch' => 'master',
+                    'title' => 'Update psr/log from 1.0.0 to 1.1.4',
+                    'iid' => 1,
+                    'sha' => 'mr-sha',
+                ],
+                [
+                    'state' => 'merged',
+                    'source_branch' => 'psrlog100113',
+                    'target_branch' => 'master',
+                    'title' => 'Update psr/log from 1.0.0 to 1.1.3',
+                    'iid' => 2,
+                    'sha' => 'other-sha',
+                ],
+            ]);
+        $mock_repositories = $this->createMock(Repositories::class);
+        $mock_repositories->expects($this->once())
+            ->method('commits')
+            ->with('testUser/testRepo', [
+                'ref_name' => 'psrlog100114',
+            ])
+            ->willReturn([
+                [
+                    'id' => 'update-commit',
+                    'message' => sprintf("Update psr/log\n%s\nupdate_data:\n  package: psr/log", Helpers::getCommitMessageSeparator()),
+                ],
+                [
+                    'id' => 'base-commit',
+                ],
+            ]);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $mock_client->method('repositories')
+            ->willReturn($mock_repositories);
+        $prs_named = $this->getGitlabProvider($mock_client)->getPrsNamed($slug);
+        // The merged one is skipped.
+        $this->assertEquals(['psrlog100114'], array_keys($prs_named->getAllPrsNamed()));
+        $prs_for_package = $prs_named->getPrsFromPackage('psr/log');
+        $this->assertCount(1, $prs_for_package);
+        $this->assertEquals(1, $prs_for_package[0]['number']);
+        $this->assertEquals('base-commit', $prs_for_package[0]['base']['sha']);
+    }
+
+    public function testCreateForkIsNotSupported() : void
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Gitlab integration only support creating PRs as the authenticated user.');
+        $this->getGitlabProvider($this->getMockClient())->createFork('testUser', 'testRepo', 'forkUser');
+    }
+
+    /**
+     * @dataProvider assigneesProvider
+     *
+     * @param int[] $assignees
+     */
+    public function testCreatePullRequest(array $assignees, int $expected_updates) : void
+    {
+        $slug = Slug::createFromUrl('http://gitlab.com/testUser/testRepo');
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->expects($this->once())
+            ->method('create')
+            ->with('testUser/testRepo', 'psrlog100114', 'master', 'Update psr/log', [
+                'description' => 'The body',
+            ])
+            ->willReturn([
+                'iid' => 42,
+                'web_url' => 'https://gitlab.com/testUser/testRepo/-/merge_requests/42',
+            ]);
+        $mock_mrs->expects($this->exactly($expected_updates))
+            ->method('update')
+            ->with('testUser/testRepo', 42, [
+                'assignee_ids' => $assignees,
+            ]);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $data = $this->getGitlabProvider($mock_client)->createPullRequest($slug, [
+            'head' => 'psrlog100114',
+            'base' => 'master',
+            'title' => 'Update psr/log',
+            'body' => 'The body',
+            'assignees' => $assignees,
+        ]);
+        // The GitLab names are also set with the names we use for GitHub.
+        $this->assertEquals(42, $data['number']);
+        $this->assertEquals('https://gitlab.com/testUser/testRepo/-/merge_requests/42', $data['html_url']);
+    }
+
+    /**
+     * @return array<string, array{int[], int}>
+     */
+    public static function assigneesProvider() : array
+    {
+        return [
+            'without assignees' => [[], 0],
+            'with assignees' => [[7], 1],
+        ];
+    }
+
+    /**
+     * @dataProvider projectIdProvider
+     */
+    public function testGetProjectId(string $url, string $expected) : void
+    {
+        $this->assertEquals($expected, Gitlab::getProjectId($url));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function projectIdProvider() : array
+    {
+        return [
+            'with path' => ['https://gitlab.com/testUser/testRepo', 'testUser/testRepo'],
+            'without path' => ['https://gitlab.com', ''],
+        ];
+    }
+
+    public function testAddLabels() : void
+    {
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->expects($this->once())
+            ->method('update')
+            ->with('testUser/testRepo', 42, [
+                'labels' => 'dependencies,security',
+            ]);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $this->assertTrue($this->getGitlabProvider($mock_client)->addLabels([
+            'number' => 42,
+        ], Slug::createFromUrl('http://gitlab.com/testUser/testRepo'), ['dependencies', 'security']));
+    }
+
+    public function testAddLabelsReturnsFalseOnException() : void
+    {
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->method('update')
+            ->willThrowException(new \RuntimeException('API error'));
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $this->assertFalse($this->getGitlabProvider($mock_client)->addLabels([
+            'number' => 42,
+        ], Slug::createFromUrl('http://gitlab.com/testUser/testRepo'), ['dependencies']));
+    }
+
+    /**
+     * @dataProvider automergeMethodProvider
+     *
+     * @param array<string, bool> $expected_data
+     */
+    public function testAutomergeMergeMethod(string $merge_method, array $expected_data) : void
+    {
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->expects($this->once())
+            ->method('merge')
+            ->with('testUser/testRepo', 42, $expected_data)
+            ->willReturn([
+                'merge_when_pipeline_succeeds' => true,
+            ]);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $this->assertTrue($this->getGitlabProvider($mock_client)->enableAutomerge([
+            'number' => 42,
+        ], Slug::createFromUrl('http://gitlab.com/testUser/testRepo'), $merge_method));
+    }
+
+    /**
+     * @return array<string, array{string, array<string, bool>}>
+     */
+    public static function automergeMethodProvider() : array
+    {
+        return [
+            'merge' => [
+                ProviderInterface::MERGE_METHOD_MERGE,
+                [
+                    'merge_when_pipeline_succeeds' => true,
+                ],
+            ],
+            'squash' => [
+                ProviderInterface::MERGE_METHOD_SQUASH,
+                [
+                    'merge_when_pipeline_succeeds' => true,
+                    'squash' => true,
+                ],
+            ],
+        ];
+    }
+
+    public function testAutomergeRebaseIsNotSupported() : void
+    {
+        $mock_client = $this->getMockClient();
+        $mock_client->expects($this->never())
+            ->method('mergeRequests');
+        $this->assertFalse($this->getGitlabProvider($mock_client)->enableAutomerge([
+            'number' => 42,
+        ], Slug::createFromUrl('http://gitlab.com/testUser/testRepo'), ProviderInterface::MERGE_METHOD_REBASE));
+    }
+
+    public function testAutomergeUsesIidWhenNumberIsMissing() : void
+    {
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->expects($this->once())
+            ->method('merge')
+            ->with('testUser/testRepo', 42)
+            ->willReturn([
+                'merge_when_pipeline_succeeds' => true,
+            ]);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $this->assertTrue($this->getGitlabProvider($mock_client)->enableAutomerge([
+            'iid' => 42,
+        ], Slug::createFromUrl('http://gitlab.com/testUser/testRepo')));
+    }
+
+    public function testAutomergeRetriesWhenMergeFails() : void
+    {
+        $attempts = 0;
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->expects($this->exactly(2))
+            ->method('merge')
+            ->willReturnCallback(function () use (&$attempts) {
+                $attempts++;
+                if ($attempts === 1) {
+                    throw new \RuntimeException('The pipeline is not created yet');
+                }
+                return [
+                    'merge_when_pipeline_succeeds' => true,
+                ];
+            });
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $this->assertTrue($this->getGitlabProvider($mock_client)->enableAutomerge([
+            'number' => 42,
+        ], Slug::createFromUrl('http://gitlab.com/testUser/testRepo')));
+    }
+
+    /**
+     * The provider to test, which is SelfHostedGitlab in SelfHostedGitlabTest.
+     */
+    private function getGitlabProvider(object $client) : Gitlab
+    {
+        $provider = $this->getProvider($client);
+        self::assertInstanceOf(Gitlab::class, $provider);
+        return $provider;
     }
 
     public function getProvider(object $client) : ProviderInterface

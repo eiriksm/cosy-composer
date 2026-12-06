@@ -122,4 +122,53 @@ class IndividualUpdaterTest extends TestCase
             ],
         ];
     }
+
+    /**
+     * Only constraints we can reason about are used to update beyond them.
+     */
+    public function testGroupRequireBeyondConstraint() : void
+    {
+        $packages = [
+            // Needs to go beyond its constraint, so it keeps the operator.
+            'vendor/beyond' => ['^1.0', '2.0.0'],
+            // Starts with 0, which has no operator to keep.
+            'vendor/zero' => ['0.5.*', '1.0.0'],
+            // A dev constraint is left to the regular update path.
+            'vendor/dev' => ['dev-main', '2.0.0'],
+            // A constraint semver can not parse is left to the regular update
+            // path. Composer itself would also refuse it.
+            'vendor/invalid' => ['~>1.0', '2.0.0'],
+        ];
+        $rule = (object) [
+            'name' => 'Vendor',
+            'matchRules' => [
+                (object) [
+                    'type' => 'names',
+                    'values' => ['vendor/*'],
+                ],
+            ],
+        ];
+        $composer_json = (object) ['require' => (object) []];
+        $group = null;
+        foreach ($packages as $name => [$constraint, $latest]) {
+            $composer_json->require->{$name} = $constraint;
+            $data = (object) [
+                'name' => $name,
+                'version' => '1.0.0',
+                'latest' => $latest,
+            ];
+            if (!$group) {
+                $group = new GroupUpdateItem($rule, $data, new Config());
+                continue;
+            }
+            $group->addData($data);
+        }
+        $method = new \ReflectionMethod(IndividualUpdater::class, 'getGroupRequireBeyondConstraint');
+        $method->setAccessible(true);
+        $require = $method->invoke(new IndividualUpdater(), $group, $composer_json, array_keys($packages));
+        self::assertEquals([
+            'vendor/beyond' => '^2.0.0',
+            'vendor/zero' => '1.0.0',
+        ], $require);
+    }
 }

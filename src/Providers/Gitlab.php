@@ -265,13 +265,24 @@ class Gitlab implements ProviderInterface
             if ($retries > 20) {
                 return false;
             }
-            // Sleep for 40 ms with a linear backoff. Max sleep time will be 800
-            // ms. We want to keep it under 1 second because as it says in the
-            // PHP documentation:
-            // "Note: Values larger than 1000000 (i.e. sleeping for more than a
-            // second) may not be supported by the operating system. Use sleep()
-            // instead."
-            usleep($retries * (1000 * 40));
+            $this->waitBeforeRetry($retries);
         }
+    }
+
+    /**
+     * Wait before the next attempt to enable automerge.
+     *
+     * @param int $attempt
+     *   How many attempts have been made so far.
+     */
+    protected function waitBeforeRetry(int $attempt) : void
+    {
+        // Sleep for 40 ms with a linear backoff. Max sleep time will be 800
+        // ms. We want to keep it under 1 second because as it says in the
+        // PHP documentation:
+        // "Note: Values larger than 1000000 (i.e. sleeping for more than a
+        // second) may not be supported by the operating system. Use sleep()
+        // instead."
+        usleep($attempt * (1000 * 40));
     }
 }

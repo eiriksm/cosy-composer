@@ -171,4 +171,39 @@ class IndividualUpdaterTest extends TestCase
             'vendor/zero' => '1.0.0',
         ], $require);
     }
+
+    /**
+     * @dataProvider composerJsonSectionProvider
+     */
+    public function testComposerJsonSection(string $package_name, string $expected_section, string $expected_constraint) : void
+    {
+        $composer_json = (object) [
+            'require' => (object) [
+                'psr/log' => ' ^1.0 ',
+            ],
+            'require-dev' => (object) [
+                'phpunit/phpunit' => '^9.6',
+            ],
+        ];
+        $updater = new IndividualUpdater();
+        $get_require_section = new \ReflectionMethod($updater, 'getRequireSection');
+        $get_require_section->setAccessible(true);
+        $get_constraint = new \ReflectionMethod($updater, 'getConstraintFromComposerJson');
+        $get_constraint->setAccessible(true);
+        self::assertSame($expected_section, $get_require_section->invoke($updater, $composer_json, $package_name));
+        self::assertSame($expected_constraint, $get_constraint->invoke($updater, $composer_json, $package_name));
+    }
+
+    /**
+     * @return array<string, array{string, string, string}>
+     */
+    public static function composerJsonSectionProvider() : array
+    {
+        return [
+            // The constraint is trimmed.
+            'in require' => ['psr/log', 'require', '^1.0'],
+            'in require-dev' => ['phpunit/phpunit', 'require-dev', '^9.6'],
+            'not in composer.json' => ['vendor/missing', '', ''],
+        ];
+    }
 }

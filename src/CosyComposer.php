@@ -5,6 +5,7 @@ namespace eiriksm\CosyComposer;
 use eiriksm\CosyComposer\Exceptions\ChdirException;
 use eiriksm\CosyComposer\Exceptions\GitCloneException;
 use eiriksm\CosyComposer\Exceptions\OutsideProcessingHoursException;
+use eiriksm\CosyComposer\Exceptions\PullRequestNotOpenException;
 use eiriksm\CosyComposer\ListFilterer\DevDepsOnlyFilterer;
 use eiriksm\CosyComposer\ListFilterer\IndirectWithDirectFilterer;
 use eiriksm\CosyComposer\Providers\Bitbucket;
@@ -15,6 +16,7 @@ use GuzzleHttp\Psr7\Request;
 use Http\Adapter\Guzzle7\Client as GuzzleClient;
 use League\Flysystem\FilesystemAdapter;
 use Psr\Http\Client\ClientInterface;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 use Violinist\AllowListHandler\AllowListHandler;
 use Violinist\ComposerLockData\ComposerLockData;
@@ -25,6 +27,7 @@ use Github\Client;
 use Github\Exception\RuntimeException;
 use Github\Exception\ValidationFailedException;
 use League\Flysystem\Local\LocalFilesystemAdapter;
+use Psr\Log\LoggerAwareInterface;
 use Psr\Log\LoggerInterface;
 use Violinist\RepoAndTokenToCloneUrl\ToCloneUrl;
 use Violinist\Slug\Slug;
@@ -423,6 +426,8 @@ class CosyComposer
                         $this->getLogger()->log('error', new Message("Could not delete branch $branch_name after closing PR $pr_number"));
                     }
                 }
+            } catch (PullRequestNotOpenException $e) {
+                $this->getLogger()->log('info', new Message("Not closing PR $pr_number, since it is no longer open"));
             } catch (\Throwable $e) {
                 $msg = $e->getMessage();
                 $this->getLogger()->log('error', new Message("Caught an exception trying to close pr $pr_number. The message was '$msg'"));
@@ -478,6 +483,8 @@ class CosyComposer
                             $this->getLogger()->log('error', new Message("Could not delete branch $branch_name after closing PR $pr_number"));
                         }
                     }
+                } catch (PullRequestNotOpenException $e) {
+                    $this->getLogger()->log('info', new Message("Not closing PR $pr_number, since it is no longer open"));
                 } catch (\Throwable $e) {
                     $msg = $e->getMessage();
                     $this->getLogger()->log('error', new Message("Caught an exception trying to close pr $pr_number. The message was '$msg'"));
@@ -672,7 +679,27 @@ class CosyComposer
             $this->log($this->getLastStdErr());
             throw new \Exception('There was an error trying to configure default branch');
         }
-        if ($this->execCommand(['git', 'fetch', 'origin', $default_branch])) {
+        // Use --progress and -v so git writes what it is doing to stderr even
+        // without a tty, and GIT_TRACE so we can see which subcommands it runs.
+        // Disable the terminal prompt so a credential prompt fails instead of
+        // hanging until the timeout.
+        $fetch_env = [
+            'GIT_TRACE' => '1',
+            'GIT_TERMINAL_PROMPT' => '0',
+        ];
+        try {
+            $fetch_result = $this->execCommand(['git', 'fetch', '-v', '--progress', 'origin', $default_branch], true, 240, $fetch_env);
+        } catch (ProcessTimedOutException $e) {
+            $this->log('Fetching the default branch timed out. Output up until the timeout follows.');
+            try {
+                $this->log('stdout: ' . $this->getLastStdOut());
+                $this->log('stderr: ' . $this->getLastStdErr());
+            } catch (\Throwable $output_exception) {
+                $this->log('Could not read the output of the command: ' . $output_exception->getMessage());
+            }
+            throw $e;
+        }
+        if ($fetch_result) {
             // We had a problem.
             $this->log($this->getLastStdOut());
             $this->log($this->getLastStdErr());
@@ -1484,7 +1511,11 @@ class CosyComposer
         if (!$this->providerFactory instanceof ProviderFactory) {
             $this->setProviderFactory(new ProviderFactory());
         }
-        return $this->providerFactory->createFromHost($slug, $this->urlArray);
+        $client = $this->providerFactory->createFromHost($slug, $this->urlArray);
+        if ($client instanceof LoggerAwareInterface) {
+            $client->setLogger($this->getLogger());
+        }
+        return $client;
     }
 
     /**

@@ -7,6 +7,7 @@ use eiriksm\CosyComposer\Message;
 use eiriksm\CosyComposer\ProcessFactory;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
+use Symfony\Component\Process\Exception\ProcessTimedOutException;
 use Symfony\Component\Process\Process;
 
 class CommandExecuterTest extends TestCase
@@ -49,6 +50,42 @@ class CommandExecuterTest extends TestCase
         $this->assertEquals('STDOUT', $output['stdout']);
         $this->assertEquals('STDERR', $output['stderr']);
         $this->assertEquals(true, $called_correctly);
+    }
+
+    /**
+     * A process that times out is stopped, and the output so far is kept.
+     */
+    public function testExecuteCommandTimesOut(): void
+    {
+        $process_mock = $this->createMock(ProcessFactory::class);
+        $ce = new CommandExecuter($this->createMock(LoggerInterface::class), $process_mock);
+        $timed_out_process = new Process(['composer', 'update']);
+        $timed_out_process->setTimeout(240);
+        $timeout = new ProcessTimedOutException($timed_out_process, ProcessTimedOutException::TYPE_GENERAL);
+        $process = $this->createMock(Process::class);
+        $process->expects($this->once())
+            ->method('setTimeout')
+            ->with(240);
+        $process->method('run')
+            ->willThrowException($timeout);
+        $process->expects($this->once())
+            ->method('stop');
+        $process->method('getOutput')
+            ->willReturn('stdout until the timeout');
+        $process->method('getErrorOutput')
+            ->willReturn('stderr until the timeout');
+        $process_mock->method('getProcess')
+            ->willReturn($process);
+        try {
+            $ce->executeCommand(['composer', 'update'], false, 240);
+            $this->fail('Expected the command to time out');
+        } catch (ProcessTimedOutException $e) {
+            $this->assertSame($timeout, $e);
+        }
+        $this->assertEquals([
+            'stdout' => 'stdout until the timeout',
+            'stderr' => 'stderr until the timeout',
+        ], $ce->getLastOutput());
     }
 
     public function testSetIgnorePlatformRequirementsTrue(): void

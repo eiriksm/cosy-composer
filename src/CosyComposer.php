@@ -1160,7 +1160,14 @@ class CosyComposer
                 'Closing this update request because it is older than the configured maximum_update_request_age (%s). The affected dependencies will be eligible again after the configured cooldown.',
                 $config->getMaximumUpdateRequestAge()
             );
-            $this->getPrClient()->closePullRequestWithComment($this->slug, $pr['number'], $comment);
+            try {
+                $this->getPrClient()->closePullRequestWithComment($this->slug, $pr['number'], $comment);
+            } catch (PullRequestNotOpenException $e) {
+                // Merged or closed since we listed it. We cannot tell which, and a
+                // merged request must not start the expired request cooldown.
+                $this->log(sprintf('Not closing expired update request #%s, since it is no longer open', $pr['number']));
+                continue;
+            }
             $closed_at = (new \DateTimeImmutable('now'))->format(\DateTimeInterface::ATOM);
             $prs_named->markPrClosed($pr['number'], $closed_at);
             $this->log(sprintf(

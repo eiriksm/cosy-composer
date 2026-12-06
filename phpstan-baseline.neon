@@ -4391,32 +4391,12 @@ parameters:
 			path: test/integration/issues/Issue98Test.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ChangelogAttemptsTest\\:\\:testClonedPrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ChangelogAttemptsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ChangelogAttemptsTest\\:\\:testClonedPrivateEvenIfProjectGithub\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ChangelogAttemptsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ChangelogAttemptsTest\\:\\:testClonesForPublicPackage\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ChangelogAttemptsTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyComposerHelperUnitTest\\:\\:getComposerJsonVariations\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/CosyComposerHelperUnitTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyComposerHelperUnitTest\\:\\:getMyTempDir\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/CosyComposerHelperUnitTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyComposerHelperUnitTest\\:\\:testComposerNameWithMergePlugin\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/CosyComposerHelperUnitTest.php
 
@@ -4539,11 +4519,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyComposerUnitTest\\:\\:testshouldEnablePublicGithubWrapper\\(\\) has parameter \\$expected with no type specified\\.$#"
 			count: 1
 			path: test/unit/CosyComposerUnitTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyLoggerTest\\:\\:testMethods\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/CosyLoggerTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:branchNameProvider\\(\\) has no return type specified\\.$#"
@@ -4686,19 +4661,9 @@ parameters:
 			path: test/unit/LockDataComparerTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\LockDataComparerTest\\:\\:testLockData\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/LockDataComparerTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\LockDataComparerTest\\:\\:testLockData\\(\\) has parameter \\$expected_update_list with no type specified\\.$#"
 			count: 1
 			path: test/unit/LockDataComparerTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\MessageTest\\:\\:testMethods\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/MessageTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\NamedPrsTest\\:\\:testFromCommit\\(\\) has no return type specified\\.$#"
@@ -4731,27 +4696,7 @@ parameters:
 			path: test/unit/PrParamsTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProcessFactoryTest\\:\\:testCommandWithCwd\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ProcessFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProcessFactoryTest\\:\\:testGetEnv\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ProcessFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProcessFactoryTest\\:\\:testGetProcess\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ProcessFactoryTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProviderFactoryTest\\:\\:getHostAndClass\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ProviderFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProviderFactoryTest\\:\\:testCreateFromHost\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/ProviderFactoryTest.php
 
@@ -4867,36 +4812,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:runAuthenticate\\(\\) has parameter \\$method with no type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testAuthenticate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testAuthenticatePrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testAutomerge\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testBranches\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testDefaultBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testPrsNamed\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/Providers/ProvidersTestBase.php
 
@@ -5109,26 +5024,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\PublicGithubWrapperTest\\:\\:testUpdatePullRequestWrongStatusCode\\(\\) has parameter \\$mock_response with no type specified\\.$#"
 			count: 1
 			path: test/unit/Providers/PublicGithubWrapperTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\PullRequestsTest\\:\\:testPullrequestTitle\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/PullRequestsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\SecurityCheckerFactoryTest\\:\\:testCheckerSet\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/SecurityCheckerFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\SecurityCheckerFactoryTest\\:\\:testNoCheckerSet\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/SecurityCheckerFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\TokenChooserTest\\:\\:testTokenChooser\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/TokenChooserTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\TokenChooserTest\\:\\:testTokenChooser\\(\\) has parameter \\$check_url with no type specified\\.$#"

@@ -9,6 +9,7 @@ use Bitbucket\Client;
 use Bitbucket\Exception\ValidationFailedException;
 use Wa72\SimpleLogger\ArrayLogger;
 use eiriksm\CosyComposer\Exceptions\PullRequestNotOpenException;
+use eiriksm\CosyComposer\Helpers;
 use eiriksm\CosyComposer\ProviderInterface;
 use eiriksm\CosyComposer\Providers\Bitbucket;
 use eiriksm\CosyComposer\Providers\NamedPrs;
@@ -610,6 +611,223 @@ class BitbucketProviderTest extends ProvidersTestBase
                 str_repeat('x', 120),
                 false,
                 str_repeat('x', 120),
+            ],
+        ];
+    }
+
+    /**
+     * @dataProvider privateProvider
+     */
+    public function testRepoIsPrivate(bool $is_private) : void
+    {
+        $provider = $this->createBitbucketWithRepo([
+            'is_private' => $is_private,
+        ]);
+        $this->assertSame($is_private, $provider->repoIsPrivate($this->getSlug()));
+        // The repo is only fetched once.
+        $this->assertSame($is_private, $provider->repoIsPrivate($this->getSlug()));
+    }
+
+    /**
+     * @return array<string, array{bool}>
+     */
+    public static function privateProvider() : array
+    {
+        return [
+            'private' => [true],
+            'public' => [false],
+        ];
+    }
+
+    public function testDefaultBranchMissing() : void
+    {
+        $provider = $this->createBitbucketWithRepo([
+            'is_private' => true,
+        ]);
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('No default branch found');
+        $provider->getDefaultBranch($this->getSlug());
+    }
+
+    public function testDefaultBase() : void
+    {
+        $provider = $this->createBitbucketWithBranches([
+            [
+                'name' => 'develop',
+                'target' => [
+                    'hash' => '0000000000000000000000000000000000000000',
+                ],
+            ],
+            [
+                'name' => 'master',
+                'target' => [
+                    'hash' => 'abcdef1234567890abcdef1234567890abcdef12',
+                ],
+            ],
+        ]);
+        // Bitbucket only gives us 12 characters of the hash in other places,
+        // so the default base is shortened to match.
+        $this->assertEquals('abcdef123456', $provider->getDefaultBase($this->getSlug(), 'master'));
+    }
+
+    public function testPrsNamedSkipsPrsThatAreNotOpen() : void
+    {
+        $prs_named = $this->getPrsNamedFromPrs([
+            $this->createPr(1, 'psrlog100114', Bitbucket::MERGE_REQUEST_STATE_OPEN, 'open-commit'),
+            $this->createPr(2, 'psrlog100113', 'DECLINED', 'declined-commit'),
+        ], [
+            'open-commit' => sprintf("Update psr/log\n%s\nupdate_data:\n  package: psr/log", Helpers::getCommitMessageSeparator()),
+        ]);
+        $this->assertEquals(['psrlog100114'], array_keys($prs_named->getAllPrsNamed()));
+        $this->assertEquals(['psr/log'], $prs_named->getKnownPackageNames());
+    }
+
+    public function testPrsNamedKeepsPrWhenCommitCanNotBeRead() : void
+    {
+        $prs_named = $this->getPrsNamedFromPrs([
+            $this->createPr(1, 'psrlog100114', Bitbucket::MERGE_REQUEST_STATE_OPEN, 'missing-commit'),
+        ], [
+            'missing-commit' => new \RuntimeException('Not found', 404),
+        ]);
+        $this->assertEquals(['psrlog100114'], array_keys($prs_named->getAllPrsNamed()));
+        $this->assertEquals([], $prs_named->getKnownPackageNames());
+    }
+
+    public function testPrsNamedUsesDestinationWhenSourceCommitIsMissing() : void
+    {
+        $prs_named = $this->getPrsNamedFromPrs([
+            $this->createPr(1, 'psrlog100114', Bitbucket::MERGE_REQUEST_STATE_OPEN, ''),
+        ], [
+            '' => new \RuntimeException('Not found', 404),
+        ]);
+        $this->assertEquals(self::DESTINATION_HASH, $prs_named->getAllPrsNamed()['psrlog100114']['base']['sha']);
+    }
+
+    public function testCreateForkIsNotSupported() : void
+    {
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Bitbucket integration only support creating PRs as the authenticated user.');
+        (new Bitbucket($this->getMockClient()))->createFork('testUser', 'testRepo', 'forkUser');
+    }
+
+    public function testCreateReviewersSkipsReviewersWithoutUuid() : void
+    {
+        $this->assertEquals([
+            ['username' => 'someone'],
+        ], Bitbucket::createReviewers([
+            ['nickname' => 'no-uuid'],
+        ], ['someone']));
+    }
+
+    public function testAddLabelsIsNotSupported() : void
+    {
+        $mock_client = $this->getMockClient();
+        $mock_client->expects($this->never())
+            ->method('repositories');
+        $provider = new Bitbucket($mock_client);
+        $this->assertFalse($provider->addLabels([
+            'number' => 42,
+        ], $this->getSlug(), ['dependencies']));
+    }
+
+    /**
+     * A Bitbucket provider where the repo api returns the given data, once.
+     *
+     * @param array<string, mixed> $repo_data
+     */
+    private function createBitbucketWithRepo(array $repo_data) : Bitbucket
+    {
+        $mock_workspaces = $this->createMock(Workspaces::class);
+        $mock_workspaces->expects($this->once())
+            ->method('show')
+            ->with('testRepo')
+            ->willReturn($repo_data);
+        $mock_repositories = $this->createMock(Repositories::class);
+        $mock_repositories->method('workspaces')
+            ->with('testUser')
+            ->willReturn($mock_workspaces);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('repositories')
+            ->willReturn($mock_repositories);
+        return new Bitbucket($mock_client);
+    }
+
+    /**
+     * Get the named PRs from the given PRs.
+     *
+     * @param list<array<string, mixed>> $prs
+     * @param array<string, string|\Throwable> $commits
+     *   The commit message for each source commit hash, or what to throw when
+     *   it is fetched.
+     */
+    private function getPrsNamedFromPrs(array $prs, array $commits) : NamedPrs
+    {
+        $mock_prs_api = $this->createMock(Workspaces\PullRequests::class);
+        $mock_prs_api->method('list')
+            ->willReturn([
+                'values' => $prs,
+            ]);
+        $mock_commit = $this->createMock(Workspaces\Commit::class);
+        $mock_commit->method('show')
+            ->willReturnCallback(function (string $hash) use ($commits) {
+                if ($commits[$hash] instanceof \Throwable) {
+                    throw $commits[$hash];
+                }
+                return [
+                    'message' => $commits[$hash],
+                ];
+            });
+        $mock_merge_bases = $this->createMock(Workspaces\MergeBases::class);
+        $mock_merge_bases->method('show')
+            ->willReturn([]);
+        $mock_workspaces = $this->createMock(Workspaces::class);
+        $mock_workspaces->method('pullRequests')
+            ->willReturn($mock_prs_api);
+        $mock_workspaces->method('commit')
+            ->willReturn($mock_commit);
+        $mock_workspaces->method('mergeBases')
+            ->willReturn($mock_merge_bases);
+        $mock_repositories = $this->createMock(Repositories::class);
+        $mock_repositories->method('workspaces')
+            ->willReturn($mock_workspaces);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('repositories')
+            ->willReturn($mock_repositories);
+        $this->configureLastResponse($mock_client);
+        return (new Bitbucket($mock_client))->getPrsNamed($this->getSlug());
+    }
+
+    /**
+     * A pull request, in the shape the Bitbucket api returns it.
+     *
+     * @return array<string, mixed>
+     */
+    private function createPr(int $id, string $branch, string $state, string $source_hash) : array
+    {
+        return [
+            'id' => $id,
+            'title' => 'Update psr/log',
+            'state' => $state,
+            'links' => [
+                'html' => [
+                    'href' => "https://bitbucket.org/testUser/testRepo/pull-requests/$id",
+                ],
+            ],
+            'destination' => [
+                'commit' => [
+                    'hash' => self::DESTINATION_HASH,
+                ],
+                'branch' => [
+                    'name' => 'master',
+                ],
+            ],
+            'source' => [
+                'commit' => [
+                    'hash' => $source_hash,
+                ],
+                'branch' => [
+                    'name' => $branch,
+                ],
             ],
         ];
     }

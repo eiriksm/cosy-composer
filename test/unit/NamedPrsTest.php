@@ -49,4 +49,18 @@ update_data:
         self::assertContains('psr/log', $known);
         self::assertContains('psr/cache', $known);
     }
+
+    public function testFromCommitWithInvalidYaml() : void
+    {
+        $commit_message = 'Update psr/log
+
+------
+update_data: [this is not valid yaml';
+        $named_prs = new NamedPrs();
+        $named_prs->addFromCommit($commit_message, [
+            'number' => 123,
+        ]);
+        self::assertEquals([], $named_prs->getKnownPackageNames());
+        self::assertEquals([], $named_prs->getPrsFromPackage('psr/log'));
+    }
 }

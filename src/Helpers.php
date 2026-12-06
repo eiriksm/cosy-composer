@@ -184,7 +184,7 @@ class Helpers
         return false;
     }
 
-    public static function handleAutoMerge(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false)
+    public static function handleAutoMerge(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false) : void
     {
         if ($config->shouldAutoMerge($security_update)) {
             $logger->log('info', 'Config indicated automerge should be enabled, Trying to enable automerge');
@@ -212,7 +212,7 @@ class Helpers
         return false;
     }
 
-    public static function handleLabels(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false)
+    public static function handleLabels(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false) : void
     {
         $labels = $config->getLabels();
         if ($security_update) {

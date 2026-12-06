@@ -144,7 +144,7 @@ class CosyComposer
     /**
      * @param array $tokens
      */
-    public function setTokens(array $tokens)
+    public function setTokens(array $tokens) : void
     {
         $this->tokens = $tokens;
     }
@@ -160,7 +160,7 @@ class CosyComposer
     /**
      * @param string $tokenUrl
      */
-    public function setTokenUrl($tokenUrl)
+    public function setTokenUrl($tokenUrl) : void
     {
         $this->tokenUrl = $tokenUrl;
     }
@@ -168,7 +168,7 @@ class CosyComposer
     /**
      * @param \Violinist\ProjectData\ProjectData|null $project
      */
-    public function setProject($project)
+    public function setProject($project) : void
     {
         $this->project = $project;
     }
@@ -187,7 +187,7 @@ class CosyComposer
     /**
      * @param LoggerInterface $logger
      */
-    public function setLogger(LoggerInterface $logger)
+    public function setLogger(LoggerInterface $logger) : void
     {
         $this->logger = $logger;
     }
@@ -216,7 +216,7 @@ class CosyComposer
     /**
      * @param \eiriksm\CosyComposer\CommandExecuter $executer
      */
-    public function setExecuter($executer)
+    public function setExecuter($executer) : void
     {
         $this->executer = $executer;
     }
@@ -224,7 +224,7 @@ class CosyComposer
     /**
      * @param ProviderFactory $providerFactory
      */
-    public function setProviderFactory(ProviderFactory $providerFactory)
+    public function setProviderFactory(ProviderFactory $providerFactory) : void
     {
         $this->providerFactory = $providerFactory;
     }
@@ -242,7 +242,7 @@ class CosyComposer
         $this->checkerFactory = new SecurityCheckerFactory();
     }
 
-    public function setUrl($url = null)
+    public function setUrl($url = null) : void
     {
         if (!empty($url)) {
             $url = Helpers::stripGitSuffix($url);
@@ -273,7 +273,7 @@ class CosyComposer
      *
      * @see CosyComposer::setAuthentication
      */
-    public function setGithubAuth($user, $pass)
+    public function setGithubAuth($user, $pass) : void
     {
         $this->setAuthentication($user);
     }
@@ -281,7 +281,7 @@ class CosyComposer
     /**
      * @deprecated use ::setAuthentication instead.
      */
-    public function setUserToken($user_token)
+    public function setUserToken($user_token) : void
     {
         $this->setAuthentication($user_token);
     }
@@ -291,12 +291,12 @@ class CosyComposer
    *
    * @param string $user
    */
-    public function setForkUser($user)
+    public function setForkUser($user) : void
     {
         $this->forkUser = $user;
     }
 
-    protected function handleTimeIntervalSetting(Config $config)
+    protected function handleTimeIntervalSetting(Config $config) : void
     {
         if (Handler::isAllowed($config)) {
             return;
@@ -318,7 +318,7 @@ class CosyComposer
         $this->executer->setIgnorePlatformRequirements($config->shouldIgnorePlatformRequirements());
     }
 
-    public function handleDrupalContribSa($cdata)
+    public function handleDrupalContribSa($cdata) : void
     {
         if (!getenv('DRUPAL_CONTRIB_SA_PATH')) {
             return;
@@ -352,7 +352,7 @@ class CosyComposer
     /**
      * Export things.
      */
-    protected function exportEnvVars()
+    protected function exportEnvVars() : void
     {
         if (!$this->project) {
             return;
@@ -388,7 +388,7 @@ class CosyComposer
         }
     }
 
-    protected function closeOutdatedPrsForPackage($package_name, $current_version, Config $config, $pr_id, NamedPrs $prs_named_obj, $default_branch)
+    protected function closeOutdatedPrsForPackage($package_name, $current_version, Config $config, $pr_id, NamedPrs $prs_named_obj, $default_branch) : void
     {
         $prs_for_package = $prs_named_obj->getPrsFromPackage($package_name);
         foreach ($prs_for_package as $pr) {
@@ -417,7 +417,7 @@ class CosyComposer
         }
     }
 
-    protected function closePrsForNoLongerRelevantPackages(NamedPrs $prs_named, array $all_outdated_package_names, $composer_lock_data, $default_branch)
+    protected function closePrsForNoLongerRelevantPackages(NamedPrs $prs_named, array $all_outdated_package_names, $composer_lock_data, $default_branch) : void
     {
         $lock_package_names = [];
         foreach (['packages', 'packages-dev'] as $key) {
@@ -457,7 +457,7 @@ class CosyComposer
         }
     }
 
-    public function setViolinistHostname(string $hostname)
+    public function setViolinistHostname(string $hostname) : void
     {
         $this->hostName = $hostname;
     }
@@ -480,7 +480,7 @@ class CosyComposer
      * capturing the output (and log or store this), and of course catch the exceptions that would qualify as a failed
      * run, with whatever exit code they want to deem appropriate.
      */
-    public function run()
+    public function run() : void
     {
         // Always start by making sure the .ssh directory exists.
         $directory = sprintf('%s/.ssh', getenv('HOME'));
@@ -1126,7 +1126,7 @@ class CosyComposer
         return Config::createFromComposerDataInPath($composer_json_data, sprintf('%s/%s', $this->composerJsonDir, 'composer.json'));
     }
 
-    protected function handleUpdateAll($initial_composer_lock_data, $composer_lock_after_installing, $alerts, Config $config, $default_base, $default_branch, NamedPrs $prs_named)
+    protected function handleUpdateAll($initial_composer_lock_data, $composer_lock_after_installing, $alerts, Config $config, $default_base, $default_branch, NamedPrs $prs_named) : void
     {
         // We are going to hack an item here. We want the package to be "all" and the versions to be blank.
         $item = (object) [
@@ -1214,7 +1214,7 @@ class CosyComposer
         }
     }
 
-    protected function commitFilesForAll(Config $config)
+    protected function commitFilesForAll(Config $config) : void
     {
         $this->cleanRepoForCommit();
         $creator = $this->getCommitCreator($config);
@@ -1222,7 +1222,7 @@ class CosyComposer
         $this->commitFiles($msg, null, 'all');
     }
 
-    protected function handlePossibleUpdatePrScenario(\Exception $e, $branch_name, $pr_params, NamedPrs $prs_named, Config $config, $security_update = false)
+    protected function handlePossibleUpdatePrScenario(\Exception $e, $branch_name, $pr_params, NamedPrs $prs_named, Config $config, $security_update = false) : void
     {
         $prs_named_array = $prs_named->getAllPrsNamed();
         $this->log('Had a problem with creating the pull request: ' . $e->getMessage(), 'error');
@@ -1300,7 +1300,7 @@ class CosyComposer
     /**
      * Cleans up after the run.
      */
-    private function cleanUp(Config $config)
+    private function cleanUp(Config $config) : void
     {
         // Run composer install again, so we can get rid of newly installed updates for next run.
         $this->doComposerInstall($config);
@@ -1326,13 +1326,13 @@ class CosyComposer
      *
      * @param string $message
      */
-    protected function log($message, $type = 'message', $context = [])
+    protected function log($message, $type = 'message', $context = []) : void
     {
 
         $this->getLogger()->log('info', new Message($message, $type), $context);
     }
 
-    protected function attachDrupalAdvisories(array &$alerts)
+    protected function attachDrupalAdvisories(array &$alerts) : void
     {
         // Also though. If the only alert we have is for the package with
         // literally "drupal/core" we need to make sure it's attached to the
@@ -1451,7 +1451,7 @@ class CosyComposer
         return true;
     }
 
-    protected function setCWD($dir)
+    protected function setCWD($dir) : void
     {
         $this->cwd = $dir;
     }

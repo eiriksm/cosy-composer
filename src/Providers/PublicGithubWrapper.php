@@ -32,12 +32,12 @@ class PublicGithubWrapper extends Github
     /**
      * @param string $userToken
      */
-    public function setUserToken($userToken)
+    public function setUserToken($userToken) : void
     {
         $this->userToken = $userToken;
     }
 
-    public function setUrlFromTokenUrl($url)
+    public function setUrlFromTokenUrl($url) : void
     {
         $parsed_url = parse_url($url);
         if (empty($parsed_url['scheme'])) {
@@ -52,12 +52,12 @@ class PublicGithubWrapper extends Github
     /**
      * @param \Violinist\ProjectData\ProjectData $project
      */
-    public function setProject($project)
+    public function setProject($project) : void
     {
         $this->project = $project;
     }
 
-    public function forceUpdateBranch($branch, $sha)
+    public function forceUpdateBranch($branch, $sha) : void
     {
         $client = $this->getHttpClient();
         $url = sprintf('%s/api/github/update_branch?nid=%d&token=%s&branch=%s&new_sha=%s', $this->baseUrl, $this->project->getNid(), $this->userToken, $branch, $sha);
@@ -133,7 +133,7 @@ class PublicGithubWrapper extends Github
         return $request;
     }
 
-    public function commitNewFiles($tmp_dir, $sha, $branch, $message, $lock_file_contents)
+    public function commitNewFiles($tmp_dir, $sha, $branch, $message, $lock_file_contents) : void
     {
         // Get the contents of all composer related files.
         $files = [
@@ -172,7 +172,7 @@ class PublicGithubWrapper extends Github
         $this->handleStatusCodeAndJsonResponse($response, 'commit files');
     }
 
-    public function setHttpClient(HttpClient $client)
+    public function setHttpClient(HttpClient $client) : void
     {
         $this->httpClient = $client;
     }

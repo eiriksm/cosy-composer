@@ -15,12 +15,12 @@ class TokenChooser
         $this->otherTokens = $other_tokens;
     }
 
-    public function setUserToken(string $untouchedUserToken)
+    public function setUserToken(string $untouchedUserToken) : void
     {
         $this->token = $untouchedUserToken;
     }
 
-    public function addTokens(array $tokens)
+    public function addTokens(array $tokens) : void
     {
         $this->otherTokens = array_merge($this->otherTokens, $tokens);
     }

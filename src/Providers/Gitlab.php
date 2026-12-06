@@ -175,6 +175,19 @@ class Gitlab implements ProviderInterface
         $this->client->mergeRequests()->addNote($project_id, $pr_id, $comment);
     }
 
+    public function deleteBranch(Slug $slug, string $branch_name) : bool
+    {
+        try {
+            $this->client->repositories()->deleteBranch(self::getProjectId($slug->getUrl()), $branch_name);
+        } catch (\Throwable $e) {
+            if ((int) $e->getCode() !== 404) {
+                return false;
+            }
+        }
+        unset($this->cache['branches']);
+        return true;
+    }
+
     public function createPullRequest(Slug $slug, $params)
     {
         /** @var \Gitlab\Api\MergeRequests $mr */

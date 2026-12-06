@@ -29,7 +29,7 @@ class Issue211Test extends ComposerUpdateIntegrationBase
         return ['composer', 'require', '--dev', '-n', '--no-ansi', "$package:1.1.3", '--update-with-dependencies'];
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($cmd === ['composer', 'install', '--no-ansi', '-n']) {
             $this->placeComposerLockContentsFromFixture('composer164.lock', $this->dir);

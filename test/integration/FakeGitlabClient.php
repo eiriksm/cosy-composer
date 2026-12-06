@@ -10,7 +10,7 @@ class FakeGitlabClient extends Client
 
     protected $calls = [];
 
-    public function appendCall($call)
+    public function appendCall($call) : void
     {
         $this->calls[] = $call;
     }

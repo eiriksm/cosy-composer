@@ -253,7 +253,7 @@ This is an automated pull request from [Violinist](https://violinist.io/): Conti
         ], $this->prParams);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($this->composerAssetFiles === 'composer-psr-log-with-extra-update-with') {
             if ($cmd == ['composer', 'update', '-n', '--no-ansi', 'psr/log']) {

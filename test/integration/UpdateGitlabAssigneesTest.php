@@ -25,7 +25,7 @@ class UpdateGitlabAssigneesTest extends UpdateExistingWithAssigneesTest
         return $this->myProvider;
     }
 
-    protected function setDummyGithubProvider()
+    protected function setDummyGithubProvider() : void
     {
         $mock_provider_factory = $this->getMockProviderFactory();
         $mock_provider_factory->method('createFromHost')

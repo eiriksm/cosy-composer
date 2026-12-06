@@ -48,7 +48,7 @@ config_branch=config'],
         ];
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $cmd_string = implode(' ', $cmd);
         if (!preg_match('/git clone --depth=1 https:\/\/x-access-token:user-token@github.com\/a\/b .* config/', $cmd_string, $output_array)) {

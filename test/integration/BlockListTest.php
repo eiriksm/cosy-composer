@@ -38,7 +38,7 @@ class BlockListTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('No updates found', $this->cosy);
     }
 
-    protected function massageComposerJson(&$composer_contents)
+    protected function massageComposerJson(&$composer_contents) : void
     {
         // This is a no-op for now. It's here for the base class.
     }

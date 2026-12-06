@@ -105,7 +105,7 @@ class BitbucketIntegrationTest extends ComposerUpdateIntegrationBase
         self::assertEquals(true, $has_passed_user_and_token);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if (!$this->commandStringToFind) {
             return;

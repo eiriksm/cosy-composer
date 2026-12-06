@@ -20,7 +20,7 @@ class UpToDateRaceConditionTest extends ComposerUpdateIntegrationBase
         self::assertFalse($this->hasPushed, 'The update should not have been pushed as the branch was up to date.');
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($cmd == ['git', 'push', 'origin', 'psrlog100102', '--force']) {
             $this->hasPushed = true;

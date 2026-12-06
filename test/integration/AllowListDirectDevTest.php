@@ -51,7 +51,7 @@ class AllowListDirectDevTest extends ComposerUpdateIntegrationBase
 ';
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $cmd_string = implode(' ', $cmd);
         if (strpos($cmd_string, 'symfony/console') !== false) {

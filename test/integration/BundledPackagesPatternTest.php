@@ -64,7 +64,7 @@ class BundledPackagesPatternTest extends ComposerUpdateIntegrationBase
         }
     }
 
-    protected function handleExecutorReturnCallback(array $cmd, &$return)
+    protected function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         if (isset($cmd[0], $cmd[1]) && $cmd[0] === 'composer' && $cmd[1] === 'update') {
             if (array_intersect($this->targetPackages, $cmd)) {

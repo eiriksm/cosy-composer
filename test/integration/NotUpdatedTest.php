@@ -15,7 +15,7 @@ class NotUpdatedTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('psr/log was not updated running composer update', $this->cosy);
     }
 
-    protected function placeUpdatedComposerLock()
+    protected function placeUpdatedComposerLock() : void
     {
         $this->placeComposerLockContentsFromFixture(sprintf('%s.lock', $this->composerAssetFiles), $this->dir);
     }

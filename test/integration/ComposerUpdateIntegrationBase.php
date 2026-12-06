@@ -84,12 +84,12 @@ abstract class ComposerUpdateIntegrationBase extends Base
         ];
     }
 
-    protected function placeInitialComposerLock()
+    protected function placeInitialComposerLock() : void
     {
         $this->placeComposerLockContentsFromFixture(sprintf('%s.lock', $this->composerAssetFiles), $this->dir);
     }
 
-    protected function placeUpdatedComposerLock()
+    protected function placeUpdatedComposerLock() : void
     {
         $this->placeComposerLockContentsFromFixture(sprintf('%s.lock.updated', $this->composerAssetFiles), $this->dir);
     }
@@ -98,11 +98,11 @@ abstract class ComposerUpdateIntegrationBase extends Base
      * @param string[] $cmd
      * @param mixed $return
      */
-    protected function handleExecutorReturnCallback(array $cmd, &$return)
+    protected function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
     }
 
-    public function runtestExpectedOutput()
+    public function runtestExpectedOutput() : void
     {
         $this->cosy->run();
         if ($this->checkPrUrl) {

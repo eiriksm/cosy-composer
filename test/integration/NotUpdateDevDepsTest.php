@@ -30,7 +30,7 @@ class NotUpdateDevDepsTest extends ComposerUpdateIntegrationBase
         self::assertFalse($msg);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $expected_command = $this->createExpectedCommandForPackage('psr/cache');
         if ($expected_command === $cmd) {

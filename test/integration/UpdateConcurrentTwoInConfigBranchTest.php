@@ -75,7 +75,7 @@ class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
         $this->allowSecurityUpdatesOnConcurrentLimit = true;
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $packages = [
             'psr/log',
@@ -123,7 +123,7 @@ class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
         }
     }
 
-    protected function createComposerFileFromFixtures($dir, $filename)
+    protected function createComposerFileFromFixtures($dir, $filename) : void
     {
         // Manually create it, but with one as the limit.
         // Root config that extends shared-violinist-drupal

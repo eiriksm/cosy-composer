@@ -28,7 +28,7 @@ class UpdateConcurrentClosedStillRelevantTest extends ComposerUpdateIntegrationB
         self::assertFalse($msg);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $packages = [
             'psr/log',

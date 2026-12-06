@@ -37,7 +37,7 @@ class SelfHostedGitlabIntegrationTest extends ComposerUpdateIntegrationBase
         self::assertEquals(true, $this->foundMessage);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $command_string = implode(' ', $cmd);
         if (strpos($command_string, 'https://oauth2:verysecret@acme.gitlab.com/user/repo') !== false) {

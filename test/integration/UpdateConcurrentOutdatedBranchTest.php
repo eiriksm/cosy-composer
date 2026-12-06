@@ -62,7 +62,7 @@ class UpdateConcurrentOutdatedBranchTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('Skipping psr/log because the number of max concurrent PRs (1) seems to have been reached', $this->cosy);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $packages = [
             'psr/log',

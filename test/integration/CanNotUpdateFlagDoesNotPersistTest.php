@@ -76,7 +76,7 @@ class CanNotUpdateFlagDoesNotPersistTest extends ComposerUpdateIntegrationBase
         self::assertFalse($found_cache_unupdateable, 'psr/cache should NOT have an UNUPDATEABLE message - the flag must not persist from psr/log');
     }
 
-    public function handleExecutorReturnCallback(array $cmd, &$return)
+    public function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         // Both update commands should throw NotUpdatedException to test
         // how the flag affects the catch block behavior.

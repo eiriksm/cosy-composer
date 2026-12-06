@@ -60,7 +60,7 @@ JSON;
         self::assertNotEquals($this->labelsByHead['laraveldevelopmenttools'], $this->labelsByHead['spatielaravelpackages']);
     }
 
-    protected function handleExecutorReturnCallback(array $cmd, &$return)
+    protected function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         if (in_array('composer', $cmd, true) && in_array('update', $cmd, true)) {
             if (in_array('laravel/framework', $cmd, true)) {

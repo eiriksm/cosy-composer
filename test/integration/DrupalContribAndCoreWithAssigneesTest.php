@@ -42,7 +42,7 @@ class DrupalContribAndCoreWithAssigneesTest extends ComposerUpdateIntegrationBas
         self::assertEmpty($corePr["assignees"], 'Expected core PR to NOT have the contrib group assignees');
     }
 
-    protected function handleExecutorReturnCallback(array $cmd, &$return)
+    protected function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         $command_string = implode(' ', $cmd);
         if (str_contains($command_string, 'composer update')) {

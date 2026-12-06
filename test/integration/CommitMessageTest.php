@@ -41,7 +41,7 @@ class CommitMessageTest extends ComposerUpdateIntegrationBase
         self::assertEquals($data["update_data"]["package"], 'psr/log');
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $cmd_string = implode(' ', $cmd);
         if (strpos($cmd_string, $this->getCorrectCommit()) !== false) {

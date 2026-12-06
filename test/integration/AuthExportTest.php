@@ -37,7 +37,7 @@ class AuthExportTest extends ComposerUpdateIntegrationBase
         self::assertTrue($this->hasExportedGitlabSelfHosted);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $cmd_string = implode(' ', $cmd);
         if ($cmd_string === sprintf('composer config --auth github-oauth.github.com %s', self::FAKE_GITHUB_TOKEN)) {

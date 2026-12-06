@@ -28,7 +28,7 @@ class Issue90Test extends ComposerUpdateIntegrationBase
         $this->assertEquals(true, $this->called);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($cmd === ["git", '-C', '/tmp/e9a8b66d7a4bac57a08b8f0f2664c50f', 'log', '4ebe3a8bf773a19edfe0a84b6585ba3d401b724d..changed', "--oneline"]) {
             $this->called = true;

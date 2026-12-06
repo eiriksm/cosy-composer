@@ -159,7 +159,7 @@ class UpdateConcurrentTwoTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('Running composer update for package psr/log', $this->cosy);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $packages = [
             'psr/log',

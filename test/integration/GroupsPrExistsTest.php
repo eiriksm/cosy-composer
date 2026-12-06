@@ -89,7 +89,7 @@ class GroupsPrExistsTest extends ComposerUpdateIntegrationBase
         self::assertArrayHasKey('456', $this->prsUpdated);
     }
 
-    public function handleExecutorReturnCallback(array $cmd, &$return)
+    public function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         // If it contains all of these items it seems to be the contrib update
         // command.

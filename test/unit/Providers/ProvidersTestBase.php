@@ -111,7 +111,7 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         $this->assertEquals(['patch-1', 'patch-2'], array_keys($prs->getAllPrsNamed()));
     }
 
-    protected function configureArguments($key, InvocationMocker $object)
+    protected function configureArguments($key, InvocationMocker $object) : void
     {
         $arguments = $this->{$key};
         switch (count($arguments)) {
@@ -130,7 +130,7 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         }
     }
 
-    protected function runAuthenticate(ProviderInterface $provider, $method = 'authenticate')
+    protected function runAuthenticate(ProviderInterface $provider, $method = 'authenticate') : void
     {
         $user = 'testUser';
         $password = 'testPassword';

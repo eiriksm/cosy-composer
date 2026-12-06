@@ -15,7 +15,7 @@ class ComposerUpdateFailsTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('Caught an exception: Composer update exited with exit code 1', $this->cosy);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($cmd == $this->createExpectedCommandForPackage('psr/log')) {
             $return = 1;

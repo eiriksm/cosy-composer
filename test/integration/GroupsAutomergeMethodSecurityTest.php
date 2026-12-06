@@ -85,7 +85,7 @@ JSON;
         }
     }
 
-    protected function handleExecutorReturnCallback(array $cmd, &$return)
+    protected function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         if (in_array('composer', $cmd, true) && in_array('update', $cmd, true)) {
             if (in_array('psr/log', $cmd, true)) {

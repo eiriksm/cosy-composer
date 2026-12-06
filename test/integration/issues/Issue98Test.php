@@ -27,7 +27,7 @@ class Issue98Test extends ComposerUpdateIntegrationBase
         $this->assertEquals(true, $this->calledCorrectly);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($cmd == $this->createExpectedCommandForPackage('eirik/private-pack')) {
             $this->placeComposerLockContentsFromFixture('composer-lock-private.updated', $this->dir);

@@ -169,7 +169,7 @@ This is an automated pull request from [Violinist](https://violinist.io/): Conti
         self::assertTrue($this->foundContribMessage);
     }
 
-    public function handleExecutorReturnCallback(array $cmd, &$return)
+    public function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         $this->stdout = '';
         $this->errorOutput = '';
@@ -236,7 +236,7 @@ Date:   Fri Feb 28 10:04:55 2025 +0000
         }
     }
 
-    protected function processLastOutput(array &$output)
+    protected function processLastOutput(array &$output) : void
     {
         if (!empty($output['stdout'])) {
             $this->stdout = $output['stdout'];

@@ -27,7 +27,7 @@ class ConfigBranchOrderTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('psr/log was not updated running composer update', $this->cosy);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($cmd === ['git', 'checkout', 'develop']) {
             $this->createComposerFileFromFixtures($this->dir, 'composer-develop.json');
@@ -35,7 +35,7 @@ class ConfigBranchOrderTest extends ComposerUpdateIntegrationBase
         }
     }
 
-    protected function placeInitialComposerLock()
+    protected function placeInitialComposerLock() : void
     {
         $this->placeComposerLockContentsFromFixture('composer-master.lock', $this->dir);
     }

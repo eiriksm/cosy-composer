@@ -48,7 +48,9 @@ class GroupUpdateItem implements UpdateItemInterface
 
     public function getPackageName(): string
     {
-        return $this->rule->name;
+        // A rule without a name is skipped with an error in
+        // IndividualUpdater::handleGroup(), so do not crash on it here.
+        return (string) ($this->rule->name ?? '');
     }
 
     public function groupRuleMatches(string $package_name): bool

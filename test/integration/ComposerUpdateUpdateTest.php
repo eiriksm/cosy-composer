@@ -15,7 +15,7 @@ class ComposerUpdateUpdateTest extends ComposerUpdateIntegrationBase
 {
     protected $commandWeAreLookingForCalled = false;
 
-    public function testUpdatesFoundButProviderDoesNotAuthenticate()
+    public function testUpdatesFoundButProviderDoesNotAuthenticate() : void
     {
         $this->getMockOutputWithUpdate('eiriksm/fake-package', '1.0.0', '1.0.1');
         $composer_contents = '{"require": {"eiriksm/fake-package": "1.0.0"}}';
@@ -34,7 +34,7 @@ class ComposerUpdateUpdateTest extends ComposerUpdateIntegrationBase
         $this->cosy->run();
     }
 
-    public function testEndToEnd()
+    public function testEndToEnd() : void
     {
         $this->composerAssetFiles = 'composer-psr-log';
         $this->packageForUpdateOutput = 'psr/log';
@@ -45,7 +45,7 @@ class ComposerUpdateUpdateTest extends ComposerUpdateIntegrationBase
         $this->runtestExpectedOutput();
     }
 
-    public function testEndToEndCustomDescription()
+    public function testEndToEndCustomDescription() : void
     {
         $this->composerAssetFiles = 'composer-psr-log';
         $this->packageForUpdateOutput = 'psr/log';
@@ -92,7 +92,7 @@ a custom message
         self::assertEquals($pr_params, $this->prParams);
     }
 
-    public function testEndToEndNotPrivate()
+    public function testEndToEndNotPrivate() : void
     {
         putenv('USE_GITHUB_PUBLIC_WRAPPER=true');
         $this->packageForUpdateOutput = 'psr/log';
@@ -138,7 +138,7 @@ a custom message
         self::assertEquals('fork-user:psrlog100102', $fork_head_used);
     }
 
-    public function testUpdatesFoundButNotSemverValidButStillAllowed()
+    public function testUpdatesFoundButNotSemverValidButStillAllowed() : void
     {
         $this->packageForUpdateOutput = 'psr/log';
         $this->packageVersionForFromUpdateOutput = '1.0.0';
@@ -151,7 +151,7 @@ a custom message
         $this->assertEquals(true, $this->commandWeAreLookingForCalled);
     }
 
-    public function testEndToEndButNotUpdatedWithDependencies()
+    public function testEndToEndButNotUpdatedWithDependencies() : void
     {
         $this->packageForUpdateOutput = 'psr/log';
         $this->packageVersionForFromUpdateOutput = '1.0.0';
@@ -162,7 +162,7 @@ a custom message
         $this->runtestExpectedOutput();
     }
 
-    public function testUpdateAvailableButUpdatedToOther()
+    public function testUpdateAvailableButUpdatedToOther() : void
     {
         $this->packageForUpdateOutput = 'drupal/core';
         $this->packageVersionForFromUpdateOutput = '8.4.7';
@@ -205,7 +205,7 @@ This is an automated pull request from [Violinist](https://violinist.io/): Conti
         self::assertEquals($expected_pr, $this->prParams);
     }
 
-    public function testUpdatedAndNewInstalled()
+    public function testUpdatedAndNewInstalled() : void
     {
         $this->packageForUpdateOutput = 'drupal/core';
         $this->packageVersionForFromUpdateOutput = '8.8.0';

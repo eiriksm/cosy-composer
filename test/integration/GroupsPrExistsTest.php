@@ -80,7 +80,7 @@ class GroupsPrExistsTest extends ComposerUpdateIntegrationBase
             });
     }
 
-    public function testUpdatesGroupedContribAndCorePrExists()
+    public function testUpdatesGroupedContribAndCorePrExists() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

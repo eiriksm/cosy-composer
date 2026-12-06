@@ -12,7 +12,7 @@ class ExtendsMultipleLevelsTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected ?string $composerAssetFiles = 'composer-non-dev';
 
-    public function testExtendsMultipleLevels()
+    public function testExtendsMultipleLevels() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

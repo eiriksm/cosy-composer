@@ -22,13 +22,13 @@ class CommitMessageTest extends ComposerUpdateIntegrationBase
         putenv('USE_NEW_COMMIT_MSG');
     }
     
-    public function testCommitMessage()
+    public function testCommitMessage() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals($this->hasCorrectCommit, true);
     }
 
-    public function testNewCommit()
+    public function testNewCommit() : void
     {
         putenv('USE_NEW_COMMIT_MSG=1');
         $this->runtestExpectedOutput();

@@ -42,7 +42,7 @@ JSON;
         $this->cosy->getCheckerFactory()->setChecker($checker);
     }
 
-    public function testGroupRulesApplyDifferentAutoMergeMethodsForSecurityUpdates()
+    public function testGroupRulesApplyDifferentAutoMergeMethodsForSecurityUpdates() : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

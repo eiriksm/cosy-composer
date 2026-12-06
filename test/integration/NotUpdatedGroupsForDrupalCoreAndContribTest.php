@@ -68,7 +68,7 @@ class NotUpdatedGroupsForDrupalCoreAndContribTest extends ComposerUpdateIntegrat
 }
 ';
 
-    public function testWhyNotUpdatesGroupedContribAndCore()
+    public function testWhyNotUpdatesGroupedContribAndCore() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

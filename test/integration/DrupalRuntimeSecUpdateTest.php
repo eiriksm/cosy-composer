@@ -10,7 +10,7 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider getDrupalUpdatesAndSec
      */
-    public function testDrupalSecUpdates($version, $package, $sec)
+    public function testDrupalSecUpdates($version, $package, $sec) : void
     {
         $composer_contents = json_encode([
             'require' => [

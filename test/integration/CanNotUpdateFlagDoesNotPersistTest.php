@@ -39,7 +39,7 @@ class CanNotUpdateFlagDoesNotPersistTest extends ComposerUpdateIntegrationBase
     ]
 }';
 
-    public function testCanNotUpdateFlagDoesNotPersist()
+    public function testCanNotUpdateFlagDoesNotPersist() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

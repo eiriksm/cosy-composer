@@ -18,7 +18,7 @@ class NotUpdateDevDepsTest extends ComposerUpdateIntegrationBase
         $this->updateJson = '{"installed": [{"name": "psr/cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"},{"name": "psr/log", "version": "1.1.3", "latest": "1.1.4", "latest-status": "semver-safe-update"}]}';
     }
 
-    public function testDevDepsNotUpdated()
+    public function testDevDepsNotUpdated() : void
     {
         $this->runtestExpectedOutput();
         // The non-dev dependency (psr/cache) should get a PR.

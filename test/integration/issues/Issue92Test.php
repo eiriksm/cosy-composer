@@ -19,7 +19,7 @@ class Issue92Test extends ComposerUpdateIntegrationBase
     protected $called = false;
     protected $errorOutput = '';
 
-    public function testIssue92()
+    public function testIssue92() : void
     {
         $this->assertEquals(false, $this->called);
         $this->runtestExpectedOutput();

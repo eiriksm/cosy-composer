@@ -28,7 +28,7 @@ class GitlabIntegrationTest extends ComposerUpdateIntegrationBase
         return $this->mockProvider;
     }
 
-    public function testUpdateToken()
+    public function testUpdateToken() : void
     {
         $token = 'verysecret';
         $this->cosy->setAuthentication($token);

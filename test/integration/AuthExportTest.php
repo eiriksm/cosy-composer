@@ -21,7 +21,7 @@ class AuthExportTest extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composer.allow';
     protected ?string $packageForUpdateOutput = 'psr/cache';
 
-    public function testTokensAuthExported()
+    public function testTokensAuthExported() : void
     {
         $this->cosy->setTokens([
             'github.com' => self::FAKE_GITHUB_TOKEN,

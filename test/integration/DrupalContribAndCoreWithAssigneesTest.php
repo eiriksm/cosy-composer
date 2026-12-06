@@ -9,7 +9,7 @@ class DrupalContribAndCoreWithAssigneesTest extends ComposerUpdateIntegrationBas
     protected ?string $composerAssetFiles = 'drupal-contrib';
     protected $updateJson = '{"installed": [{"name": "drupal/core-recommended", "version": "11.0.0", "latest": "11.0.1", "latest-status": "semver-safe-update"},{"name": "drupal/coffee", "version": "2.0.0", "latest": "2.0.1", "latest-status": "semver-safe-update"}]}';
 
-    public function testDrupalContribGetAssigneesButCoreDoesNot()
+    public function testDrupalContribGetAssigneesButCoreDoesNot() : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

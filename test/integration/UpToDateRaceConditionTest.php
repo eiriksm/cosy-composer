@@ -14,7 +14,7 @@ class UpToDateRaceConditionTest extends ComposerUpdateIntegrationBase
     private $hasPushed = false;
     private $prsNamedCount = 0;
 
-    public function testUpdatesRunButErrorPushing()
+    public function testUpdatesRunButErrorPushing() : void
     {
         $this->runtestExpectedOutput();
         self::assertFalse($this->hasPushed, 'The update should not have been pushed as the branch was up to date.');

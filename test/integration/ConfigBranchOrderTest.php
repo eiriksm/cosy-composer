@@ -17,7 +17,7 @@ class ConfigBranchOrderTest extends ComposerUpdateIntegrationBase
         $this->createComposerFileFromFixtures($this->dir, 'composer-master.json');
     }
 
-    public function testUpdateInCorrectBranch()
+    public function testUpdateInCorrectBranch() : void
     {
         $this->runtestExpectedOutput();
         // Since we don't place the updated composer.lock file, we fully expect the package to not be updated.

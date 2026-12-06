@@ -21,7 +21,7 @@ class UpdateConcurrentTwoTest extends ComposerUpdateIntegrationBase
         $this->updateJson = '{"installed": [{"name": "psr/cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"},{"name": "psr/log", "version": "1.1.3", "latest": "1.1.4", "latest-status": "semver-safe-update"}]}';
     }
 
-    public function testUpdateConcurrentWithOutdatedBranch()
+    public function testUpdateConcurrentWithOutdatedBranch() : void
     {
         $this->sha = 456;
         $this->runtestExpectedOutput();
@@ -34,7 +34,7 @@ class UpdateConcurrentTwoTest extends ComposerUpdateIntegrationBase
         self::assertNotFalse($msg);
     }
 
-    public function testUpdateConcurrentWithUpToDateBranch()
+    public function testUpdateConcurrentWithUpToDateBranch() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Skipping psr/cache because a pull request already exists', $this->cosy);

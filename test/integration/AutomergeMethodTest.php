@@ -19,7 +19,7 @@ class AutomergeMethodTest extends AutoMergeBase
     /**
      * @dataProvider getUpdateVariations
      */
-    public function testAutomerge($should_have_updated)
+    public function testAutomerge($should_have_updated) : void
     {
         parent::testAutomerge($should_have_updated);
         if ($should_have_updated) {

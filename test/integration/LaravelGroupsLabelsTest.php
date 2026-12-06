@@ -35,7 +35,7 @@ JSON;
 
     private $labelsByHead = [];
 
-    public function testGroupRulesApplyDifferentLabels()
+    public function testGroupRulesApplyDifferentLabels() : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

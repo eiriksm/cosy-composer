@@ -29,7 +29,7 @@ JSON;
 
     private $autoMergeMethodsByHead = [];
 
-    public function testGroupRulesApplyDifferentAutoMergeMethods()
+    public function testGroupRulesApplyDifferentAutoMergeMethods() : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

@@ -19,7 +19,7 @@ class Issue98Test extends ComposerUpdateIntegrationBase
     protected $calledCorrectly = false;
     protected ?string $composerAssetFiles = 'composer-json-private';
 
-    public function testIssue98()
+    public function testIssue98() : void
     {
         self::assertEquals(false, $this->calledCorrectly);
         $this->placeComposerLockContentsFromFixture('composer-lock-private.lock', $this->dir);

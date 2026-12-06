@@ -15,7 +15,7 @@ class Issue211Test extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composer-no-lock';
     protected $checkPrUrl = true;
 
-    public function testLockDataNotFailed()
+    public function testLockDataNotFailed() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals('psrlog100113', $this->prParams["head"]);

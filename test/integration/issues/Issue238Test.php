@@ -14,7 +14,7 @@ class Issue238Test extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected ?string $composerAssetFiles = 'composer-238';
 
-    public function testDevNameNotFail()
+    public function testDevNameNotFail() : void
     {
         $this->runtestExpectedOutput();
     }

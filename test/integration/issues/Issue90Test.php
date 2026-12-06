@@ -21,7 +21,7 @@ class Issue90Test extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composer-psr-log';
     protected $called = false;
 
-    public function testChangelogCalledWithReference()
+    public function testChangelogCalledWithReference() : void
     {
         self::assertEquals(false, $this->called);
         $this->runtestExpectedOutput();

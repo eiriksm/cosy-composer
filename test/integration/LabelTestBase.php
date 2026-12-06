@@ -55,7 +55,7 @@ abstract class LabelTestBase extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider getUpdateVariations
      */
-    public function testLabels($should_have_updated)
+    public function testLabels($should_have_updated) : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

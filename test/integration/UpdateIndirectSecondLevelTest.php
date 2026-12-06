@@ -11,7 +11,7 @@ class UpdateIndirectSecondLevelTest extends ComposerUpdateIntegrationBase
     protected $usesDirect = false;
     protected $checkPrUrl = true;
 
-    public function testUpdateIndirectSecond()
+    public function testUpdateIndirectSecond() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals('Update dependencies of psy/psysh', $this->prParams["title"]);

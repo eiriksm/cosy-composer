@@ -28,7 +28,7 @@ class GroupsCorrectCommandTest extends ComposerUpdateIntegrationBase
 }
 ';
 
-    public function testGroupAllPackages()
+    public function testGroupAllPackages() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

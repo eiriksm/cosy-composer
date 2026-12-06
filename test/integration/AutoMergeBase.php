@@ -48,7 +48,7 @@ abstract class AutoMergeBase extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider getUpdateVariations
      */
-    public function testAutomerge($should_have_updated)
+    public function testAutomerge($should_have_updated) : void
     {
         $this->isUpdate = $should_have_updated;
         $this->checkPrUrl = !$should_have_updated;

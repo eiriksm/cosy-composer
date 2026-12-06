@@ -70,7 +70,7 @@ class GroupsForDrupalCoreAndContribTest extends ComposerUpdateIntegrationBase
 }
 ';
 
-    public function testUpdatesGroupedContribAndCore()
+    public function testUpdatesGroupedContribAndCore() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

@@ -5,7 +5,7 @@ namespace eiriksm\CosyComposerTest\integration;
 class UpdateAllNoLockTest extends Base
 {
 
-    public function testUpdateAllPlainNoLock()
+    public function testUpdateAllPlainNoLock() : void
     {
         $this->createComposerFileFromFixtures($this->dir, 'composer.allow_all.json');
         $this->getMockOutputWithUpdate('psr/log', '1.0.0', '1.1.4');

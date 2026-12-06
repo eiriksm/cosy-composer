@@ -21,7 +21,7 @@ class Issue107Test extends ComposerUpdateIntegrationBase
 
     protected $checkedOutAfterCommitError = false;
 
-    public function testCheckoutAfterCommitError()
+    public function testCheckoutAfterCommitError() : void
     {
         self::assertFalse($this->checkedOutAfterCommitError);
         $this->runtestExpectedOutput();

@@ -13,7 +13,7 @@ class AllowListTest extends ComposerUpdateIntegrationBase
     protected $hasPatchOnly = false;
     protected ?string $packageForUpdateOutput = 'psr/cache';
 
-    public function testAllowList()
+    public function testAllowList() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals($this->hasUpdatedPsrLog, false);

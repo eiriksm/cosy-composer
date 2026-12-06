@@ -23,7 +23,7 @@ class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
         unset($_ENV['config_branch']);
     }
 
-    public function testUpdateConcurrentWithOutdatedBranch()
+    public function testUpdateConcurrentWithOutdatedBranch() : void
     {
         $this->sha = 456;
         $this->runtestExpectedOutput();
@@ -36,7 +36,7 @@ class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
         self::assertFalse($msg);
     }
 
-    public function testUpdateConcurrentWithUpToDateBranch()
+    public function testUpdateConcurrentWithUpToDateBranch() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Skipping psr/cache because a pull request already exists', $this->cosy);

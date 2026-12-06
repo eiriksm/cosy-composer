@@ -32,7 +32,7 @@ class UpdateIndirectWithDirectTest extends ComposerUpdateIntegrationBase
     protected $usesDirect = false;
     protected $checkPrUrl = true;
 
-    public function testUpdateCorrectOne()
+    public function testUpdateCorrectOne() : void
     {
         $this->runtestExpectedOutput();
         // We should have tried and succeeded to update the dependencies of

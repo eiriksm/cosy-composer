@@ -7,7 +7,7 @@ class UpdateAllConventionalTest extends UpdateAllBase
 
     protected $composerJson = 'composer.allow_all_conventional.json';
 
-    public function testUpdateAllPlain()
+    public function testUpdateAllPlain() : void
     {
         $executor = $this->getMockExecuterWithReturnCallback(function ($command) {
             // We are looking for the very blindly calling of composer update.

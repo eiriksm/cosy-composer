@@ -11,7 +11,7 @@ class UpdateIndirectTwoAncestorsTest extends ComposerUpdateIntegrationBase
     protected $usesDirect = false;
     protected $checkPrUrl = true;
 
-    public function testUpdateIndirectSeveral()
+    public function testUpdateIndirectSeveral() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

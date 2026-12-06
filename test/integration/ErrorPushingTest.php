@@ -9,7 +9,7 @@ class ErrorPushingTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.0.2';
     protected ?string $packageForUpdateOutput = 'psr/log';
 
-    public function testUpdatesRunButErrorPushing()
+    public function testUpdatesRunButErrorPushing() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Caught an exception: Could not push to psrlog100102', $this->cosy);

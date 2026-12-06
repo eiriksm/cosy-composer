@@ -66,7 +66,7 @@ class ComposerUpdateExitOneForGroupTest extends ComposerUpdateIntegrationBase
 }
 ';
 
-    public function testGroupUpdatesExistCodeOneOnComposerUpdate()
+    public function testGroupUpdatesExistCodeOneOnComposerUpdate() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

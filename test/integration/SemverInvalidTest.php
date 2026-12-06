@@ -9,7 +9,7 @@ class SemverInvalidTest extends ComposerUpdateIntegrationBase
     protected ?string $packageForUpdateOutput = 'psr/log';
     protected ?string $composerAssetFiles = 'composer-psr-log-with-extra-allow-beyond';
 
-    public function testUpdatesFoundButNotSemverValid()
+    public function testUpdatesFoundButNotSemverValid() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Package psr/log with the constraint ^1.0 can not be updated to 2.0.1.', $this->cosy);

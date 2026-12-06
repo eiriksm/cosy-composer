@@ -12,7 +12,7 @@ class Issue145Test extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composer145';
     private $numberOfIstalls = 0;
 
-    public function testIssue145()
+    public function testIssue145() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Creating pull request from psrsimplecache100101', $this->cosy);

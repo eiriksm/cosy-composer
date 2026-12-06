@@ -13,7 +13,7 @@ class AllowListDirectDevTest extends ComposerUpdateIntegrationBase
     protected $usesDirect = false;
     protected ?string $packageForUpdateOutput = 'psr/cache';
 
-    public function testAllowList()
+    public function testAllowList() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals($this->hasUpdatedConsole, true);

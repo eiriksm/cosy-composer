@@ -19,14 +19,14 @@ trait TokenAwareTrait
      */
     protected $tokens = [];
 
-    protected function setUntouchedUserToken(string $token)
+    protected function setUntouchedUserToken(string $token) : void
     {
         if (empty($this->untouchedUserToken)) {
             $this->untouchedUserToken = $token;
         }
     }
 
-    public function setAuthentication(string $user_token)
+    public function setAuthentication(string $user_token) : void
     {
         $this->setUntouchedUserToken($user_token);
         $this->userToken = $user_token;

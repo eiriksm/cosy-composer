@@ -44,7 +44,7 @@ trait ComposerInstallTrait
         $this->log('composer install completed successfully');
     }
 
-    protected function runAuthExport($hostname)
+    protected function runAuthExport($hostname) : void
     {
         // If we have multiple auth tokens, export them all.
         if (!empty($this->tokens)) {
@@ -55,7 +55,7 @@ trait ComposerInstallTrait
         $this->runAuthExportToken($hostname, $this->userToken);
     }
 
-    protected function runAuthExportToken($hostname, $token)
+    protected function runAuthExportToken($hostname, $token) : void
     {
         if (empty($token)) {
             return;

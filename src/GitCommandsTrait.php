@@ -16,7 +16,7 @@ trait GitCommandsTrait
      */
     protected $commitMessage;
 
-    protected function switchBranch($branch_name, $clean = true)
+    protected function switchBranch($branch_name, $clean = true) : void
     {
         $this->log('Checking out new branch: ' . $branch_name);
         $result = $this->execCommand(['git', 'checkout', '-b', $branch_name], false);
@@ -30,7 +30,7 @@ trait GitCommandsTrait
         }
     }
 
-    protected function cleanRepoForCommit()
+    protected function cleanRepoForCommit() : void
     {
         // Clean up the composer.lock file if it was not part of the repo.
         $this->execCommand(['git', 'clean', '-f', 'composer.*']);
@@ -39,7 +39,7 @@ trait GitCommandsTrait
     /**
      * @param UpdateListItem|UpdateListItem[]|null $item
      */
-    protected function commitFiles($msg, $item = null, string $updateType = 'unknown')
+    protected function commitFiles($msg, $item = null, string $updateType = 'unknown') : void
     {
         $command = array_filter([
             'git', "commit",
@@ -105,7 +105,7 @@ trait GitCommandsTrait
         return $creator;
     }
 
-    protected function commitFilesForPackage(UpdateListItem $item, Config $config, $is_dev = false)
+    protected function commitFilesForPackage(UpdateListItem $item, Config $config, $is_dev = false) : void
     {
         $this->cleanRepoForCommit();
         $creator = $this->getCommitCreator($config);
@@ -116,7 +116,7 @@ trait GitCommandsTrait
     /**
      * @param UpdateListItem[] $update_list
      */
-    protected function commitFilesForGroup(string $group_name, Config $config, array $update_list = [])
+    protected function commitFilesForGroup(string $group_name, Config $config, array $update_list = []) : void
     {
         $this->cleanRepoForCommit();
         $creator = $this->getCommitCreator($config);
@@ -124,7 +124,7 @@ trait GitCommandsTrait
         $this->commitFiles($msg, !empty($update_list) ? $update_list : null, 'group');
     }
 
-    protected function pushCode($branch_name, $default_base, $lock_file_contents, string $default_branch)
+    protected function pushCode($branch_name, $default_base, $lock_file_contents, string $default_branch) : void
     {
         if ($this->isPrivate) {
             $origin = 'origin';

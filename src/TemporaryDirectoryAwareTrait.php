@@ -9,7 +9,7 @@ trait TemporaryDirectoryAwareTrait
      */
     protected $tmpDir;
 
-    public function setTmpDir(string $tmpDir)
+    public function setTmpDir(string $tmpDir) : void
     {
         $this->tmpDir = $tmpDir;
     }

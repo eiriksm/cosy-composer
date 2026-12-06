@@ -16,11 +16,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:cleanRepoForCommit\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:closeOutdatedPrsForPackage\\(\\) has parameter \\$current_version with no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -56,22 +51,7 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:commitFiles\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:commitFiles\\(\\) has parameter \\$msg with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:commitFilesForGroup\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:commitFilesForPackage\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -206,11 +186,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:pushCode\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:pushCode\\(\\) has parameter \\$branch_name with no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -226,17 +201,7 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:runAuthExport\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:runAuthExport\\(\\) has parameter \\$hostname with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:runAuthExportToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -247,16 +212,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:runAuthExportToken\\(\\) has parameter \\$token with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setAssigneesAllowed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setAuthentication\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -276,22 +231,7 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setSlug\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setTmpDir\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setTokens\\(\\) has parameter \\$tokens with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setUntouchedUserToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -302,11 +242,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setUserToken\\(\\) has parameter \\$user_token with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:switchBranch\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -1531,11 +1466,6 @@ parameters:
 			path: src/TokenChooser.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:cleanRepoForCommit\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:closeOutdatedPrsForPackage\\(\\) has parameter \\$current_version with no type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
@@ -1556,22 +1486,7 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:commitFiles\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:commitFiles\\(\\) has parameter \\$msg with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:commitFilesForGroup\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:commitFilesForPackage\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
@@ -1666,11 +1581,6 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:pushCode\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:pushCode\\(\\) has parameter \\$branch_name with no type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
@@ -1736,17 +1646,7 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:runAuthExport\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:runAuthExport\\(\\) has parameter \\$hostname with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:runAuthExportToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
@@ -1761,42 +1661,12 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setAssigneesAllowed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setAuthentication\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setCWD\\(\\) has parameter \\$dir with no type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setIsPrivate\\(\\) has parameter \\$is_private with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setSlug\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setTmpDir\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setUntouchedUserToken\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:switchBranch\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 

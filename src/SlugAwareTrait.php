@@ -11,7 +11,7 @@ trait SlugAwareTrait
      */
     protected $slug;
 
-    public function setSlug(Slug $slug)
+    public function setSlug(Slug $slug) : void
     {
         $this->slug = $slug;
     }

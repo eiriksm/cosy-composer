@@ -7,7 +7,6 @@ use GuzzleHttp\Psr7\Request;
 use Http\Client\HttpClient;
 use Psr\Http\Message\ResponseInterface;
 use Violinist\Slug\Slug;
-use GuzzleHttp\Psr7\Utils;
 use Http\Discovery\HttpClientDiscovery;
 
 class PublicGithubWrapper extends Github
@@ -59,78 +58,35 @@ class PublicGithubWrapper extends Github
 
     public function forceUpdateBranch($branch, $sha) : void
     {
-        $client = $this->getHttpClient();
-        $url = sprintf('%s/api/github/update_branch?nid=%d&token=%s&branch=%s&new_sha=%s', $this->baseUrl, $this->project->getNid(), $this->userToken, $branch, $sha);
-        $request = new Request('GET', $url);
-        $resp = $client->sendRequest($request);
-        $this->handleStatusCodeAndJsonResponse($resp, 'update branch');
+        $this->postToEndpoint('update_branch', [
+            'branch' => $branch,
+            'new_sha' => $sha,
+        ], 'update branch');
     }
 
     public function createFork($user, $repo, $fork_user)
     {
-        // Send all this data to the website endpoint.
-        $client = $this->getHttpClient();
-        $request = new Request('GET', $this->baseUrl . '/api/github/create_fork?nid=' . $this->project->getNid() . '&token=' . $this->userToken);
-        $resp = $client->sendRequest($request);
-        $this->handleStatusCodeAndJsonResponse($resp, 'create fork');
-    }
-
-    protected function handleStatusCodeAndJsonResponse(ResponseInterface $response, string $response_name)
-    {
-        if ($response->getStatusCode() != 200) {
-            throw new \Exception(sprintf('Wrong status code on %s request (%d)', $response_name, $response->getStatusCode()));
-        }
-        if (!$json = @json_decode((string) $response->getBody())) {
-            throw new \Exception(sprintf('No json parsed in the %s response', $response_name));
-        }
-        return $json;
+        $this->postToEndpoint('create_fork', [], 'create fork');
     }
 
     public function createPullRequest(Slug $slug, $params)
     {
-        $user_name = $slug->getUserName();
-        $user_repo = $slug->getUserRepo();
-        $request = $this->createPullRequestRequest($user_name, $user_repo, $params);
-        $client = $this->getHttpClient();
-        $resp = $client->sendRequest($request);
-        if ($resp->getStatusCode() == 422) {
+        $response = $this->sendPostRequest('create_pr', $this->withSlugData($slug, $params));
+        if ($response->getStatusCode() == 422) {
             $msg = 'Remote create PR request failed';
-            if ($json = @json_decode($resp->getBody())) {
-                if (!empty($json->error) && is_string($json->error)) {
-                    $msg = $json->error;
-                }
+            $json = @json_decode((string) $response->getBody());
+            if (!empty($json->error) && is_string($json->error)) {
+                $msg = $json->error;
             }
             throw new ValidationFailedException($msg);
         }
-        $json = $this->handleStatusCodeAndJsonResponse($resp, 'create PR');
-        return (array) $json;
+        return (array) $this->handleStatusCodeAndJsonResponse($response, 'create PR');
     }
 
     public function updatePullRequest(Slug $slug, $id, $params)
     {
-        $user_name = $slug->getUserName();
-        $user_repo = $slug->getUserRepo();
-        $client = $this->getHttpClient();
         $params['id'] = $id;
-        $request = $this->createPullRequestRequest($user_name, $user_repo, $params, 'update_pr');
-        $resp = $client->sendRequest($request);
-        $this->handleStatusCodeAndJsonResponse($resp, 'update PR');
-    }
-
-    protected function createPullRequestRequest($user_name, $user_repo, $params, $path = 'create_pr')
-    {
-        $data = array_merge($params, [
-            'nid' => $this->project->getNid(),
-            'token' => $this->userToken,
-            'user_name' => $user_name,
-            'user_repo' => $user_repo,
-        ]);
-        $request = new Request('POST', $this->baseUrl . '/api/github/' . $path, [
-            'Content-type' => 'application/json',
-            'Accept' => 'application/json',
-        ]);
-        $request = $request->withBody(Utils::streamFor(json_encode($data)));
-        return $request;
+        $this->postToEndpoint('update_pr', $this->withSlugData($slug, $params), 'update PR');
     }
 
     public function commitNewFiles($tmp_dir, $sha, $branch, $message, $lock_file_contents) : void
@@ -154,22 +110,73 @@ class PublicGithubWrapper extends Github
             }
             $files_with_contents[$file] = file_get_contents($filename);
         }
-        $data = [
-            'nid' => $this->project->getNid(),
-            'token' => $this->userToken,
+        $this->postToEndpoint('create_commit', [
             'files' => $files_with_contents,
             'sha' => $sha,
             'branch' => $branch,
             'message' => $message,
-        ];
-        $client = $this->getHttpClient();
-        $request = new Request('POST', $this->baseUrl . '/api/github/create_commit', [
+        ], 'commit files');
+    }
+
+    /**
+     * Adds the user name and repo of the slug to the data.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @return array<string, mixed>
+     */
+    protected function withSlugData(Slug $slug, array $data) : array
+    {
+        return array_merge($data, [
+            'user_name' => $slug->getUserName(),
+            'user_repo' => $slug->getUserRepo(),
+        ]);
+    }
+
+    /**
+     * POSTs the data to an endpoint, then checks and decodes the response.
+     *
+     * @param array<string, mixed> $data
+     *
+     * @return mixed
+     *   The decoded JSON response.
+     */
+    protected function postToEndpoint(string $path, array $data, string $response_name)
+    {
+        $response = $this->sendPostRequest($path, $data);
+        return $this->handleStatusCodeAndJsonResponse($response, $response_name);
+    }
+
+    /**
+     * Sends the data as a JSON POST request to an endpoint of the website.
+     *
+     * The project and token are always added to the data, and always sent in
+     * the body, never in the URL.
+     *
+     * @param array<string, mixed> $data
+     */
+    protected function sendPostRequest(string $path, array $data) : ResponseInterface
+    {
+        $data = array_merge($data, [
+            'nid' => $this->project->getNid(),
+            'token' => $this->userToken,
+        ]);
+        $request = new Request('POST', $this->baseUrl . '/api/github/' . $path, [
             'Content-type' => 'application/json',
             'Accept' => 'application/json',
-        ]);
-        $request = $request->withBody(Utils::streamFor(json_encode($data)));
-        $response = $client->sendRequest($request);
-        $this->handleStatusCodeAndJsonResponse($response, 'commit files');
+        ], json_encode($data));
+        return $this->getHttpClient()->sendRequest($request);
+    }
+
+    protected function handleStatusCodeAndJsonResponse(ResponseInterface $response, string $response_name)
+    {
+        if ($response->getStatusCode() != 200) {
+            throw new \Exception(sprintf('Wrong status code on %s request (%d)', $response_name, $response->getStatusCode()));
+        }
+        if (!$json = @json_decode((string) $response->getBody())) {
+            throw new \Exception(sprintf('No json parsed in the %s response', $response_name));
+        }
+        return $json;
     }
 
     public function setHttpClient(HttpClient $client) : void

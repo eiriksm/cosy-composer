@@ -1351,31 +1351,6 @@ parameters:
 			path: src/Providers/PublicGithubWrapper.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:createPullRequestRequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:createPullRequestRequest\\(\\) has parameter \\$params with no type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:createPullRequestRequest\\(\\) has parameter \\$path with no type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:createPullRequestRequest\\(\\) has parameter \\$user_name with no type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:createPullRequestRequest\\(\\) has parameter \\$user_repo with no type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:forceUpdateBranch\\(\\) has parameter \\$branch with no type specified\\.$#"
 			count: 1
 			path: src/Providers/PublicGithubWrapper.php

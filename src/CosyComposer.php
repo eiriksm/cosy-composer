@@ -688,7 +688,7 @@ class CosyComposer
             'GIT_TERMINAL_PROMPT' => '0',
         ];
         try {
-            $fetch_result = $this->execCommand(['git', 'fetch', '-v', '--progress', 'origin', $default_branch], true, 240, $fetch_env);
+            $fetch_result = $this->execCommand(['git', 'fetch', '-v', '--progress', 'origin', $default_branch], true, 360, $fetch_env);
         } catch (ProcessTimedOutException $e) {
             $this->log('Fetching the default branch timed out. Output up until the timeout follows.');
             try {

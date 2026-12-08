@@ -56,11 +56,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:createPullrequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:createPullrequest\\(\\) has parameter \\$pr_params with no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -706,11 +701,6 @@ parameters:
 			path: src/ProviderInterface.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:createFork\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/ProviderInterface.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:createFork\\(\\) has parameter \\$fork_user with no type specified\\.$#"
 			count: 1
 			path: src/ProviderInterface.php
@@ -741,32 +731,12 @@ parameters:
 			path: src/ProviderInterface.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/ProviderInterface.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:getDefaultBase\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/ProviderInterface.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:getDefaultBase\\(\\) has parameter \\$default_branch with no type specified\\.$#"
-			count: 1
-			path: src/ProviderInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:getDefaultBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/ProviderInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:repoIsPrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/ProviderInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:updatePullRequest\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/ProviderInterface.php
 
@@ -801,11 +771,6 @@ parameters:
 			path: src/Providers/Bitbucket.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:createFork\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:createFork\\(\\) has parameter \\$fork_user with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
@@ -836,22 +801,12 @@ parameters:
 			path: src/Providers/Bitbucket.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getBranches\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getBranches\\(\\) has parameter \\$repo with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getBranches\\(\\) has parameter \\$user with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
 
@@ -866,16 +821,6 @@ parameters:
 			path: src/Providers/Bitbucket.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getDefaultBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getRepo\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getRepo\\(\\) has parameter \\$repo with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
@@ -886,22 +831,7 @@ parameters:
 			path: src/Providers/Bitbucket.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:repoIsPrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:tokenIndicatesUserAppPassword\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:tokenIndicatesUserAppPassword\\(\\) has parameter \\$token with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:updatePullRequest\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
 
@@ -941,11 +871,6 @@ parameters:
 			path: src/Providers/Github.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:createFork\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:createFork\\(\\) has parameter \\$fork_user with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Github.php
@@ -976,11 +901,6 @@ parameters:
 			path: src/Providers/Github.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:getBranches\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:getBranches\\(\\) has parameter \\$repo with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Github.php
@@ -991,32 +911,7 @@ parameters:
 			path: src/Providers/Github.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:getDefaultBase\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:getDefaultBase\\(\\) has parameter \\$default_branch with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:getDefaultBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:repoIsPrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:updatePullRequest\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/Github.php
 
@@ -1076,11 +971,6 @@ parameters:
 			path: src/Providers/Gitlab.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:createFork\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:createFork\\(\\) has parameter \\$fork_user with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Gitlab.php
@@ -1116,11 +1006,6 @@ parameters:
 			path: src/Providers/Gitlab.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:getDefaultBase\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/Gitlab.php
@@ -1131,27 +1016,12 @@ parameters:
 			path: src/Providers/Gitlab.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:getDefaultBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:getProjectId\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/Gitlab.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:getProjectId\\(\\) has parameter \\$url with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:repoIsPrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:updatePullRequest\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/Gitlab.php
 
@@ -1187,11 +1057,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\NamedPrs\\:\\:createFromArray\\(\\) has parameter \\$prs with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/NamedPrs.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\NamedPrs\\:\\:getAllPrsNamed\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/NamedPrs.php
 
@@ -1241,11 +1106,6 @@ parameters:
 			path: src/Providers/PublicGithubWrapper.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:createFork\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:createFork\\(\\) has parameter \\$fork_user with no type specified\\.$#"
 			count: 1
 			path: src/Providers/PublicGithubWrapper.php
@@ -1276,22 +1136,7 @@ parameters:
 			path: src/Providers/PublicGithubWrapper.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:getHttpClient\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:handleStatusCodeAndJsonResponse\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:setUrlFromTokenUrl\\(\\) has parameter \\$url with no type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:updatePullRequest\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/PublicGithubWrapper.php
 
@@ -1372,11 +1217,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:commitFilesForPackage\\(\\) has parameter \\$is_dev with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:createPullrequest\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 

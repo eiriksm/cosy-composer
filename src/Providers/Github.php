@@ -84,7 +84,7 @@ class Github implements ProviderInterface
         $this->client->authenticate($user, null, AuthMethod::ACCESS_TOKEN);
     }
 
-    public function repoIsPrivate(Slug $slug)
+    public function repoIsPrivate(Slug $slug) : bool
     {
         $user = $slug->getUserName();
         $repo = $slug->getUserRepo();
@@ -104,6 +104,9 @@ class Github implements ProviderInterface
         return $this->cache['repo']['default_branch'];
     }
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     protected function getBranches($user, $repo)
     {
         if (!isset($this->cache['branches'])) {
@@ -115,7 +118,7 @@ class Github implements ProviderInterface
         return $this->cache['branches'];
     }
 
-    public function getBranchesFlattened(Slug $slug)
+    public function getBranchesFlattened(Slug $slug) : array
     {
         $user = $slug->getUserName();
         $repo = $slug->getUserRepo();
@@ -167,6 +170,9 @@ class Github implements ProviderInterface
         return $this->cache['authenticated_username'];
     }
 
+    /**
+     * @return string|null
+     */
     public function getDefaultBase(Slug $slug, $default_branch)
     {
         $user = $slug->getUserName();

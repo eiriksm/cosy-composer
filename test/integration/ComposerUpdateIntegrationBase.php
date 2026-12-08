@@ -74,6 +74,9 @@ abstract class ComposerUpdateIntegrationBase extends Base
         putenv('USE_GITHUB_PUBLIC_WRAPPER');
     }
 
+    /**
+     * @param array<string, mixed> $params
+     */
     protected function createPullRequest(Slug $slug, array $params)
     {
         $this->prParams = $params;

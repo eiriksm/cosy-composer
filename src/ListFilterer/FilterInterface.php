@@ -15,9 +15,9 @@ interface FilterInterface
     /**
      * Filter an array of updates into a filtered list of updates.
      *
-     * @param array $list
+     * @param \stdClass[] $list
      *   The updates in question.
-     * @return array
+     * @return \stdClass[]
      *   The new, filtered list.
      */
     public function filter(array $list) : array;

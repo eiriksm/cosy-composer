@@ -8,6 +8,10 @@ class TokenChooser
     private $token;
     private $otherTokens = [];
 
+    /**
+     * @param array<string, string> $other_tokens
+     *   The tokens, keyed by host name.
+     */
     public function __construct(string $url, $token = null, array $other_tokens = [])
     {
         $this->url = $url;
@@ -20,6 +24,10 @@ class TokenChooser
         $this->token = $untouchedUserToken;
     }
 
+    /**
+     * @param array<string, string> $tokens
+     *   The tokens, keyed by host name.
+     */
     public function addTokens(array $tokens) : void
     {
         $this->otherTokens = array_merge($this->otherTokens, $tokens);

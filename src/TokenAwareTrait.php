@@ -15,7 +15,8 @@ trait TokenAwareTrait
     protected $userToken;
 
     /**
-     * @var array
+     * @var array<string, string>
+     *   The tokens, keyed by host name.
      */
     protected $tokens = [];
 

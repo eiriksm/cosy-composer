@@ -6,11 +6,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:chdir\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:chdir\\(\\) has parameter \\$dir with no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -92,16 +87,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:execCommand\\(\\) has parameter \\$timeout with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:getPrParamsCreator\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:getUntouchedUserToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -316,11 +301,6 @@ parameters:
 			path: src/CosyLogger.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchName\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchName\\(\\) has parameter \\$config with no type specified\\.$#"
 			count: 1
 			path: src/Helpers.php
@@ -332,16 +312,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchName\\(\\) has parameter \\$one_per_package with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchNameFromNameAndConfig\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchNameFromVersions\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Helpers.php
 
@@ -367,16 +337,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createComposerOutdatedCommandFromConfig\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:getCommitMessageSeparator\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:getComposerJsonName\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Helpers.php
 
@@ -412,11 +372,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:handleLabels\\(\\) has parameter \\$security_update with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:shouldUpdatePr\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Helpers.php
 
@@ -506,21 +461,6 @@ parameters:
 			path: src/Message.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Message\\:\\:getTimestamp\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Message.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Message\\:\\:getType\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Message.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:checkDirectory\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/NativeComposerChecker.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:checkDirectory\\(\\) has parameter \\$dir with no type specified\\.$#"
 			count: 1
 			path: src/NativeComposerChecker.php
@@ -591,11 +531,6 @@ parameters:
 			path: src/PrParamsCreator.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:getHead\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:getHead\\(\\) has parameter \\$branch_name with no type specified\\.$#"
 			count: 1
 			path: src/PrParamsCreator.php
@@ -607,11 +542,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:getHead\\(\\) has parameter \\$is_private with no type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:getPrParams\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/PrParamsCreator.php
 
@@ -637,11 +567,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:getPrParams\\(\\) has parameter \\$title with no type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:getPrParamsForGroup\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/PrParamsCreator.php
 
@@ -672,11 +597,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:getPrParamsForGroup\\(\\) has parameter \\$title with no type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:processAssignees\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/PrParamsCreator.php
 
@@ -759,11 +679,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:\\$ourExitCode has no type specified\\.$#"
 			count: 1
 			path: src/ProcessWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderFactory\\:\\:createFromHost\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/ProviderFactory.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderFactory\\:\\:createFromHost\\(\\) has parameter \\$url with no type specified\\.$#"
@@ -1401,11 +1316,6 @@ parameters:
 			path: src/Providers/SelfHostedGitlab.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\SecurityCheckerFactory\\:\\:getChecker\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/SecurityCheckerFactory.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:__construct\\(\\) has parameter \\$other_tokens with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/TokenChooser.php
@@ -1417,11 +1327,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:addTokens\\(\\) has parameter \\$tokens with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/TokenChooser.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:getChosenToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/TokenChooser.php
 
@@ -1531,11 +1436,6 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:getUntouchedUserToken\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:getlockFileContents\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
@@ -1571,11 +1471,6 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:retrieveChangeLog\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:retrieveChangeLog\\(\\) has parameter \\$lockdata with no type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
@@ -1592,11 +1487,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:retrieveChangeLog\\(\\) has parameter \\$version_to with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:retrieveChangedFiles\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
@@ -1761,11 +1651,6 @@ parameters:
 			path: src/Updater/IndividualUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$alerts with no type specified\\.$#"
 			count: 1
 			path: src/Updater/IndividualUpdater.php
@@ -1869,11 +1754,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:setComposerJsonDir\\(\\) has parameter \\$dir with no type specified\\.$#"
 			count: 1
 			path: src/Updater/IndividualUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$alerts with no type specified\\.$#"

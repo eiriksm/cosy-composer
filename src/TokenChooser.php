@@ -25,7 +25,7 @@ class TokenChooser
         $this->otherTokens = array_merge($this->otherTokens, $tokens);
     }
 
-    public function getChosenToken(string $repository_url)
+    public function getChosenToken(string $repository_url) : ?string
     {
         if (empty($this->token) && empty($this->otherTokens)) {
             return null;

@@ -32,7 +32,7 @@ trait TokenAwareTrait
         $this->userToken = $user_token;
     }
 
-    public function getUntouchedUserToken()
+    public function getUntouchedUserToken() : ?string
     {
         return $this->untouchedUserToken;
     }

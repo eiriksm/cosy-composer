@@ -63,7 +63,7 @@ class Helpers
     /**
      * Helper to create branch name.
      */
-    public static function createBranchName($item, $one_per_package = false, $config = null)
+    public static function createBranchName($item, $one_per_package = false, $config = null) : string
     {
         if ($one_per_package) {
             $name = sprintf('violinist%s', self::createBranchNameFromVersions($item->name, '', ''));
@@ -76,7 +76,7 @@ class Helpers
         return self::createBranchNameFromVersions($item->name, $item->version, $item->latest, $config);
     }
 
-    public static function createBranchNameFromNameAndConfig(string $name, Config $config)
+    public static function createBranchNameFromNameAndConfig(string $name, Config $config) : string
     {
         return sprintf('%s%s', $config->getBranchPrefix(), $name);
     }
@@ -88,12 +88,15 @@ class Helpers
 
     const COMMIT_MESSAGE_SEPARATOR = '------';
 
-    public static function getCommitMessageSeparator()
+    /**
+     * @return non-empty-string
+     */
+    public static function getCommitMessageSeparator() : string
     {
         return self::COMMIT_MESSAGE_SEPARATOR;
     }
 
-    public static function createBranchNameFromVersions($package, $version_from, $version_to, $config = null)
+    public static function createBranchNameFromVersions($package, $version_from, $version_to, $config = null) : string
     {
         $item_string = sprintf('%s%s%s', $package, $version_from, $version_to);
         // @todo: Fix this properly.
@@ -106,7 +109,7 @@ class Helpers
         return $prefix.$result;
     }
 
-    public static function getComposerJsonName($cdata, $name, $tmp_dir)
+    public static function getComposerJsonName($cdata, $name, $tmp_dir) : string
     {
         if (!empty($cdata->{'require-dev'}->{$name})) {
             return $name;
@@ -164,7 +167,7 @@ class Helpers
         throw new \Exception('Could not find ' . $name . ' in composer.json.');
     }
 
-    public static function shouldUpdatePr($branch_name, $pr_params, NamedPrs $prs_named_obj)
+    public static function shouldUpdatePr($branch_name, $pr_params, NamedPrs $prs_named_obj) : bool
     {
         $prs_named = $prs_named_obj->getAllPrsNamed();
         if (empty($branch_name)) {

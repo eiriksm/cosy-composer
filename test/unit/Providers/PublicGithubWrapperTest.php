@@ -8,6 +8,7 @@ use Github\Exception\ValidationFailedException;
 use GuzzleHttp\Psr7\Utils;
 use Http\Client\HttpClient;
 use PHPUnit\Framework\TestCase;
+use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Violinist\ProjectData\ProjectData;
@@ -73,14 +74,104 @@ class PublicGithubWrapperTest extends TestCase
     public function tearDown(): void
     {
         parent::tearDown();
-        foreach (['json', 'lock'] as $suffix) {
-            $filename = sprintf('%s/composer.%s', $this->tempDir, $suffix);
-            if (!file_exists($filename)) {
-                continue;
+        foreach (['', '/sub'] as $dir) {
+            foreach (['json', 'lock'] as $suffix) {
+                $filename = sprintf('%s%s/composer.%s', $this->tempDir, $dir, $suffix);
+                if (!file_exists($filename)) {
+                    continue;
+                }
+                unlink($filename);
             }
-            unlink($filename);
+        }
+        if (is_dir($this->tempDir . '/sub')) {
+            rmdir($this->tempDir . '/sub');
         }
         rmdir($this->tempDir);
+    }
+
+    /**
+     * @dataProvider tokenUrlProvider
+     */
+    public function testSetUrlFromTokenUrl(string $token_url, string $expected_base_url) : void
+    {
+        $this->provider->setUrlFromTokenUrl($token_url);
+        $request = $this->commitFilesAndGetRequest(null);
+        $this->assertEquals($expected_base_url . '/api/github/create_commit', (string) $request->getUri());
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function tokenUrlProvider() : array
+    {
+        return [
+            'full url' => ['http://example.com/token_api', 'http://example.com'],
+            'without scheme' => ['//example.com/token_api', 'https://example.com'],
+            'without scheme and host' => ['/token_api', 'https://github.com'],
+        ];
+    }
+
+    public function testCommitFilesFromComposerJsonDir() : void
+    {
+        $project = new ProjectData();
+        $project->setNid($this->nid);
+        $project->setComposerJsonDir('sub');
+        $this->provider->setProject($project);
+        mkdir($this->tempDir . '/sub');
+        file_put_contents($this->tempDir . '/sub/composer.json', 'json in sub');
+        file_put_contents($this->tempDir . '/sub/composer.lock', 'lock in sub');
+        $request = $this->commitFilesAndGetRequest('lock file contents');
+        $this->assertEquals([
+            'composer.json' => 'json in sub',
+            'composer.lock' => 'lock in sub',
+        ], $this->getCommittedFiles($request));
+    }
+
+    public function testCommitFilesSkipsMissingFiles() : void
+    {
+        unlink($this->tempDir . '/composer.lock');
+        $request = $this->commitFilesAndGetRequest('lock file contents');
+        $this->assertEquals([
+            'composer.json' => 'some data',
+        ], $this->getCommittedFiles($request));
+    }
+
+    public function testDefaultHttpClient() : void
+    {
+        $provider = new PublicGithubWrapper($this->createMock(Client::class));
+        $method = new \ReflectionMethod($provider, 'getHttpClient');
+        $method->setAccessible(true);
+        $client = $method->invoke($provider);
+        $this->assertInstanceOf(ClientInterface::class, $client);
+        // The same client should be used every time.
+        $this->assertSame($client, $method->invoke($provider));
+    }
+
+    /**
+     * Commit the files in the temp dir, and get the request that was sent.
+     */
+    private function commitFilesAndGetRequest(?string $lock_file_contents) : RequestInterface
+    {
+        $sent_request = null;
+        $response = $this->getMockResponseWithString(json_encode(['json' => 1]));
+        $this->mockHttpClient->expects($this->once())
+            ->method('sendRequest')
+            ->willReturnCallback(function (RequestInterface $request) use (&$sent_request, $response) {
+                $sent_request = $request;
+                return $response;
+            });
+        $this->provider->commitNewFiles($this->tempDir, 'abc', 'mybranch', 'msg', $lock_file_contents);
+        $this->assertInstanceOf(RequestInterface::class, $sent_request);
+        return $sent_request;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function getCommittedFiles(RequestInterface $request) : array
+    {
+        $data = json_decode((string) $request->getBody(), true);
+        return $data['files'];
     }
 
     /**

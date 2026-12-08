@@ -3,17 +3,21 @@
 namespace eiriksm\CosyComposerTest\unit\Providers;
 
 use eiriksm\CosyComposer\Exceptions\PullRequestNotOpenException;
+use eiriksm\CosyComposer\Helpers;
 use eiriksm\CosyComposer\ProviderInterface;
 use eiriksm\CosyComposer\Providers\Github;
 use Github\Api\CurrentUser;
 use Github\Api\GraphQL;
 use Github\Api\Issue;
 use Github\Api\Issue\Comments;
+use Github\Api\Issue\Labels;
 use Github\Api\PullRequest;
 use Github\Api\Repo;
+use Github\Api\Repository\Commits;
 use Github\Api\Repository\Forks;
 use Github\AuthMethod;
 use Github\Client;
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Http\Message\ResponseInterface;
 use Violinist\Slug\Slug;
 
@@ -385,6 +389,256 @@ class GithubProviderTest extends ProvidersTestBase
             'number' => 12345,
         ], $slug);
         $this->assertFalse($result);
+    }
+
+    public function testAutomergeWithoutNodeId() : void
+    {
+        $mock_client = $this->getMockClient();
+        $mock_client->expects($this->never())
+            ->method('api');
+        $g = new Github($mock_client);
+        $this->assertFalse($g->enableAutomerge([
+            'number' => 42,
+        ], Slug::createFromUrl('http://github.com/testUser/testRepo')));
+    }
+
+    /**
+     * @dataProvider mergeMethodProvider
+     */
+    public function testAutomergeMergeMethod(string $merge_method, string $expected_api_merge_method) : void
+    {
+        $mock_graphql = $this->createMock(GraphQL::class);
+        $mock_graphql->expects($this->once())
+            ->method('execute')
+            ->with($this->anything(), [
+                'input' => [
+                    'pullRequestId' => 'PR_node_id',
+                    'mergeMethod' => $expected_api_merge_method,
+                ],
+            ])
+            ->willReturn([
+                'data' => [],
+            ]);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('api')
+            ->with('graphql')
+            ->willReturn($mock_graphql);
+        $g = new Github($mock_client);
+        $this->assertTrue($g->enableAutomerge([
+            'node_id' => 'PR_node_id',
+            'number' => 42,
+        ], Slug::createFromUrl('http://github.com/testUser/testRepo'), $merge_method));
+    }
+
+    /**
+     * @return array<string, array{string, string}>
+     */
+    public static function mergeMethodProvider() : array
+    {
+        return [
+            'merge' => [ProviderInterface::MERGE_METHOD_MERGE, 'MERGE'],
+            'rebase' => [ProviderInterface::MERGE_METHOD_REBASE, 'REBASE'],
+            'squash' => [ProviderInterface::MERGE_METHOD_SQUASH, 'SQUASH'],
+        ];
+    }
+
+    public function testAutomergeReturnsFalseOnErrors() : void
+    {
+        $mock_graphql = $this->createMock(GraphQL::class);
+        $mock_graphql->method('execute')
+            ->willReturn([
+                'errors' => [
+                    [
+                        'message' => 'Pull request is in clean status',
+                    ],
+                ],
+            ]);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('api')
+            ->willReturn($mock_graphql);
+        $g = new Github($mock_client);
+        $this->assertFalse($g->enableAutomerge([
+            'node_id' => 'PR_node_id',
+            'number' => 42,
+        ], Slug::createFromUrl('http://github.com/testUser/testRepo')));
+    }
+
+    public function testAddLabels() : void
+    {
+        [$user, $repo] = $this->getPrData();
+        $mock_labels_api = $this->createMock(Labels::class);
+        $mock_labels_api->expects($this->once())
+            ->method('add')
+            ->with($user, $repo, 42, ['dependencies', 'security'])
+            ->willReturn([
+                [
+                    'id' => 1,
+                    'name' => 'dependencies',
+                ],
+                [
+                    'id' => 2,
+                    'name' => 'security',
+                ],
+            ]);
+        $g = new Github($this->getMockClientWithLabelsApi($mock_labels_api));
+        $this->assertTrue($g->addLabels([
+            'number' => 42,
+        ], Slug::createFromUrl("http://github.com/$user/$repo"), ['dependencies', 'security']));
+    }
+
+    public function testAddLabelsWithoutPrNumber() : void
+    {
+        $mock_client = $this->getMockClient();
+        $mock_client->expects($this->never())
+            ->method('__call');
+        $g = new Github($mock_client);
+        $this->assertFalse($g->addLabels([], Slug::createFromUrl('http://github.com/testUser/testRepo'), ['dependencies']));
+    }
+
+    public function testAddLabelsWithoutLabelsInResponse() : void
+    {
+        $mock_labels_api = $this->createMock(Labels::class);
+        $mock_labels_api->method('add')
+            ->willReturn([]);
+        $g = new Github($this->getMockClientWithLabelsApi($mock_labels_api));
+        $this->assertFalse($g->addLabels([
+            'number' => 42,
+        ], Slug::createFromUrl('http://github.com/testUser/testRepo'), ['dependencies']));
+    }
+
+    public function testAddLabelsReturnsFalseOnException() : void
+    {
+        $mock_labels_api = $this->createMock(Labels::class);
+        $mock_labels_api->method('add')
+            ->willThrowException(new \RuntimeException('API error'));
+        $g = new Github($this->getMockClientWithLabelsApi($mock_labels_api));
+        $this->assertFalse($g->addLabels([
+            'number' => 42,
+        ], Slug::createFromUrl('http://github.com/testUser/testRepo'), ['dependencies']));
+    }
+
+    public function testPrsNamedReadsPackageFromCommitMessage() : void
+    {
+        [$user, $repo] = $this->getPrData();
+        $pr = [
+            'number' => 42,
+            'title' => 'Update psr/log from 1.0.0 to 1.1.4',
+            'head' => [
+                'ref' => 'psrlog100114',
+                'sha' => 'abc123',
+            ],
+        ];
+        $mock_prs_api = $this->createMock(PullRequest::class);
+        $mock_prs_api->method('all')
+            ->willReturn([$pr]);
+        $mock_commits_api = $this->createMock(Commits::class);
+        $mock_commits_api->expects($this->once())
+            ->method('show')
+            ->with($user, $repo, 'abc123')
+            ->willReturn([
+                'commit' => [
+                    'message' => sprintf("Update psr/log\n%s\nupdate_data:\n  package: psr/log", Helpers::getCommitMessageSeparator()),
+                ],
+            ]);
+        $mock_repo_api = $this->createMock(Repo::class);
+        $mock_repo_api->method('commits')
+            ->willReturn($mock_commits_api);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('api')
+            ->willReturnCallback(function ($api) use ($mock_prs_api, $mock_repo_api) {
+                if ($api === 'pr') {
+                    return $mock_prs_api;
+                }
+                if ($api === 'repo') {
+                    return $mock_repo_api;
+                }
+                $this->fail("Unexpected api requested: $api");
+            });
+        $this->configureLastResponse($mock_client);
+        $g = new Github($mock_client);
+        $prs_named = $g->getPrsNamed(Slug::createFromUrl("http://github.com/$user/$repo"));
+        $this->assertEquals([$pr], $prs_named->getPrsFromPackage('psr/log'));
+    }
+
+    public function testCreatePullRequestWithAssignees() : void
+    {
+        [$user, $repo] = $this->getPrData();
+        $params = [
+            'title' => 'Update psr/log',
+            'assignees' => ['someone'],
+        ];
+        $mock_pr_api = $this->createMock(PullRequest::class);
+        $mock_pr_api->method('create')
+            ->willReturn([
+                'number' => 42,
+            ]);
+        $mock_issue_api = $this->createMock(Issue::class);
+        $mock_issue_api->expects($this->once())
+            ->method('update')
+            ->with($user, $repo, 42, [
+                'assignees' => ['someone'],
+            ]);
+        $g = new Github($this->getMockClientWithPrAndIssueApi($mock_pr_api, $mock_issue_api));
+        $this->assertEquals([
+            'number' => 42,
+        ], $g->createPullRequest(Slug::createFromUrl("http://github.com/$user/$repo"), $params));
+    }
+
+    public function testCreatePullRequestIgnoresAssigneeErrors() : void
+    {
+        [$user, $repo] = $this->getPrData();
+        $mock_pr_api = $this->createMock(PullRequest::class);
+        $mock_pr_api->method('create')
+            ->willReturn([
+                'number' => 42,
+            ]);
+        $mock_issue_api = $this->createMock(Issue::class);
+        $mock_issue_api->method('update')
+            ->willThrowException(new \RuntimeException('Could not assign'));
+        $g = new Github($this->getMockClientWithPrAndIssueApi($mock_pr_api, $mock_issue_api));
+        // The pull request is still created, even if the assignees could not
+        // be added.
+        $this->assertEquals([
+            'number' => 42,
+        ], $g->createPullRequest(Slug::createFromUrl("http://github.com/$user/$repo"), [
+            'title' => 'Update psr/log',
+            'assignees' => ['someone'],
+        ]));
+    }
+
+    /**
+     * @return Client&MockObject
+     */
+    private function getMockClientWithLabelsApi(MockObject $labels_api) : MockObject
+    {
+        $mock_issue_api = $this->createMock(Issue::class);
+        $mock_issue_api->method('labels')
+            ->willReturn($labels_api);
+        $mock_client = $this->getMockClient();
+        // issue() is a magic method on the client, so it goes through __call().
+        $mock_client->method('__call')
+            ->with('issue')
+            ->willReturn($mock_issue_api);
+        return $mock_client;
+    }
+
+    /**
+     * @return Client&MockObject
+     */
+    private function getMockClientWithPrAndIssueApi(MockObject $pr_api, MockObject $issue_api) : MockObject
+    {
+        $mock_client = $this->getMockClient();
+        $mock_client->method('api')
+            ->willReturnCallback(function ($api) use ($pr_api, $issue_api) {
+                if ($api === 'pull_request') {
+                    return $pr_api;
+                }
+                if ($api === 'issues') {
+                    return $issue_api;
+                }
+                $this->fail("Unexpected api requested: $api");
+            });
+        return $mock_client;
     }
 
     public function getProvider(object $client) : ProviderInterface

@@ -11,25 +11,25 @@ class UpdateAllBranchNotUpToDateTest extends UpdateAllBase
     protected $changeBody = false;
     protected $changeSha = false;
 
-    public function testUpdateAllNotUpToDateTitle()
+    public function testUpdateAllNotUpToDateTitle() : void
     {
         $this->changeTitle = true;
         $this->runTheExpectedTest();
     }
 
-    public function testUpdateAllNotUpToDateBody()
+    public function testUpdateAllNotUpToDateBody() : void
     {
         $this->changeBody = true;
         $this->runTheExpectedTest();
     }
 
-    public function testUpdateAllNotUpToDateSha()
+    public function testUpdateAllNotUpToDateSha() : void
     {
         $this->changeSha = true;
         $this->runTheExpectedTest();
     }
 
-    public function testUpdateAllNotUpToDateShaTitleAndBody()
+    public function testUpdateAllNotUpToDateShaTitleAndBody() : void
     {
         $this->changeBody = true;
         $this->changeSha = true;
@@ -37,7 +37,7 @@ class UpdateAllBranchNotUpToDateTest extends UpdateAllBase
         $this->runTheExpectedTest();
     }
 
-    protected function runTheExpectedTest()
+    protected function runTheExpectedTest() : void
     {
         $this->cosy->run();
         // We tried to update to see what happened. For sure.

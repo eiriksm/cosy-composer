@@ -14,13 +14,13 @@ class UpToDateRaceConditionTest extends ComposerUpdateIntegrationBase
     private $hasPushed = false;
     private $prsNamedCount = 0;
 
-    public function testUpdatesRunButErrorPushing()
+    public function testUpdatesRunButErrorPushing() : void
     {
         $this->runtestExpectedOutput();
         self::assertFalse($this->hasPushed, 'The update should not have been pushed as the branch was up to date.');
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($cmd == ['git', 'push', 'origin', 'psrlog100102', '--force']) {
             $this->hasPushed = true;

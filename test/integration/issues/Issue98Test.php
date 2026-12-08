@@ -19,7 +19,7 @@ class Issue98Test extends ComposerUpdateIntegrationBase
     protected $calledCorrectly = false;
     protected ?string $composerAssetFiles = 'composer-json-private';
 
-    public function testIssue98()
+    public function testIssue98() : void
     {
         self::assertEquals(false, $this->calledCorrectly);
         $this->placeComposerLockContentsFromFixture('composer-lock-private.lock', $this->dir);
@@ -27,7 +27,7 @@ class Issue98Test extends ComposerUpdateIntegrationBase
         $this->assertEquals(true, $this->calledCorrectly);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($cmd == $this->createExpectedCommandForPackage('eirik/private-pack')) {
             $this->placeComposerLockContentsFromFixture('composer-lock-private.updated', $this->dir);

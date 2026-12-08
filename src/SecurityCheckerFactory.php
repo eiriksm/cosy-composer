@@ -11,7 +11,7 @@ class SecurityCheckerFactory
      */
     private $checker;
 
-    public function setChecker(SecurityChecker $checker)
+    public function setChecker(SecurityChecker $checker) : void
     {
         $this->checker = $checker;
     }

@@ -23,7 +23,7 @@ class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
         unset($_ENV['config_branch']);
     }
 
-    public function testUpdateConcurrentWithOutdatedBranch()
+    public function testUpdateConcurrentWithOutdatedBranch() : void
     {
         $this->sha = 456;
         $this->runtestExpectedOutput();
@@ -36,7 +36,7 @@ class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
         self::assertFalse($msg);
     }
 
-    public function testUpdateConcurrentWithUpToDateBranch()
+    public function testUpdateConcurrentWithUpToDateBranch() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Skipping psr/cache because a pull request already exists', $this->cosy);
@@ -75,7 +75,7 @@ class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
         $this->allowSecurityUpdatesOnConcurrentLimit = true;
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $packages = [
             'psr/log',
@@ -123,7 +123,7 @@ class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
         }
     }
 
-    protected function createComposerFileFromFixtures($dir, $filename)
+    protected function createComposerFileFromFixtures($dir, $filename) : void
     {
         // Manually create it, but with one as the limit.
         // Root config that extends shared-violinist-drupal

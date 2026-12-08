@@ -11,7 +11,7 @@ class PackagesRemovedInUpdatesTest extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composer192';
     protected $checkPrUrl = true;
 
-    public function testRemovalsInPackagesUpdated()
+    public function testRemovalsInPackagesUpdated() : void
     {
         $this->runtestExpectedOutput();
         $this->assertEquals('If you have a high test coverage index, and your tests for this pull request are passing, it should be both safe and recommended to merge this update.

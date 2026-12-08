@@ -20,7 +20,7 @@ class LabelsTest extends LabelTestBase
     /**
      * @dataProvider getUpdateVariations
      */
-    public function testLabels($should_have_updated)
+    public function testLabels($should_have_updated) : void
     {
         parent::testLabels($should_have_updated);
         self::assertEquals(['my label over here'], $this->labelsAdded);

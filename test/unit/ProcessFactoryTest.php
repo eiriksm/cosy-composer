@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class ProcessFactoryTest extends TestCase
 {
-    public function testGetProcess()
+    public function testGetProcess() : void
     {
         $p = new ProcessFactory();
         $cwd = getcwd();
@@ -15,7 +15,7 @@ class ProcessFactoryTest extends TestCase
         $this->assertEquals($cwd, $proc->getWorkingDirectory());
     }
 
-    public function testCommandWithCwd()
+    public function testCommandWithCwd() : void
     {
         $p = new ProcessFactory();
         $cwd = '/tmp/test';
@@ -23,7 +23,7 @@ class ProcessFactoryTest extends TestCase
         $this->assertEquals($cwd, $proc->getWorkingDirectory());
     }
 
-    public function testGetEnv()
+    public function testGetEnv() : void
     {
         $factory = new ProcessFactory();
         $process = $factory->getProcess(['echo', 'test'], null, ['TEST' => 1]);

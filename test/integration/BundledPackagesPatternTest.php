@@ -44,7 +44,7 @@ class BundledPackagesPatternTest extends ComposerUpdateIntegrationBase
      */
     private $targetPackages = ['drupal/coffee', 'drupal/gin'];
 
-    public function testWildcardBundledPackagesProduceSingleUpdateCommand()
+    public function testWildcardBundledPackagesProduceSingleUpdateCommand() : void
     {
         $this->runtestExpectedOutput();
         $matchingCommands = array_filter($this->composerUpdateCommands, function (array $command): bool {
@@ -64,7 +64,7 @@ class BundledPackagesPatternTest extends ComposerUpdateIntegrationBase
         }
     }
 
-    protected function handleExecutorReturnCallback(array $cmd, &$return)
+    protected function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         if (isset($cmd[0], $cmd[1]) && $cmd[0] === 'composer' && $cmd[1] === 'update') {
             if (array_intersect($this->targetPackages, $cmd)) {

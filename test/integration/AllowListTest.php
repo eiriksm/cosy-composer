@@ -13,7 +13,7 @@ class AllowListTest extends ComposerUpdateIntegrationBase
     protected $hasPatchOnly = false;
     protected ?string $packageForUpdateOutput = 'psr/cache';
 
-    public function testAllowList()
+    public function testAllowList() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals($this->hasUpdatedPsrLog, false);
@@ -26,7 +26,7 @@ class AllowListTest extends ComposerUpdateIntegrationBase
         return '{"installed": [{"name": "psr/log", "version": "1.1.4", "latest": "1.1.0", "latest-status": "semver-safe-update"},{"name": "psr/cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"}]}';
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $cmd_string = implode(' ', $cmd);
         if (strpos($cmd_string, 'psr/log') !== false) {

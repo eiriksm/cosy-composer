@@ -11,7 +11,7 @@ class SymfonyGroupRulesTest extends ComposerUpdateIntegrationBase
     protected $hasAutoMerge = true;
     protected $checkPrUrl = true;
 
-    public function testSymfonyGroupWithAutoMerge()
+    public function testSymfonyGroupWithAutoMerge() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals($this->prParams['head'], 'symfony-group');

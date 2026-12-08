@@ -12,14 +12,14 @@ class DrupalContribGroupRuleTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '2.0.1';
     protected $checkPrUrl = true;
 
-    public function testDrupalContribGroup()
+    public function testDrupalContribGroup() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals('drupal-contrib', $this->prParams['head']);
         self::assertEquals('Update group `Drupal Contrib Modules`', $this->prParams["title"]);
     }
 
-    public function testDrupalContribGroupWithAssignees()
+    public function testDrupalContribGroupWithAssignees() : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

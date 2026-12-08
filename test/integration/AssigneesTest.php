@@ -15,7 +15,7 @@ class AssigneesTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected $checkPrUrl = true;
 
-    public function testAssignees()
+    public function testAssignees() : void
     {
         $found_assignees = false;
         $project = new ProjectData();
@@ -43,7 +43,7 @@ class AssigneesTest extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider assigneesProvider
      */
-    public function testAssigneesProgrammatic(bool $setting)
+    public function testAssigneesProgrammatic(bool $setting) : void
     {
         $found_assignees = false;
         $this->cosy->setAssigneesAllowed($setting);

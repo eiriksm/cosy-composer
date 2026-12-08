@@ -88,17 +88,17 @@ abstract class BaseUpdater implements UpdaterInterface
 
     protected bool $authenticatedUsernameFetched = false;
 
-    public function setForkUser(string $user)
+    public function setForkUser(string $user) : void
     {
         $this->forkUser = $user;
     }
 
-    public function setIsPrivate($is_private)
+    public function setIsPrivate($is_private) : void
     {
         $this->isPrivate = $is_private;
     }
 
-    protected function preparePrClient()
+    protected function preparePrClient() : void
     {
         // No-op, we just want it compatible with the interface.
     }
@@ -121,17 +121,17 @@ abstract class BaseUpdater implements UpdaterInterface
         return $this->authenticatedUsername;
     }
 
-    public function setClient(ProviderInterface $client)
+    public function setClient(ProviderInterface $client) : void
     {
         $this->client = $client;
     }
 
-    public function setProjectData(ProjectData $projectData)
+    public function setProjectData(ProjectData $projectData) : void
     {
         $this->projectData = $projectData;
     }
 
-    public function setMessageFactory(ViolinistMessages $messageFactory)
+    public function setMessageFactory(ViolinistMessages $messageFactory) : void
     {
         $this->messageFactory = $messageFactory;
     }
@@ -141,7 +141,7 @@ abstract class BaseUpdater implements UpdaterInterface
         return $this->initialComposerLockData;
     }
 
-    protected function log($message, $type = 'message', $context = [])
+    protected function log($message, $type = 'message', $context = []) : void
     {
         $this->getLogger()->log('info', new Message($message, $type), $context);
     }
@@ -166,7 +166,7 @@ abstract class BaseUpdater implements UpdaterInterface
         return $this->executer->executeCommand($command, $log, $timeout, $env);
     }
 
-    public function setCWD($dir)
+    public function setCWD($dir) : void
     {
         $this->cwd = $dir;
     }
@@ -182,7 +182,7 @@ abstract class BaseUpdater implements UpdaterInterface
     /**
      * @param \eiriksm\CosyComposer\CommandExecuter $executer
      */
-    public function setExecuter($executer)
+    public function setExecuter($executer) : void
     {
         $this->executer = $executer;
     }
@@ -378,7 +378,7 @@ abstract class BaseUpdater implements UpdaterInterface
         return $this->fetcher;
     }
 
-    protected function closeOutdatedPrsForPackage($package_name, $current_version, Config $config, $pr_id, NamedPrs $prs_named, $default_branch)
+    protected function closeOutdatedPrsForPackage($package_name, $current_version, Config $config, $pr_id, NamedPrs $prs_named, $default_branch) : void
     {
         $fake_item = (object) [
             'name' => $package_name,

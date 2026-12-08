@@ -35,7 +35,7 @@ class UpdateBranchTitleChangedPopulateTest extends UpdateBranchTitleChangedTest
         $this->cosy->getCheckerFactory()->setChecker($checker);
     }
 
-    public function testSecUpdateUpdatesBranchPopulateBasedOnDrupal()
+    public function testSecUpdateUpdatesBranchPopulateBasedOnDrupal() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Updating the PR of drupal/core-recommended since the computed title does not match the title.', $this->cosy);

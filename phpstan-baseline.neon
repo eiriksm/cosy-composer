@@ -1,11 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:attachDrupalAdvisories\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:attachDrupalAdvisories\\(\\) has parameter \\$alerts with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -17,21 +12,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:chdir\\(\\) has parameter \\$dir with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:cleanRepoForCommit\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:cleanUp\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:closeOutdatedPrsForPackage\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -56,11 +36,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:closePrsForNoLongerRelevantPackages\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:closePrsForNoLongerRelevantPackages\\(\\) has parameter \\$all_outdated_package_names with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -76,27 +51,7 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:commitFiles\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:commitFiles\\(\\) has parameter \\$msg with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:commitFilesForAll\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:commitFilesForGroup\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:commitFilesForPackage\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -141,11 +96,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:exportEnvVars\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:getPrParamsCreator\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -171,11 +121,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:handleDrupalContribSa\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:handleDrupalContribSa\\(\\) has parameter \\$cdata with no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -191,11 +136,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:handlePossibleUpdatePrScenario\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:handlePossibleUpdatePrScenario\\(\\) has parameter \\$branch_name with no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -207,16 +147,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:handlePossibleUpdatePrScenario\\(\\) has parameter \\$security_update with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:handleTimeIntervalSetting\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:handleUpdateAll\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -246,22 +176,12 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:log\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:log\\(\\) has parameter \\$context with no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:log\\(\\) has parameter \\$type with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:pushCode\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -281,22 +201,7 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:run\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:runAuthExport\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:runAuthExport\\(\\) has parameter \\$hostname with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:runAuthExportToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -311,37 +216,7 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setAssigneesAllowed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setAuthentication\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setCWD\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setCWD\\(\\) has parameter \\$dir with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setExecuter\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setForkUser\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setGithubAuth\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -356,52 +231,7 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setLogger\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setProject\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setProviderFactory\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setSlug\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setTmpDir\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setTokenUrl\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setTokens\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setTokens\\(\\) has parameter \\$tokens with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setUntouchedUserToken\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setUrl\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -411,22 +241,7 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setUserToken\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setUserToken\\(\\) has parameter \\$user_token with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setViolinistHostname\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:switchBranch\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -492,11 +307,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:notice\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:setLogger\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyLogger.php
 
@@ -586,22 +396,12 @@ parameters:
 			path: src/Helpers.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:handleAutoMerge\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:handleAutoMerge\\(\\) has parameter \\$pullRequest with no type specified\\.$#"
 			count: 1
 			path: src/Helpers.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:handleAutoMerge\\(\\) has parameter \\$security_update with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:handleLabels\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Helpers.php
 
@@ -716,11 +516,6 @@ parameters:
 			path: src/Message.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Message\\:\\:setContext\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Message.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:checkDirectory\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/NativeComposerChecker.php
@@ -739,11 +534,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:getProcess\\(\\) has parameter \\$command with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/NativeComposerChecker.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:cleanupBody\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:cleanupBody\\(\\) has parameter \\$body with no type specified\\.$#"
@@ -896,11 +686,6 @@ parameters:
 			path: src/PrParamsCreator.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:setAssigneesAllowed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:\\$assigneesAllowed has no type specified\\.$#"
 			count: 1
 			path: src/PrParamsCreator.php
@@ -951,11 +736,6 @@ parameters:
 			path: src/ProcessFactoryWrapper.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactoryWrapper\\:\\:setExecutor\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/ProcessFactoryWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:__construct\\(\\) has parameter \\$command with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/ProcessWrapper.php
@@ -967,11 +747,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:run\\(\\) has parameter \\$env with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:setExecutor\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/ProcessWrapper.php
 
@@ -1526,11 +1301,6 @@ parameters:
 			path: src/Providers/NamedPrs.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:commitNewFiles\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:commitNewFiles\\(\\) has parameter \\$branch with no type specified\\.$#"
 			count: 1
 			path: src/Providers/PublicGithubWrapper.php
@@ -1581,11 +1351,6 @@ parameters:
 			path: src/Providers/PublicGithubWrapper.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:forceUpdateBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:forceUpdateBranch\\(\\) has parameter \\$branch with no type specified\\.$#"
 			count: 1
 			path: src/Providers/PublicGithubWrapper.php
@@ -1606,27 +1371,7 @@ parameters:
 			path: src/Providers/PublicGithubWrapper.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:setHttpClient\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:setProject\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:setUrlFromTokenUrl\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:setUrlFromTokenUrl\\(\\) has parameter \\$url with no type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:setUserToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/PublicGithubWrapper.php
 
@@ -1661,11 +1406,6 @@ parameters:
 			path: src/SecurityCheckerFactory.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\SecurityCheckerFactory\\:\\:setChecker\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/SecurityCheckerFactory.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:__construct\\(\\) has parameter \\$other_tokens with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/TokenChooser.php
@@ -1676,22 +1416,12 @@ parameters:
 			path: src/TokenChooser.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:addTokens\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/TokenChooser.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:addTokens\\(\\) has parameter \\$tokens with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/TokenChooser.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:getChosenToken\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/TokenChooser.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:setUserToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/TokenChooser.php
 
@@ -1709,16 +1439,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:\\$url has no type specified\\.$#"
 			count: 1
 			path: src/TokenChooser.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:cleanRepoForCommit\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:closeOutdatedPrsForPackage\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:closeOutdatedPrsForPackage\\(\\) has parameter \\$current_version with no type specified\\.$#"
@@ -1741,22 +1461,7 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:commitFiles\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:commitFiles\\(\\) has parameter \\$msg with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:commitFilesForGroup\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:commitFilesForPackage\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
@@ -1836,11 +1541,6 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:log\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:log\\(\\) has parameter \\$context with no type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
@@ -1852,16 +1552,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:log\\(\\) has parameter \\$type with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:preparePrClient\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:pushCode\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
@@ -1931,17 +1621,7 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:runAuthExport\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:runAuthExport\\(\\) has parameter \\$hostname with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:runAuthExportToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
@@ -1956,77 +1636,12 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setAssigneesAllowed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setAuthentication\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setCWD\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setCWD\\(\\) has parameter \\$dir with no type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setClient\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setExecuter\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setForkUser\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setIsPrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setIsPrivate\\(\\) has parameter \\$is_private with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setMessageFactory\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setProjectData\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setSlug\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setTmpDir\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:setUntouchedUserToken\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:switchBranch\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
@@ -2331,16 +1946,6 @@ parameters:
 			path: test/integration/AllowListDirectDevTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectDevTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListDirectDevTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectDevTest\\:\\:testAllowList\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListDirectDevTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectDevTest\\:\\:\\$hasUpdatedConsole has no type specified\\.$#"
 			count: 1
 			path: test/integration/AllowListDirectDevTest.php
@@ -2372,16 +1977,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTest\\:\\:createUpdateJsonFromData\\(\\) has parameter \\$version with no type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListDirectTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListDirectTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTest\\:\\:testAllowList\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/AllowListDirectTest.php
 
@@ -2421,16 +2016,6 @@ parameters:
 			path: test/integration/AllowListDirectTestNoOtherAllowListTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTestNoOtherAllowListTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListDirectTestNoOtherAllowListTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTestNoOtherAllowListTest\\:\\:testAllowList\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListDirectTestNoOtherAllowListTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTestNoOtherAllowListTest\\:\\:\\$hasUpdatedConsole has no type specified\\.$#"
 			count: 1
 			path: test/integration/AllowListDirectTestNoOtherAllowListTest.php
@@ -2466,16 +2051,6 @@ parameters:
 			path: test/integration/AllowListTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListTest\\:\\:testAllowList\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListTest\\:\\:\\$hasPatchOnly has no type specified\\.$#"
 			count: 1
 			path: test/integration/AllowListTest.php
@@ -2496,29 +2071,9 @@ parameters:
 			path: test/integration/AssigneesTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AssigneesTest\\:\\:testAssignees\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AssigneesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AssigneesTest\\:\\:testAssigneesProgrammatic\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AssigneesTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AssigneesTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/AssigneesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AuthExportTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AuthExportTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AuthExportTest\\:\\:testTokensAuthExported\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AuthExportTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AuthExportTest\\:\\:\\$hasExportedBitbucket has no type specified\\.$#"
@@ -2561,11 +2116,6 @@ parameters:
 			path: test/integration/AutoMergeBase.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AutoMergeBase\\:\\:testAutomerge\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AutoMergeBase.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AutoMergeBase\\:\\:testAutomerge\\(\\) has parameter \\$should_have_updated with no type specified\\.$#"
 			count: 1
 			path: test/integration/AutoMergeBase.php
@@ -2574,11 +2124,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutoMergeBase\\:\\:\\$isUpdate has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutoMergeBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeMethodTest\\:\\:testAutomerge\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeMethodTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeMethodTest\\:\\:testAutomerge\\(\\) has parameter \\$should_have_updated with no type specified\\.$#"
@@ -2741,22 +2286,12 @@ parameters:
 			path: test/integration/AutomergeUpdateAllTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:assertOutputContainsMessage\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:assertOutputContainsMessage\\(\\) has parameter \\$c with no type specified\\.$#"
 			count: 1
 			path: test/integration/Base.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:assertOutputContainsMessage\\(\\) has parameter \\$message with no type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:createComposerFileFromFixtures\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/Base.php
 
@@ -2791,11 +2326,6 @@ parameters:
 			path: test/integration/Base.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:ensureMockExecuterProvidesLastOutput\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:ensureMockExecuterProvidesLastOutput\\(\\) has parameter \\$mock_executer with no type specified\\.$#"
 			count: 1
 			path: test/integration/Base.php
@@ -2826,11 +2356,6 @@ parameters:
 			path: test/integration/Base.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:getMockOutputWithUpdate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:getMockOutputWithUpdate\\(\\) has parameter \\$package with no type specified\\.$#"
 			count: 1
 			path: test/integration/Base.php
@@ -2856,11 +2381,6 @@ parameters:
 			path: test/integration/Base.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:placeComposerLockContentsFromFixture\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:placeComposerLockContentsFromFixture\\(\\) has parameter \\$dir with no type specified\\.$#"
 			count: 1
 			path: test/integration/Base.php
@@ -2871,32 +2391,12 @@ parameters:
 			path: test/integration/Base.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:processLastOutput\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:processLastOutput\\(\\) has parameter \\$output with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: test/integration/Base.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:registerProviderFactory\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:registerProviderFactory\\(\\) has parameter \\$c with no type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:setDummyGithubProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:setupDirectory\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/Base.php
 
@@ -2951,21 +2451,6 @@ parameters:
 			path: test/integration/BitbucketIntegrationTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BitbucketIntegrationTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BitbucketIntegrationTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BitbucketIntegrationTest\\:\\:testUpdateAppPass\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BitbucketIntegrationTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BitbucketIntegrationTest\\:\\:testUpdateOauthToken\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BitbucketIntegrationTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\BitbucketIntegrationTest\\:\\:\\$commandStringToFind has no type specified\\.$#"
 			count: 1
 			path: test/integration/BitbucketIntegrationTest.php
@@ -2974,11 +2459,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\BitbucketIntegrationTest\\:\\:\\$foundMessage has no type specified\\.$#"
 			count: 1
 			path: test/integration/BitbucketIntegrationTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListFromExtendTest\\:\\:massageComposerJson\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BlockListFromExtendTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListFromExtendTest\\:\\:massageComposerJson\\(\\) has parameter \\$composer_contents with no type specified\\.$#"
@@ -2991,17 +2471,7 @@ parameters:
 			path: test/integration/BlockListTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListTest\\:\\:massageComposerJson\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BlockListTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListTest\\:\\:massageComposerJson\\(\\) has parameter \\$composer_contents with no type specified\\.$#"
-			count: 1
-			path: test/integration/BlockListTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListTest\\:\\:testNoUpdatesBecauseBlockListedWildcard\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/BlockListTest.php
 
@@ -3011,19 +2481,9 @@ parameters:
 			path: test/integration/BlockListTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListTest\\:\\:testNoUpdatesBecauseBlocklisted\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BlockListTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListTest\\:\\:testNoUpdatesBecauseBlocklisted\\(\\) has parameter \\$opt with no type specified\\.$#"
 			count: 1
 			path: test/integration/BlockListTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerTest\\:\\:testBranchPrefixUsed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixOnePerTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -3041,11 +2501,6 @@ parameters:
 			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest\\:\\:testBranchPrefixUsedAndOnePer\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest.php
@@ -3056,29 +2511,9 @@ parameters:
 			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest\\:\\:testBranchPrefixUsedAndOnePer\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateTest\\:\\:testBranchPrefixUsedAndOnePer\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixOnePerUnexpectedUpdateTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/BranchPrefixOnePerUnexpectedUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixTest\\:\\:testBranchPrefixUsed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixTest\\:\\:testBranchPrefixUsedNotLatest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -3086,29 +2521,9 @@ parameters:
 			path: test/integration/BranchPrefixTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BundledPackagesPatternTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BundledPackagesPatternTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BundledPackagesPatternTest\\:\\:testWildcardBundledPackagesProduceSingleUpdateCommand\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BundledPackagesPatternTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\BundledPackagesPatternTest\\:\\:\\$updateJson has no type specified\\.$#"
 			count: 1
 			path: test/integration/BundledPackagesPatternTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CanNotUpdateFlagDoesNotPersistTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CanNotUpdateFlagDoesNotPersistTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CanNotUpdateFlagDoesNotPersistTest\\:\\:testCanNotUpdateFlagDoesNotPersist\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CanNotUpdateFlagDoesNotPersistTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CanNotUpdateFlagDoesNotPersistTest\\:\\:\\$updateJson has no type specified\\.$#"
@@ -3124,11 +2539,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseAllPrsNoUpdatesTest\\:\\:\\$expectedClosedPrs has no type specified\\.$#"
 			count: 1
 			path: test/integration/CloseAllPrsNoUpdatesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedBase\\:\\:testOutdatedClosed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedBase.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedBase\\:\\:\\$closedPrs has no type specified\\.$#"
@@ -3151,11 +2561,6 @@ parameters:
 			path: test/integration/CloseOutdatedNewPrCreatedTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedNewPrSwitchedToOnePerTest\\:\\:testOutdatedClosed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedNewPrSwitchedToOnePerTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedNewPrSwitchedToOnePerTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/CloseOutdatedNewPrSwitchedToOnePerTest.php
@@ -3166,39 +2571,14 @@ parameters:
 			path: test/integration/CloseOutdatedNewPrSwitchedToOnePerTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedSkipExistingSwitchedToOnePerTest\\:\\:testOutdatedClosed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedSkipExistingSwitchedToOnePerTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedSkipExistingSwitchedToOnePerTest\\:\\:\\$expectedClosedPrs has no type specified\\.$#"
 			count: 1
 			path: test/integration/CloseOutdatedSkipExistingSwitchedToOnePerTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedSkipExistingTest\\:\\:testOutdatedClosed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedSkipExistingTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedSkipExistingTest\\:\\:testOutdatedNoDefaultBase\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedSkipExistingTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedSkipExistingTest\\:\\:\\$expectedClosedPrs has no type specified\\.$#"
 			count: 1
 			path: test/integration/CloseOutdatedSkipExistingTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedSkipExistingUnexpectedBranchTest\\:\\:testOutdatedClosed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedSkipExistingUnexpectedBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedSkipExistingUnexpectedBranchTest\\:\\:testOutdatedNoDefaultBase\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedSkipExistingUnexpectedBranchTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedSkipExistingUnexpectedBranchTest\\:\\:\\$expectedClosedPrs has no type specified\\.$#"
@@ -3226,11 +2606,6 @@ parameters:
 			path: test/integration/CloseOutdatedUpdateBranchTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedUpdateBranchTest\\:\\:testGitlabUpdateBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedUpdateBranchTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedUpdateBranchTest\\:\\:\\$exceptionClass has no type specified\\.$#"
 			count: 1
 			path: test/integration/CloseOutdatedUpdateBranchTest.php
@@ -3239,11 +2614,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedUpdateBranchTest\\:\\:\\$expectedClosedPrs has no type specified\\.$#"
 			count: 1
 			path: test/integration/CloseOutdatedUpdateBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedUpdateCrashedTest\\:\\:placeUpdatedComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedUpdateCrashedTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedUpdateCrashedTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -3256,11 +2626,6 @@ parameters:
 			path: test/integration/CloseOutdatedUpdateCrashedTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsIndirectNoLongerRelevantTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ClosePrsIndirectNoLongerRelevantTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsIndirectNoLongerRelevantTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/ClosePrsIndirectNoLongerRelevantTest.php
@@ -3269,11 +2634,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsIndirectNoLongerRelevantTest\\:\\:\\$expectedClosedPrs has no type specified\\.$#"
 			count: 1
 			path: test/integration/ClosePrsIndirectNoLongerRelevantTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsIndirectStillRelevantTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ClosePrsIndirectStillRelevantTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsIndirectStillRelevantTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -3286,11 +2646,6 @@ parameters:
 			path: test/integration/ClosePrsIndirectStillRelevantTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsIndirectWithDirectStillRelevantTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ClosePrsIndirectWithDirectStillRelevantTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsIndirectWithDirectStillRelevantTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/ClosePrsIndirectWithDirectStillRelevantTest.php
@@ -3299,11 +2654,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsIndirectWithDirectStillRelevantTest\\:\\:\\$expectedClosedPrs has no type specified\\.$#"
 			count: 1
 			path: test/integration/ClosePrsIndirectWithDirectStillRelevantTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsNotTrulyOutdatedPackageTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ClosePrsNotTrulyOutdatedPackageTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsNotTrulyOutdatedPackageTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -3324,11 +2674,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsRemovedPackageTest\\:\\:\\$expectedClosedPrs has no type specified\\.$#"
 			count: 1
 			path: test/integration/ClosePrsRemovedPackageTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsUpdatedPackageTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ClosePrsUpdatedPackageTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ClosePrsUpdatedPackageTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -3356,21 +2701,6 @@ parameters:
 			path: test/integration/CommitMessageTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CommitMessageTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CommitMessageTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CommitMessageTest\\:\\:testCommitMessage\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CommitMessageTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CommitMessageTest\\:\\:testNewCommit\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CommitMessageTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\CommitMessageTest\\:\\:\\$commitCommand has no type specified\\.$#"
 			count: 1
 			path: test/integration/CommitMessageTest.php
@@ -3381,22 +2711,7 @@ parameters:
 			path: test/integration/CommitMessageTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateExitOneForGroupTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateExitOneForGroupTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateExitOneForGroupTest\\:\\:processLastOutput\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateExitOneForGroupTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateExitOneForGroupTest\\:\\:processLastOutput\\(\\) has parameter \\$output with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateExitOneForGroupTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateExitOneForGroupTest\\:\\:testGroupUpdatesExistCodeOneOnComposerUpdate\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/ComposerUpdateExitOneForGroupTest.php
 
@@ -3406,42 +2721,12 @@ parameters:
 			path: test/integration/ComposerUpdateExitOneForGroupTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateFailsTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateFailsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateFailsTest\\:\\:testUpdatesFoundButComposerUpdateFails\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateFailsTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateIntegrationBase\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/ComposerUpdateIntegrationBase.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateIntegrationBase\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateIntegrationBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateIntegrationBase\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateIntegrationBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateIntegrationBase\\:\\:placeInitialComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateIntegrationBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateIntegrationBase\\:\\:placeUpdatedComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateIntegrationBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateIntegrationBase\\:\\:runtestExpectedOutput\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/ComposerUpdateIntegrationBase.php
 
@@ -3471,82 +2756,12 @@ parameters:
 			path: test/integration/ComposerUpdateIntegrationBase.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:testEndToEnd\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:testEndToEndButNotUpdatedWithDependencies\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:testEndToEndCustomDescription\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:testEndToEndNotPrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:testUpdateAvailableButUpdatedToOther\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:testUpdatedAndNewInstalled\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:testUpdatesFoundButNotSemverValidButStillAllowed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:testUpdatesFoundButProviderDoesNotAuthenticate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateUpdateTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateUpdateTest\\:\\:\\$commandWeAreLookingForCalled has no type specified\\.$#"
 			count: 1
 			path: test/integration/ComposerUpdateUpdateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ConfigBranchOrderTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ConfigBranchOrderTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ConfigBranchOrderTest\\:\\:placeInitialComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ConfigBranchOrderTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ConfigBranchOrderTest\\:\\:testUpdateInCorrectBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ConfigBranchOrderTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ConfigBranchTest\\:\\:getEnvVariations\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ConfigBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ConfigBranchTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ConfigBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ConfigBranchTest\\:\\:testConfigBranch\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/ConfigBranchTest.php
 
@@ -3561,11 +2776,6 @@ parameters:
 			path: test/integration/DefaultBranchTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DefaultBranchTest\\:\\:testUpdates\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DefaultBranchTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DefaultBranchTest\\:\\:testUpdates\\(\\) has parameter \\$expected_default_branch with no type specified\\.$#"
 			count: 1
 			path: test/integration/DefaultBranchTest.php
@@ -3576,49 +2786,14 @@ parameters:
 			path: test/integration/DefaultBranchTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DevDepsRemovedIndirectTest\\:\\:testDevNameNotFail\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DevDepsRemovedIndirectTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\DevDepsRemovedIndirectTest\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/DevDepsRemovedIndirectTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DevDepsRemovedTest\\:\\:testDevNameNotFail\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DevDepsRemovedTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DevMasterInUpdatedPackagesTest\\:\\:testUpdatesInPackagesUpdated\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DevMasterInUpdatedPackagesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalContribAndCoreWithAssigneesTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalContribAndCoreWithAssigneesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalContribAndCoreWithAssigneesTest\\:\\:testDrupalContribGetAssigneesButCoreDoesNot\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalContribAndCoreWithAssigneesTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalContribAndCoreWithAssigneesTest\\:\\:\\$updateJson has no type specified\\.$#"
 			count: 1
 			path: test/integration/DrupalContribAndCoreWithAssigneesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalContribGroupRuleTest\\:\\:testDrupalContribGroup\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalContribGroupRuleTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalContribGroupRuleTest\\:\\:testDrupalContribGroupWithAssignees\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalContribGroupRuleTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalContribGroupRuleTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -3627,11 +2802,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:getDrupalUpdatesAndSec\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:getMockOutputWithUpdates\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/DrupalRuntimeSecUpdateTest.php
 
@@ -3656,11 +2826,6 @@ parameters:
 			path: test/integration/DrupalRuntimeSecUpdateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeComposerLock\\(\\) has parameter \\$package with no type specified\\.$#"
 			count: 1
 			path: test/integration/DrupalRuntimeSecUpdateTest.php
@@ -3671,27 +2836,12 @@ parameters:
 			path: test/integration/DrupalRuntimeSecUpdateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeInitialComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeUpdatedLockFile\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeUpdatedLockFile\\(\\) has parameter \\$package with no type specified\\.$#"
 			count: 1
 			path: test/integration/DrupalRuntimeSecUpdateTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeUpdatedLockFile\\(\\) has parameter \\$version with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:testDrupalSecUpdates\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/DrupalRuntimeSecUpdateTest.php
 
@@ -3711,31 +2861,6 @@ parameters:
 			path: test/integration/DrupalRuntimeSecUpdateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ErrorCommittingTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ErrorCommittingTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ErrorCommittingTest\\:\\:testUpdatesRunButErrorCommiting\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ErrorCommittingTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ErrorPushingTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ErrorPushingTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ErrorPushingTest\\:\\:testUpdatesRunButErrorPushing\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ErrorPushingTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ExtendsMultipleLevelsTest\\:\\:createComposerFileFromFixtures\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ExtendsMultipleLevelsTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ExtendsMultipleLevelsTest\\:\\:createComposerFileFromFixtures\\(\\) has parameter \\$dir with no type specified\\.$#"
 			count: 1
 			path: test/integration/ExtendsMultipleLevelsTest.php
@@ -3744,31 +2869,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ExtendsMultipleLevelsTest\\:\\:createComposerFileFromFixtures\\(\\) has parameter \\$filename with no type specified\\.$#"
 			count: 1
 			path: test/integration/ExtendsMultipleLevelsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ExtendsMultipleLevelsTest\\:\\:testExtendsMultipleLevels\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ExtendsMultipleLevelsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FailTest\\:\\:testGitFail\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/FailTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FailTest\\:\\:testInvalidComposerFile\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/FailTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FailTest\\:\\:testInvalidUpdateData\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/FailTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FailTest\\:\\:testNoComposerFile\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/FailTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FakeGitlab\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
@@ -3806,11 +2906,6 @@ parameters:
 			path: test/integration/FakeGitlabClient.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FakeGitlabClient\\:\\:appendCall\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/FakeGitlabClient.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FakeGitlabClient\\:\\:appendCall\\(\\) has parameter \\$call with no type specified\\.$#"
 			count: 1
 			path: test/integration/FakeGitlabClient.php
@@ -3836,29 +2931,9 @@ parameters:
 			path: test/integration/GitlabIntegrationTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GitlabIntegrationTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GitlabIntegrationTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GitlabIntegrationTest\\:\\:testUpdateToken\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GitlabIntegrationTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\GitlabIntegrationTest\\:\\:\\$foundMessage has no type specified\\.$#"
 			count: 1
 			path: test/integration/GitlabIntegrationTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsAutomergeMethodSecurityTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsAutomergeMethodSecurityTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsAutomergeMethodSecurityTest\\:\\:testGroupRulesApplyDifferentAutoMergeMethodsForSecurityUpdates\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsAutomergeMethodSecurityTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsAutomergeMethodSecurityTest\\:\\:\\$autoMergeMethodsByHead has no type specified\\.$#"
@@ -3876,16 +2951,6 @@ parameters:
 			path: test/integration/GroupsAutomergeMethodSecurityTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsAutomergeMethodTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsAutomergeMethodTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsAutomergeMethodTest\\:\\:testGroupRulesApplyDifferentAutoMergeMethods\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsAutomergeMethodTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsAutomergeMethodTest\\:\\:\\$autoMergeMethodsByHead has no type specified\\.$#"
 			count: 1
 			path: test/integration/GroupsAutomergeMethodTest.php
@@ -3901,16 +2966,6 @@ parameters:
 			path: test/integration/GroupsAutomergeMethodTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsCorrectCommandTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsCorrectCommandTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsCorrectCommandTest\\:\\:testGroupAllPackages\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsCorrectCommandTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsCorrectCommandTest\\:\\:\\$correctCommand has no type specified\\.$#"
 			count: 1
 			path: test/integration/GroupsCorrectCommandTest.php
@@ -3921,22 +2976,7 @@ parameters:
 			path: test/integration/GroupsCorrectCommandTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsForDrupalCoreAndContribTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsForDrupalCoreAndContribTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsForDrupalCoreAndContribTest\\:\\:processLastOutput\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsForDrupalCoreAndContribTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsForDrupalCoreAndContribTest\\:\\:processLastOutput\\(\\) has parameter \\$output with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/GroupsForDrupalCoreAndContribTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsForDrupalCoreAndContribTest\\:\\:testUpdatesGroupedContribAndCore\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/GroupsForDrupalCoreAndContribTest.php
 
@@ -3986,16 +3026,6 @@ parameters:
 			path: test/integration/GroupsPrExistsTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsPrExistsTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsPrExistsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsPrExistsTest\\:\\:testUpdatesGroupedContribAndCorePrExists\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsPrExistsTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsPrExistsTest\\:\\:\\$prsUpdated has no type specified\\.$#"
 			count: 1
 			path: test/integration/GroupsPrExistsTest.php
@@ -4006,29 +3036,14 @@ parameters:
 			path: test/integration/GroupsPrExistsTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\IgnorePlatformRequirementsDisabledTest\\:\\:testIgnorePlatformRequirementsDisabled\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/IgnorePlatformRequirementsDisabledTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\IgnorePlatformRequirementsDisabledTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/IgnorePlatformRequirementsDisabledTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\IgnorePlatformRequirementsTest\\:\\:testIgnorePlatformRequirementsEnabled\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/IgnorePlatformRequirementsTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\IgnorePlatformRequirementsTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/IgnorePlatformRequirementsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\InvalidPackageTest\\:\\:testUpdatesFoundButInvalidPackage\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/InvalidPackageTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelTestBase\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
@@ -4047,11 +3062,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelTestBase\\:\\:getUpdateVariations\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/LabelTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelTestBase\\:\\:testLabels\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/LabelTestBase.php
 
@@ -4091,11 +3101,6 @@ parameters:
 			path: test/integration/LabelsNoUpdateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsTest\\:\\:testLabels\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/LabelsTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsTest\\:\\:testLabels\\(\\) has parameter \\$should_have_updated with no type specified\\.$#"
 			count: 1
 			path: test/integration/LabelsTest.php
@@ -4119,16 +3124,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
 			count: 1
 			path: test/integration/LabelsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LaravelGroupsLabelsTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/LaravelGroupsLabelsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LaravelGroupsLabelsTest\\:\\:testGroupRulesApplyDifferentLabels\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/LaravelGroupsLabelsTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LaravelGroupsLabelsTest\\:\\:\\$labelsByHead has no type specified\\.$#"
@@ -4161,44 +3156,9 @@ parameters:
 			path: test/integration/NativeCheckerTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NoUpdatesTest\\:\\:testNoUpdates\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NoUpdatesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NoUpdatesTest\\:\\:testNoUpdatesBadDataLines\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NoUpdatesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NoUpdatesTest\\:\\:testNoUpdatesWorseDataLines\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NoUpdatesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NotUpdateDevDepsTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NotUpdateDevDepsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NotUpdateDevDepsTest\\:\\:testDevDepsNotUpdated\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NotUpdateDevDepsTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\NotUpdateDevDepsTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/NotUpdateDevDepsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NotUpdatedGroupsForDrupalCoreAndContribTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NotUpdatedGroupsForDrupalCoreAndContribTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NotUpdatedGroupsForDrupalCoreAndContribTest\\:\\:testWhyNotUpdatesGroupedContribAndCore\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NotUpdatedGroupsForDrupalCoreAndContribTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\NotUpdatedGroupsForDrupalCoreAndContribTest\\:\\:\\$updateJson has no type specified\\.$#"
@@ -4206,29 +3166,9 @@ parameters:
 			path: test/integration/NotUpdatedGroupsForDrupalCoreAndContribTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NotUpdatedTest\\:\\:placeUpdatedComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NotUpdatedTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NotUpdatedTest\\:\\:testNotUpdatedInComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NotUpdatedTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\OtherMinorBranchDrupalSecTest\\:\\:getDrupalUpdatesAndSec\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/OtherMinorBranchDrupalSecTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\OutputFromUpdateTest\\:\\:testUpdateOutput\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/OutputFromUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\PackagesRemovedInUpdatesTest\\:\\:testRemovalsInPackagesUpdated\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/PackagesRemovedInUpdatesTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\PackagesRemovedInUpdatesTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -4241,39 +3181,9 @@ parameters:
 			path: test/integration/SelfHostedGitlabIntegrationTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\SelfHostedGitlabIntegrationTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/SelfHostedGitlabIntegrationTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\SelfHostedGitlabIntegrationTest\\:\\:testUpdateToken\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/SelfHostedGitlabIntegrationTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\SelfHostedGitlabIntegrationTest\\:\\:\\$foundMessage has no type specified\\.$#"
 			count: 1
 			path: test/integration/SelfHostedGitlabIntegrationTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\SemverInvalidTest\\:\\:placeInitialComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/SemverInvalidTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\SemverInvalidTest\\:\\:placeUpdatedComposerLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/SemverInvalidTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\SemverInvalidTest\\:\\:testUpdatesFoundButNotSemverValid\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/SemverInvalidTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\SymfonyGroupRulesTest\\:\\:testSymfonyGroupWithAutoMerge\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/SymfonyGroupRulesTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\SymfonyGroupRulesTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -4286,32 +3196,7 @@ parameters:
 			path: test/integration/SymfonyGroupRulesTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\TimeFrameTest\\:\\:testTimeFrame\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/TimeFrameTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\TimeFrameTest\\:\\:testTimeFrameNotOutside\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/TimeFrameTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\TimeFrameTest\\:\\:testTimeFrameWrongFormat\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/TimeFrameTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpToDateRaceConditionTest\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpToDateRaceConditionTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpToDateRaceConditionTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpToDateRaceConditionTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpToDateRaceConditionTest\\:\\:testUpdatesRunButErrorPushing\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/UpToDateRaceConditionTest.php
 
@@ -4326,19 +3211,9 @@ parameters:
 			path: test/integration/UpToDateRaceConditionTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllAssigneesTest\\:\\:testUpdateAllAssignees\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllAssigneesTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllAssigneesTest\\:\\:\\$composerJson has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateAllAssigneesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBase\\:\\:setupMockExecuter\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllBase.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBase\\:\\:\\$branchName has no type specified\\.$#"
@@ -4376,31 +3251,6 @@ parameters:
 			path: test/integration/UpdateAllBase.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBranchNotUpToDateTest\\:\\:runTheExpectedTest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllBranchNotUpToDateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBranchNotUpToDateTest\\:\\:testUpdateAllNotUpToDateBody\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllBranchNotUpToDateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBranchNotUpToDateTest\\:\\:testUpdateAllNotUpToDateSha\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllBranchNotUpToDateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBranchNotUpToDateTest\\:\\:testUpdateAllNotUpToDateShaTitleAndBody\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllBranchNotUpToDateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBranchNotUpToDateTest\\:\\:testUpdateAllNotUpToDateTitle\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllBranchNotUpToDateTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBranchNotUpToDateTest\\:\\:\\$changeBody has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateAllBranchNotUpToDateTest.php
@@ -4416,11 +3266,6 @@ parameters:
 			path: test/integration/UpdateAllBranchNotUpToDateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBranchPrefixTest\\:\\:testUpdateAllPlain\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllBranchPrefixTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBranchPrefixTest\\:\\:\\$branchName has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateAllBranchPrefixTest.php
@@ -4431,24 +3276,9 @@ parameters:
 			path: test/integration/UpdateAllBranchPrefixTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBranchUpToDateTest\\:\\:testUpdateAllUpToDate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllBranchUpToDateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllConventionalTest\\:\\:testUpdateAllPlain\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllConventionalTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllConventionalTest\\:\\:\\$composerJson has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateAllConventionalTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllNoDirectTest\\:\\:testUpdate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllNoDirectTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllNoDirectTest\\:\\:\\$composerJson has no type specified\\.$#"
@@ -4461,42 +3291,12 @@ parameters:
 			path: test/integration/UpdateAllNoDirectTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllNoLockTest\\:\\:testUpdateAllPlainNoLock\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllNoLockTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllSecurityOnlyTest\\:\\:testUpdateAllButNoSecRelease\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllSecurityOnlyTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllSecurityOnlyTest\\:\\:testUpdateallAndSecRelease\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllSecurityOnlyTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllSecurityOnlyTest\\:\\:\\$composerJson has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateAllSecurityOnlyTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllTest\\:\\:testUpdateAllPlain\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllTest\\:\\:testUpdateAllSecurity\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllUpdatePrTest\\:\\:exceptionDataProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllUpdatePrTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllUpdatePrTest\\:\\:testUpdateAllUpdatePR\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateAllUpdatePrTest.php
 
@@ -4516,17 +3316,7 @@ parameters:
 			path: test/integration/UpdateAllUpdatePrTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateBranchTitleChangedPopulateTest\\:\\:testSecUpdateUpdatesBranchPopulateBasedOnDrupal\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateBranchTitleChangedPopulateTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateBranchTitleChangedTest\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateBranchTitleChangedTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateBranchTitleChangedTest\\:\\:testSecUpdateUpdatesBranch\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateBranchTitleChangedTest.php
 
@@ -4536,22 +3326,7 @@ parameters:
 			path: test/integration/UpdateConcurrentAllowSecurityTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentAllowSecurityTest\\:\\:testUpdatesSecurityBeyondConcurrent\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentAllowSecurityTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentClosedStillRelevantTest\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentClosedStillRelevantTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentClosedStillRelevantTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentClosedStillRelevantTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentClosedStillRelevantTest\\:\\:testUpdateConcurrentWithOutdatedBranch\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateConcurrentClosedStillRelevantTest.php
 
@@ -4576,34 +3351,9 @@ parameters:
 			path: test/integration/UpdateConcurrentOutdatedBranchTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentOutdatedBranchTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentOutdatedBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentOutdatedBranchTest\\:\\:testUpdateConcurrentWithOutdatedBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentOutdatedBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentOutdatedBranchTest\\:\\:testUpdateConcurrentWithOutdatedBranchGitlabException\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentOutdatedBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentOutdatedBranchTest\\:\\:testUpdateConcurrentWithUpToDateBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentOutdatedBranchTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentOutdatedBranchTest\\:\\:\\$sha has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateConcurrentOutdatedBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoInConfigBranchTest\\:\\:createComposerFileFromFixtures\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentTwoInConfigBranchTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoInConfigBranchTest\\:\\:createComposerFileFromFixtures\\(\\) has parameter \\$dir with no type specified\\.$#"
@@ -4612,21 +3362,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoInConfigBranchTest\\:\\:createComposerFileFromFixtures\\(\\) has parameter \\$filename with no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentTwoInConfigBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoInConfigBranchTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentTwoInConfigBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoInConfigBranchTest\\:\\:testUpdateConcurrentWithOutdatedBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentTwoInConfigBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoInConfigBranchTest\\:\\:testUpdateConcurrentWithUpToDateBranch\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateConcurrentTwoInConfigBranchTest.php
 
@@ -4646,21 +3381,6 @@ parameters:
 			path: test/integration/UpdateConcurrentTwoTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentTwoTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoTest\\:\\:testUpdateConcurrentWithOutdatedBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentTwoTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoTest\\:\\:testUpdateConcurrentWithUpToDateBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentTwoTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentTwoTest\\:\\:\\$sha has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateConcurrentTwoTest.php
@@ -4671,27 +3391,12 @@ parameters:
 			path: test/integration/UpdateExistingWithAssigneesTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateExistingWithAssigneesTest\\:\\:testPrUpdatedWhenConflict\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateExistingWithAssigneesTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateExistingWithAssigneesTest\\:\\:testPrUpdatedWhenConflict\\(\\) has parameter \\$exception_class with no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateExistingWithAssigneesTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateGitlabAssigneesTest\\:\\:getMockProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateGitlabAssigneesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateGitlabAssigneesTest\\:\\:setDummyGithubProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateGitlabAssigneesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateGitlabAssigneesTest\\:\\:testPrUpdatedWhenConflict\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateGitlabAssigneesTest.php
 
@@ -4721,19 +3426,9 @@ parameters:
 			path: test/integration/UpdateIndirectActualProjectTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectActualProjectTest\\:\\:testUpdateIndirect\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectActualProjectTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectActualProjectTest\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectActualProjectTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectButHasDirectTest\\:\\:testUpdateIndirect\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectButHasDirectTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectButHasDirectTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -4746,11 +3441,6 @@ parameters:
 			path: test/integration/UpdateIndirectButHasDirectTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectSecondLevelTest\\:\\:testUpdateIndirectSecond\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectSecondLevelTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectSecondLevelTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectSecondLevelTest.php
@@ -4761,11 +3451,6 @@ parameters:
 			path: test/integration/UpdateIndirectSecondLevelTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTest\\:\\:testUpdateIndirect\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectTest.php
@@ -4774,16 +3459,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTest\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTwoAncestorsTest\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectTwoAncestorsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTwoAncestorsTest\\:\\:testUpdateIndirectSeveral\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectTwoAncestorsTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTwoAncestorsTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -4816,11 +3491,6 @@ parameters:
 			path: test/integration/UpdateIndirectWithDirectTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectWithDirectTest\\:\\:testUpdateCorrectOne\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectWithDirectTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectWithDirectTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectWithDirectTest.php
@@ -4841,24 +3511,9 @@ parameters:
 			path: test/integration/UpdateIndirectWithDirectTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateInsideConstraintButOtherAvailableTest\\:\\:testUpdate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateInsideConstraintButOtherAvailableTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateInsideConstraintButOtherAvailableTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateInsideConstraintButOtherAvailableTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue107Test\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue107Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue107Test\\:\\:testCheckoutAfterCommitError\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue107Test.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue107Test\\:\\:\\$checkedOutAfterCommitError has no type specified\\.$#"
@@ -4886,29 +3541,9 @@ parameters:
 			path: test/integration/issues/Issue145Test.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue145Test\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue145Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue145Test\\:\\:testIssue145\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue145Test.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue145Test\\:\\:\\$numberOfIstalls has no type specified\\.$#"
 			count: 1
 			path: test/integration/issues/Issue145Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue158Test\\:\\:testIssue158\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue158Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue164Test\\:\\:testRequireDevAdded\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue164Test.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue200Test\\:\\:createUpdateJsonFromData\\(\\) has no return type specified\\.$#"
@@ -4931,39 +3566,9 @@ parameters:
 			path: test/integration/issues/Issue200Test.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue200Test\\:\\:testRequireDevAdded\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue200Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue211Test\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue211Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue211Test\\:\\:testLockDataNotFailed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue211Test.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue211Test\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/issues/Issue211Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue238Test\\:\\:testDevNameNotFail\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue238Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue90Test\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue90Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue90Test\\:\\:testChangelogCalledWithReference\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue90Test.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue90Test\\:\\:\\$called has no type specified\\.$#"
@@ -4971,22 +3576,7 @@ parameters:
 			path: test/integration/issues/Issue90Test.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue92Test\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue92Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue92Test\\:\\:processLastOutput\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue92Test.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue92Test\\:\\:processLastOutput\\(\\) has parameter \\$output with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/issues/Issue92Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue92Test\\:\\:testIssue92\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/issues/Issue92Test.php
 
@@ -5001,34 +3591,9 @@ parameters:
 			path: test/integration/issues/Issue92Test.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue98Test\\:\\:handleExecutorReturnCallback\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue98Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue98Test\\:\\:testIssue98\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue98Test.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue98Test\\:\\:\\$calledCorrectly has no type specified\\.$#"
 			count: 1
 			path: test/integration/issues/Issue98Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ChangelogAttemptsTest\\:\\:testClonedPrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ChangelogAttemptsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ChangelogAttemptsTest\\:\\:testClonedPrivateEvenIfProjectGithub\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ChangelogAttemptsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ChangelogAttemptsTest\\:\\:testClonesForPublicPackage\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ChangelogAttemptsTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyComposerHelperUnitTest\\:\\:getComposerJsonVariations\\(\\) has no return type specified\\.$#"
@@ -5037,11 +3602,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyComposerHelperUnitTest\\:\\:getMyTempDir\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/CosyComposerHelperUnitTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyComposerHelperUnitTest\\:\\:testComposerNameWithMergePlugin\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/CosyComposerHelperUnitTest.php
 
@@ -5164,11 +3724,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyComposerUnitTest\\:\\:testshouldEnablePublicGithubWrapper\\(\\) has parameter \\$expected with no type specified\\.$#"
 			count: 1
 			path: test/unit/CosyComposerUnitTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\CosyLoggerTest\\:\\:testMethods\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/CosyLoggerTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:branchNameProvider\\(\\) has no return type specified\\.$#"
@@ -5311,19 +3866,9 @@ parameters:
 			path: test/unit/LockDataComparerTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\LockDataComparerTest\\:\\:testLockData\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/LockDataComparerTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\LockDataComparerTest\\:\\:testLockData\\(\\) has parameter \\$expected_update_list with no type specified\\.$#"
 			count: 1
 			path: test/unit/LockDataComparerTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\MessageTest\\:\\:testMethods\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/MessageTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\NamedPrsTest\\:\\:testFromCommit\\(\\) has no return type specified\\.$#"
@@ -5356,27 +3901,7 @@ parameters:
 			path: test/unit/PrParamsTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProcessFactoryTest\\:\\:testCommandWithCwd\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ProcessFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProcessFactoryTest\\:\\:testGetEnv\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ProcessFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProcessFactoryTest\\:\\:testGetProcess\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ProcessFactoryTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProviderFactoryTest\\:\\:getHostAndClass\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/ProviderFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProviderFactoryTest\\:\\:testCreateFromHost\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/ProviderFactoryTest.php
 
@@ -5446,11 +3971,6 @@ parameters:
 			path: test/unit/Providers/GitlabProviderTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:configureArguments\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:configureArguments\\(\\) has parameter \\$key with no type specified\\.$#"
 			count: 1
 			path: test/unit/Providers/ProvidersTestBase.php
@@ -5486,42 +4006,7 @@ parameters:
 			path: test/unit/Providers/ProvidersTestBase.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:runAuthenticate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:runAuthenticate\\(\\) has parameter \\$method with no type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testAuthenticate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testAuthenticatePrivate\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testAutomerge\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testBranches\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testDefaultBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/Providers/ProvidersTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\ProvidersTestBase\\:\\:testPrsNamed\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/Providers/ProvidersTestBase.php
 
@@ -5734,26 +4219,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\PublicGithubWrapperTest\\:\\:testUpdatePullRequestWrongStatusCode\\(\\) has parameter \\$mock_response with no type specified\\.$#"
 			count: 1
 			path: test/unit/Providers/PublicGithubWrapperTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\PullRequestsTest\\:\\:testPullrequestTitle\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/PullRequestsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\SecurityCheckerFactoryTest\\:\\:testCheckerSet\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/SecurityCheckerFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\SecurityCheckerFactoryTest\\:\\:testNoCheckerSet\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/SecurityCheckerFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\TokenChooserTest\\:\\:testTokenChooser\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/TokenChooserTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\TokenChooserTest\\:\\:testTokenChooser\\(\\) has parameter \\$check_url with no type specified\\.$#"

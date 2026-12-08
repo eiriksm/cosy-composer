@@ -18,7 +18,7 @@ class Issue158Test extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForFromUpdateOutput = '1.0.2';
     protected ?string $packageVersionForToUpdateOutput = '1.1.3';
 
-    public function testIssue158()
+    public function testIssue158() : void
     {
         $this->getMockOutputWithUpdate('psr/log', '1.0.2', '1.1.3');
         $mock_provider_factory = $this->createMock(ProviderFactory::class);

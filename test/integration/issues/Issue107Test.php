@@ -21,7 +21,7 @@ class Issue107Test extends ComposerUpdateIntegrationBase
 
     protected $checkedOutAfterCommitError = false;
 
-    public function testCheckoutAfterCommitError()
+    public function testCheckoutAfterCommitError() : void
     {
         self::assertFalse($this->checkedOutAfterCommitError);
         $this->runtestExpectedOutput();
@@ -29,7 +29,7 @@ class Issue107Test extends ComposerUpdateIntegrationBase
         self::assertTrue($this->checkedOutAfterCommitError);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $command_string = implode(' ', $cmd);
         if (strpos($command_string, 'git commit composer.json composer.lock -m Update psr/log') === 0) {

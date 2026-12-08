@@ -54,7 +54,7 @@ class IgnorePlatformRequirementsDisabledTest extends ComposerUpdateIntegrationBa
         $this->cosy->setExecuter($mock_executer);
     }
 
-    public function testIgnorePlatformRequirementsDisabled()
+    public function testIgnorePlatformRequirementsDisabled() : void
     {
         $this->runtestExpectedOutput();
 

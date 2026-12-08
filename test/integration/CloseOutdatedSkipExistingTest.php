@@ -15,13 +15,13 @@ class CloseOutdatedSkipExistingTest extends CloseOutdatedBase
     protected ?string $composerAssetFiles = 'composer.close.outdated';
     protected $expectedClosedPrs = [123, 124, 125];
 
-    public function testOutdatedClosed()
+    public function testOutdatedClosed() : void
     {
         parent::testOutdatedClosed();
         self::assertNotEmpty($this->findMessage('No updates that have not already been pushed.', $this->cosy));
     }
 
-    public function testOutdatedNoDefaultBase()
+    public function testOutdatedNoDefaultBase() : void
     {
         $this->defaultSha = null;
         $this->testOutdatedClosed();

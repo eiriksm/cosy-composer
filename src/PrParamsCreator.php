@@ -30,7 +30,7 @@ class PrParamsCreator
         $this->projectData = $projectData;
     }
 
-    public function setAssigneesAllowed(bool $assigneesAllowed)
+    public function setAssigneesAllowed(bool $assigneesAllowed) : void
     {
         $this->assigneesAllowed = $assigneesAllowed;
     }
@@ -106,7 +106,7 @@ class PrParamsCreator
         return $head;
     }
 
-    public static function cleanupBody(Slug $slug, &$body)
+    public static function cleanupBody(Slug $slug, &$body) : void
     {
         if ($slug->getProvider() !== 'bitbucket.org') {
             return;

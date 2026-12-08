@@ -30,7 +30,7 @@ class BitbucketIntegrationTest extends ComposerUpdateIntegrationBase
         return $this->mockProvider;
     }
 
-    public function testUpdateOauthToken()
+    public function testUpdateOauthToken() : void
     {
         $token = 'verysecret';
         $this->commandStringToFind = 'https://x-token-auth:verysecret@bitbucket.org/user/repo.git';
@@ -40,7 +40,7 @@ class BitbucketIntegrationTest extends ComposerUpdateIntegrationBase
         self::assertEquals(true, $this->foundMessage);
     }
 
-    public function testUpdateAppPass()
+    public function testUpdateAppPass() : void
     {
         $token = 'user:verysecret';
         $this->commandStringToFind = 'https://user:verysecret@bitbucket.org/user/repo.git';
@@ -105,7 +105,7 @@ class BitbucketIntegrationTest extends ComposerUpdateIntegrationBase
         self::assertEquals(true, $has_passed_user_and_token);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if (!$this->commandStringToFind) {
             return;

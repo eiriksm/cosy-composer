@@ -19,7 +19,7 @@ class Issue92Test extends ComposerUpdateIntegrationBase
     protected $called = false;
     protected $errorOutput = '';
 
-    public function testIssue92()
+    public function testIssue92() : void
     {
         $this->assertEquals(false, $this->called);
         $this->runtestExpectedOutput();
@@ -29,7 +29,7 @@ Failed to update', $this->cosy);
         $this->assertEquals(true, $this->called);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $cmd_string = implode(' ', $cmd);
         $this->errorOutput = '';
@@ -43,7 +43,7 @@ Failed to update', $this->cosy);
         }
     }
 
-    protected function processLastOutput(array &$output)
+    protected function processLastOutput(array &$output) : void
     {
         $output['stderr'] = $this->errorOutput;
     }

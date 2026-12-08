@@ -12,7 +12,7 @@ class TokenChooserTest extends TestCase
      *
      * @dataProvider tokenChooserProvider
      */
-    public function testTokenChooser($main_url, $main_token, $check_url, $extra_tokens, $expected)
+    public function testTokenChooser($main_url, $main_token, $check_url, $extra_tokens, $expected) : void
     {
         $chooser = new TokenChooser($main_url);
         // Let's test using both setters, and the constructor.

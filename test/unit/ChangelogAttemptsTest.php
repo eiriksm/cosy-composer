@@ -25,7 +25,7 @@ class ChangelogAttemptsTest extends TestCase
         $this->cosy = $this->getMockCosy();
     }
 
-    public function testClonesForPublicPackage()
+    public function testClonesForPublicPackage() : void
     {
         $called = false;
         $mock_executer = $this->getMockExecuterWithReturnCallback(function ($command_array) use (&$called) {
@@ -56,7 +56,7 @@ class ChangelogAttemptsTest extends TestCase
         self::assertEquals(true, $called);
     }
 
-    public function testClonedPrivate()
+    public function testClonedPrivate() : void
     {
         $called = false;
         $mock_executer = $this->getMockExecuterWithReturnCallback(function ($command_array) use (&$called) {
@@ -92,7 +92,7 @@ class ChangelogAttemptsTest extends TestCase
         self::assertEquals(true, $called);
     }
 
-    public function testClonedPrivateEvenIfProjectGithub()
+    public function testClonedPrivateEvenIfProjectGithub() : void
     {
         $called = false;
         $mock_executer = $this->getMockExecuterWithReturnCallback(function ($command_array) use (&$called) {

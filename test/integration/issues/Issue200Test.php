@@ -19,7 +19,7 @@ class Issue200Test extends ComposerUpdateIntegrationBase
         return sprintf('{"installed": [{"name": "%s", "version": "%s", "latest": "%s", "latest-status": "up-to-date"}]}', $package, $version, $new_version);
     }
 
-    public function testRequireDevAdded()
+    public function testRequireDevAdded() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('No updates found', $this->cosy);

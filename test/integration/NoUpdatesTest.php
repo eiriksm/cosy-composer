@@ -6,7 +6,7 @@ use eiriksm\CosyComposer\CommandExecuter;
 
 class NoUpdatesTest extends Base
 {
-    public function testNoUpdates()
+    public function testNoUpdates() : void
     {
         $c = $this->getMockCosy();
         $dir = '/tmp/' . uniqid();
@@ -36,7 +36,7 @@ class NoUpdatesTest extends Base
         $this->assertEquals(true, $called);
     }
 
-    public function testNoUpdatesBadDataLines()
+    public function testNoUpdatesBadDataLines() : void
     {
         $c = $this->getMockCosy();
         $dir = '/tmp/' . uniqid();
@@ -67,7 +67,7 @@ class NoUpdatesTest extends Base
         $this->assertEquals(true, $called);
     }
 
-    public function testNoUpdatesWorseDataLines()
+    public function testNoUpdatesWorseDataLines() : void
     {
         $c = $this->getMockCosy();
         $dir = '/tmp/' . uniqid();

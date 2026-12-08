@@ -15,7 +15,7 @@ class CosyLogger implements LoggerInterface
     /**
      * @param mixed $logger
      */
-    public function setLogger($logger)
+    public function setLogger($logger) : void
     {
         $this->logger = $logger;
     }

@@ -28,14 +28,14 @@ class GroupsCorrectCommandTest extends ComposerUpdateIntegrationBase
 }
 ';
 
-    public function testGroupAllPackages()
+    public function testGroupAllPackages() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();
         self::assertEquals(true, $this->correctCommand);
     }
 
-    public function handleExecutorReturnCallback(array $cmd, &$return)
+    public function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         // If it contains all of these items it seems to be the contrib update
         // command.

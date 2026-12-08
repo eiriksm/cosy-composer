@@ -12,7 +12,7 @@ class DevDepsRemovedTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected ?string $composerAssetFiles = 'composer-non-dev';
 
-    public function testDevNameNotFail()
+    public function testDevNameNotFail() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('No updates found', $this->cosy);

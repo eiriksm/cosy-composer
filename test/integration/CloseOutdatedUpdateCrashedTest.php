@@ -12,7 +12,7 @@ class CloseOutdatedUpdateCrashedTest extends CloseOutdatedTest
     protected $checkPrUrl = false;
     protected $expectedClosedPrs = [];
 
-    protected function placeUpdatedComposerLock()
+    protected function placeUpdatedComposerLock() : void
     {
         throw new NotUpdatedException('Not updated sorry');
     }

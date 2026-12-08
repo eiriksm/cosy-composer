@@ -6,7 +6,10 @@ use Violinist\SymfonyCloudSecurityChecker\SecurityChecker;
 
 class NativeComposerChecker extends SecurityChecker
 {
-    public function checkDirectory($dir)
+    /**
+     * @return array<string, mixed>
+     */
+    public function checkDirectory($dir) : array
     {
         // Simply run the composer audit command in the directory in here.
         $command = [

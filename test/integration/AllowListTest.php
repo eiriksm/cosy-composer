@@ -21,7 +21,7 @@ class AllowListTest extends ComposerUpdateIntegrationBase
         self::assertEquals($this->hasPatchOnly, true);
     }
 
-    protected function createUpdateJsonFromData($package, $version, $new_version)
+    protected function createUpdateJsonFromData($package, $version, $new_version) : string
     {
         return '{"installed": [{"name": "psr/log", "version": "1.1.4", "latest": "1.1.0", "latest-status": "semver-safe-update"},{"name": "psr/cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"}]}';
     }

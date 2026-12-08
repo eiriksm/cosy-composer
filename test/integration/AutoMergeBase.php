@@ -10,7 +10,7 @@ abstract class AutoMergeBase extends ComposerUpdateIntegrationBase
 {
     protected $isUpdate = false;
 
-    protected function getBranchesFlattened()
+    protected function getBranchesFlattened() : array
     {
         if (!$this->isUpdate) {
             return [];
@@ -55,7 +55,10 @@ abstract class AutoMergeBase extends ComposerUpdateIntegrationBase
         $this->runtestExpectedOutput();
     }
 
-    public function getUpdateVariations()
+    /**
+     * @return array<int, array{bool}>
+     */
+    public function getUpdateVariations() : array
     {
         return [
             [true],

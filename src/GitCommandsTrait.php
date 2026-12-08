@@ -159,6 +159,9 @@ trait GitCommandsTrait
         }
     }
 
+    /**
+     * @return mixed
+     */
     protected function createPullrequest($pr_params)
     {
         $this->log('Creating pull request from ' . $pr_params['head']);

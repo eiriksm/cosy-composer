@@ -49,7 +49,7 @@ class Bitbucket implements ProviderInterface, LoggerAwareInterface
         $this->client->authenticate(Client::AUTH_OAUTH_TOKEN, $user);
     }
 
-    public function repoIsPrivate(Slug $slug)
+    public function repoIsPrivate(Slug $slug) : bool
     {
         $user = $slug->getUserName();
         $repo = $slug->getUserRepo();
@@ -59,6 +59,9 @@ class Bitbucket implements ProviderInterface, LoggerAwareInterface
         return (bool) $this->cache["repo"]["is_private"];
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function getRepo($user, $repo)
     {
         return $this->client->repositories()->workspaces($user)->show($repo);
@@ -77,6 +80,9 @@ class Bitbucket implements ProviderInterface, LoggerAwareInterface
         return $this->cache["repo"]["mainbranch"]["name"];
     }
 
+    /**
+     * @return array<int, array<string, mixed>>
+     */
     protected function getBranches($user, $repo)
     {
         if (!isset($this->cache['branches'])) {
@@ -91,7 +97,7 @@ class Bitbucket implements ProviderInterface, LoggerAwareInterface
         return $this->cache["branches"]["values"];
     }
 
-    public function getBranchesFlattened(Slug $slug)
+    public function getBranchesFlattened(Slug $slug) : array
     {
         $user = $slug->getUserName();
         $repo = $slug->getUserRepo();
@@ -509,7 +515,7 @@ class Bitbucket implements ProviderInterface, LoggerAwareInterface
         ]);
     }
 
-    public static function tokenIndicatesUserAppPassword($token)
+    public static function tokenIndicatesUserAppPassword($token) : bool
     {
         return strlen($token) < 50 && strpos($token, ':') !== false;
     }

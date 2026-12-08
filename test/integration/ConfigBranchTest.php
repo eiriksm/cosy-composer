@@ -34,7 +34,10 @@ class ConfigBranchTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('Changing to config branch: config', $this->cosy);
     }
 
-    public function getEnvVariations()
+    /**
+     * @return array<int, array{string}>
+     */
+    public function getEnvVariations() : array
     {
         return [
             ["config_branch=config"],

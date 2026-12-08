@@ -89,7 +89,7 @@ This is an automated pull request from [Violinist](https://violinist.io/): Conti
         ]);
     }
 
-    public function getBranchesFlattened()
+    public function getBranchesFlattened() : array
     {
         return [
             'drupalcorerecommended10211022',

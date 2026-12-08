@@ -16,7 +16,7 @@ class SecurityCheckerFactory
         $this->checker = $checker;
     }
 
-    public function getChecker()
+    public function getChecker() : SecurityChecker
     {
         if (!$this->checker instanceof SecurityChecker) {
             $this->checker = new NativeComposerChecker();

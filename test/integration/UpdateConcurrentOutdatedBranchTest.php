@@ -92,7 +92,7 @@ class UpdateConcurrentOutdatedBranchTest extends ComposerUpdateIntegrationBase
         ]);
     }
 
-    protected function getBranchesFlattened()
+    protected function getBranchesFlattened() : array
     {
         return [
             'psrcache100101',

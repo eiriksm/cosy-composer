@@ -19,7 +19,7 @@ class Issue145Test extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('Creating pull request from psrlog100113', $this->cosy);
     }
 
-    protected function createUpdateJsonFromData($package, $version, $new_version)
+    protected function createUpdateJsonFromData($package, $version, $new_version) : string
     {
         return sprintf('{"installed": [{"name": "psr/simple-cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"}, {"name": "%s", "version": "%s", "latest": "%s", "latest-status": "semver-safe-update"}]}', $package, $version, $new_version);
     }

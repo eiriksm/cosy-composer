@@ -8,6 +8,7 @@ use eiriksm\CosyComposer\Providers\Github;
 use eiriksm\CosyComposer\Providers\NamedPrs;
 use eiriksm\CosyComposerTest\GetCosyTrait;
 use eiriksm\CosyComposerTest\GetExecuterTrait;
+use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Input\InputDefinition;
 
@@ -59,7 +60,7 @@ abstract class Base extends TestCase
         return ["composer", 'update', '-n', '--no-ansi', $package, '--with-dependencies'];
     }
 
-    protected function createUpdateJsonFromData($package, $version, $new_version)
+    protected function createUpdateJsonFromData($package, $version, $new_version) : string
     {
         return sprintf('{"installed": [{"name": "%s", "version": "%s", "latest": "%s", "latest-status": "semver-safe-update"}]}', $package, $version, $new_version);
     }
@@ -86,7 +87,7 @@ abstract class Base extends TestCase
         $c->setProviderFactory($mock_provider_factory);
     }
 
-    protected function getDefaultSha()
+    protected function getDefaultSha() : ?int
     {
         return $this->defaultSha;
     }
@@ -102,6 +103,9 @@ abstract class Base extends TestCase
         $this->fail("Message '$message' was not found in output");
     }
 
+    /**
+     * @return \eiriksm\CosyComposer\Message|false
+     */
     protected function findMessage($message, CosyComposer $c)
     {
         foreach ($c->getOutput() as $output_message) {
@@ -137,7 +141,10 @@ abstract class Base extends TestCase
         $c->setTmpDir($directory);
     }
 
-    protected function getMockDefinition()
+    /**
+     * @return InputDefinition&MockObject
+     */
+    protected function getMockDefinition() : MockObject
     {
         // Create a mock app, that can respond to things.
         $mock_definition = $this->createMock(InputDefinition::class);
@@ -154,7 +161,10 @@ abstract class Base extends TestCase
         return $this->mockProvider;
     }
 
-    protected function getMockProviderFactory()
+    /**
+     * @return ProviderFactory&MockObject
+     */
+    protected function getMockProviderFactory() : MockObject
     {
         if (!$this->mockProviderFactory) {
             $this->mockProviderFactory = $this->createMock(ProviderFactory::class);
@@ -199,7 +209,10 @@ abstract class Base extends TestCase
         $this->cosy->setProviderFactory($mock_provider_factory);
     }
 
-    protected function getBranchesFlattened()
+    /**
+     * @return string[]
+     */
+    protected function getBranchesFlattened() : array
     {
         return array_keys($this->getPrsNamed()->getAllPrsNamed());
     }

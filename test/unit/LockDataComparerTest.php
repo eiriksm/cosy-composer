@@ -16,6 +16,9 @@ class LockDataComparerTest extends TestCase
         self::assertEquals($expected_update_list, $comparer->getUpdateList());
     }
 
+    /**
+     * @return array<int, array{\stdClass, \stdClass, mixed}>
+     */
     public function getTestLockData() : array
     {
         return [

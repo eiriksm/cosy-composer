@@ -1,11 +1,6 @@
 parameters:
 	ignoreErrors:
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:attachDrupalAdvisories\\(\\) has parameter \\$alerts with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:chdir\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -32,11 +27,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:closeOutdatedPrsForPackage\\(\\) has parameter \\$pr_id with no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:closePrsForNoLongerRelevantPackages\\(\\) has parameter \\$all_outdated_package_names with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -72,11 +62,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:execCommand\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:execCommand\\(\\) has parameter \\$command with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/CosyComposer.php
 
@@ -231,11 +216,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setTokens\\(\\) has parameter \\$tokens with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:setUrl\\(\\) has parameter \\$url with no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -261,59 +241,9 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:\\$tokens type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:\\$urlArray has no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:alert\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:critical\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:debug\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:emergency\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:error\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:info\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:log\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:notice\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\CosyLogger\\:\\:warning\\(\\) has parameter \\$context with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/CosyLogger.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchName\\(\\) has no return type specified\\.$#"
@@ -362,11 +292,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchNameFromVersions\\(\\) has parameter \\$version_to with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createComposerOutdatedCommandFromConfig\\(\\) return type has no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/Helpers.php
 
@@ -431,16 +356,6 @@ parameters:
 			path: src/Helpers.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ListFilterer\\\\FilterInterface\\:\\:filter\\(\\) has parameter \\$list with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ListFilterer/FilterInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ListFilterer\\\\FilterInterface\\:\\:filter\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ListFilterer/FilterInterface.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ListFilterer\\\\IndirectWithDirectFilterer\\:\\:__construct\\(\\) has parameter \\$composer_json with no type specified\\.$#"
 			count: 1
 			path: src/ListFilterer/IndirectWithDirectFilterer.php
@@ -462,16 +377,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ListFilterer\\\\IndirectWithDirectFilterer\\:\\:create\\(\\) has parameter \\$composer_lock with no type specified\\.$#"
-			count: 1
-			path: src/ListFilterer/IndirectWithDirectFilterer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ListFilterer\\\\IndirectWithDirectFilterer\\:\\:filter\\(\\) has parameter \\$list with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ListFilterer/IndirectWithDirectFilterer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ListFilterer\\\\IndirectWithDirectFilterer\\:\\:filter\\(\\) return type has no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/ListFilterer/IndirectWithDirectFilterer.php
 
@@ -531,11 +436,6 @@ parameters:
 			path: src/NativeComposerChecker.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:getProcess\\(\\) has parameter \\$command with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/NativeComposerChecker.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:cleanupBody\\(\\) has parameter \\$body with no type specified\\.$#"
 			count: 1
 			path: src/PrParamsCreator.php
@@ -572,11 +472,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:createBody\\(\\) has parameter \\$security_update with no type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:createBody\\(\\) has parameter \\$update_list with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/PrParamsCreator.php
 
@@ -696,59 +591,14 @@ parameters:
 			path: src/ProcessFactory.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactory\\:\\:getEnv\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessFactory.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactory\\:\\:getProcess\\(\\) has parameter \\$command with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessFactory.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactory\\:\\:getProcess\\(\\) has parameter \\$env with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessFactory.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactory\\:\\:getProcess\\(\\) has parameter \\$input with no type specified\\.$#"
 			count: 1
 			path: src/ProcessFactory.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\ProcessFactory\\:\\:\\$env type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessFactory.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactoryWrapper\\:\\:getProcess\\(\\) has parameter \\$command with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessFactoryWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactoryWrapper\\:\\:getProcess\\(\\) has parameter \\$env with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessFactoryWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactoryWrapper\\:\\:getProcess\\(\\) has parameter \\$input with no type specified\\.$#"
 			count: 1
 			path: src/ProcessFactoryWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:__construct\\(\\) has parameter \\$command with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:__construct\\(\\) has parameter \\$env with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:run\\(\\) has parameter \\$env with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProcessWrapper.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:\\$line has no type specified\\.$#"
@@ -769,16 +619,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderFactory\\:\\:createFromHost\\(\\) has parameter \\$url with no type specified\\.$#"
 			count: 1
 			path: src/ProviderFactory.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:addLabels\\(\\) has parameter \\$labels with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProviderInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:addLabels\\(\\) has parameter \\$pr_data with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProviderInterface.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:closePullRequestWithComment\\(\\) has parameter \\$comment with no type specified\\.$#"
@@ -811,17 +651,7 @@ parameters:
 			path: src/ProviderInterface.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/ProviderInterface.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:enableAutomerge\\(\\) has parameter \\$merge_method with no type specified\\.$#"
-			count: 1
-			path: src/ProviderInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:enableAutomerge\\(\\) has parameter \\$pr_data with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/ProviderInterface.php
 
@@ -866,16 +696,6 @@ parameters:
 			path: src/ProviderInterface.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:addLabels\\(\\) has parameter \\$labels with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:addLabels\\(\\) has parameter \\$pr_data with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:closePullRequestWithComment\\(\\) has parameter \\$comment with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
@@ -906,17 +726,7 @@ parameters:
 			path: src/Providers/Bitbucket.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:enableAutomerge\\(\\) has parameter \\$merge_method with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:enableAutomerge\\(\\) has parameter \\$pr_data with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
 
@@ -1006,16 +816,6 @@ parameters:
 			path: src/Providers/Bitbucket.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:addLabels\\(\\) has parameter \\$labels with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:addLabels\\(\\) has parameter \\$pr_data with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:closePullRequestWithComment\\(\\) has parameter \\$comment with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Github.php
@@ -1046,17 +846,7 @@ parameters:
 			path: src/Providers/Github.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:enableAutomerge\\(\\) has parameter \\$merge_method with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:enableAutomerge\\(\\) has parameter \\$pr_data with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/Providers/Github.php
 
@@ -1126,16 +916,6 @@ parameters:
 			path: src/Providers/Github.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:addLabels\\(\\) has parameter \\$labels with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:addLabels\\(\\) has parameter \\$pr_data with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:authenticatePersonalAccessToken\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/Gitlab.php
@@ -1181,17 +961,7 @@ parameters:
 			path: src/Providers/Gitlab.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:enableAutomerge\\(\\) has parameter \\$merge_method with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:enableAutomerge\\(\\) has parameter \\$pr_data with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/Providers/Gitlab.php
 
@@ -1261,32 +1031,7 @@ parameters:
 			path: src/Providers/Gitlab.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\NamedPrs\\:\\:addFromCommit\\(\\) has parameter \\$pr_data with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/NamedPrs.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\NamedPrs\\:\\:addFromPrData\\(\\) has parameter \\$pr with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/NamedPrs.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\NamedPrs\\:\\:createFromArray\\(\\) has parameter \\$prs with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/NamedPrs.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\NamedPrs\\:\\:getAllPrsNamed\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/NamedPrs.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\NamedPrs\\:\\:getKnownPackageNames\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/NamedPrs.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\NamedPrs\\:\\:getPrsFromPackage\\(\\) return type has no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/Providers/NamedPrs.php
 
@@ -1346,11 +1091,6 @@ parameters:
 			path: src/Providers/PublicGithubWrapper.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:forceUpdateBranch\\(\\) has parameter \\$branch with no type specified\\.$#"
 			count: 1
 			path: src/Providers/PublicGithubWrapper.php
@@ -1396,27 +1136,12 @@ parameters:
 			path: src/Providers/PublicGithubWrapper.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\SelfHostedGitlab\\:\\:__construct\\(\\) has parameter \\$url with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Providers/SelfHostedGitlab.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\SecurityCheckerFactory\\:\\:getChecker\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/SecurityCheckerFactory.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:__construct\\(\\) has parameter \\$other_tokens with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/TokenChooser.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:__construct\\(\\) has parameter \\$token with no type specified\\.$#"
-			count: 1
-			path: src/TokenChooser.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:addTokens\\(\\) has parameter \\$tokens with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/TokenChooser.php
 
@@ -1486,11 +1211,6 @@ parameters:
 			path: src/Updater/BaseUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:execCommand\\(\\) has parameter \\$command with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:execCommand\\(\\) has parameter \\$env with no type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
@@ -1522,11 +1242,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:getReleaseLinks\\(\\) has parameter \\$pre_update_data with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:getReleaseLinks\\(\\) return type has no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
@@ -1657,11 +1372,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:\\$assigneesAllowed has no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:\\$tokens type has no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 
@@ -2101,11 +1811,6 @@ parameters:
 			path: test/integration/AutoMergeBase.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AutoMergeBase\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/AutoMergeBase.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AutoMergeBase\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/AutoMergeBase.php
@@ -2391,11 +2096,6 @@ parameters:
 			path: test/integration/Base.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:processLastOutput\\(\\) has parameter \\$output with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:registerProviderFactory\\(\\) has parameter \\$c with no type specified\\.$#"
 			count: 1
 			path: test/integration/Base.php
@@ -2496,17 +2196,7 @@ parameters:
 			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest.php
 
@@ -2597,11 +2287,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedUpdateBranchTest\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/CloseOutdatedUpdateBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\CloseOutdatedUpdateBranchTest\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: test/integration/CloseOutdatedUpdateBranchTest.php
 
@@ -2711,22 +2396,12 @@ parameters:
 			path: test/integration/CommitMessageTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateExitOneForGroupTest\\:\\:processLastOutput\\(\\) has parameter \\$output with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateExitOneForGroupTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateExitOneForGroupTest\\:\\:\\$updateJson has no type specified\\.$#"
 			count: 1
 			path: test/integration/ComposerUpdateExitOneForGroupTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateIntegrationBase\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/ComposerUpdateIntegrationBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ComposerUpdateIntegrationBase\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: test/integration/ComposerUpdateIntegrationBase.php
 
@@ -2901,11 +2576,6 @@ parameters:
 			path: test/integration/FakeGitlab.php
 
 		-
-			message: "#^Method class@anonymous/test/integration/FakeGitlabClient\\.php\\:25\\:\\:update\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/FakeGitlabClient.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FakeGitlabClient\\:\\:appendCall\\(\\) has parameter \\$call with no type specified\\.$#"
 			count: 1
 			path: test/integration/FakeGitlabClient.php
@@ -2976,11 +2646,6 @@ parameters:
 			path: test/integration/GroupsCorrectCommandTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsForDrupalCoreAndContribTest\\:\\:processLastOutput\\(\\) has parameter \\$output with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/GroupsForDrupalCoreAndContribTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsForDrupalCoreAndContribTest\\:\\:\\$errorOutput has no type specified\\.$#"
 			count: 1
 			path: test/integration/GroupsForDrupalCoreAndContribTest.php
@@ -3011,17 +2676,7 @@ parameters:
 			path: test/integration/GroupsPrExistsGitlabTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsPrExistsGitlabTest\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/GroupsPrExistsGitlabTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsPrExistsTest\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsPrExistsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsPrExistsTest\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: test/integration/GroupsPrExistsTest.php
 
@@ -3047,11 +2702,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelTestBase\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/LabelTestBase.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelTestBase\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
 			count: 1
 			path: test/integration/LabelTestBase.php
 
@@ -3341,11 +2991,6 @@ parameters:
 			path: test/integration/UpdateConcurrentOutdatedBranchTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentOutdatedBranchTest\\:\\:createPullRequest\\(\\) has parameter \\$params with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/UpdateConcurrentOutdatedBranchTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateConcurrentOutdatedBranchTest\\:\\:getBranchesFlattened\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateConcurrentOutdatedBranchTest.php
@@ -3574,11 +3219,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue90Test\\:\\:\\$called has no type specified\\.$#"
 			count: 1
 			path: test/integration/issues/Issue90Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue92Test\\:\\:processLastOutput\\(\\) has parameter \\$output with no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/integration/issues/Issue92Test.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue92Test\\:\\:\\$called has no type specified\\.$#"
@@ -3859,11 +3499,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ListFilterer\\\\IndirectWithDirectTest\\:\\:testNoneFiltered\\(\\) has parameter \\$lock with no type specified\\.$#"
 			count: 1
 			path: test/unit/ListFilterer/IndirectWithDirectTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\LockDataComparerTest\\:\\:getTestLockData\\(\\) return type has no value type specified in iterable type array\\.$#"
-			count: 1
-			path: test/unit/LockDataComparerTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\LockDataComparerTest\\:\\:testLockData\\(\\) has parameter \\$expected_update_list with no type specified\\.$#"

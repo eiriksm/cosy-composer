@@ -32,6 +32,9 @@ class FakeGitlabClient extends Client
                 $this->client = $client;
             }
 
+            /**
+             * @param array<string, mixed> $params
+             */
             public function update($project_id, $mr_id, $params)
             {
                 $this->client->appendCall([

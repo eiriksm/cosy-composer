@@ -49,7 +49,10 @@ class UpdateAllUpdatePrTest extends UpdateAllBase
         self::assertNotEmpty($this->prParams["assignees"]);
     }
 
-    public function exceptionDataProvider()
+    /**
+     * @return array<int, array{class-string<\Throwable>}>
+     */
+    public function exceptionDataProvider() : array
     {
         return [
             [

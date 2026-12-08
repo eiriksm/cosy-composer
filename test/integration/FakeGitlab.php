@@ -9,17 +9,20 @@ use Violinist\Slug\Slug;
 class FakeGitlab extends Gitlab
 {
 
-    public function getClient()
+    /**
+     * @return FakeGitlabClient
+     */
+    public function getClient() : \Gitlab\Client
     {
         return $this->client;
     }
 
-    public function getdefaultBranch($slug)
+    public function getdefaultBranch($slug) : string
     {
         return 'main';
     }
 
-    public function getDefaultBase(Slug $slug, $default_branch)
+    public function getDefaultBase(Slug $slug, $default_branch) : string
     {
         return 'abab';
     }
@@ -45,7 +48,10 @@ class FakeGitlab extends Gitlab
         ]);
     }
 
-    public function getBranchesFlattened(Slug $slug)
+    /**
+     * @return string[]
+     */
+    public function getBranchesFlattened(Slug $slug) : array
     {
         return ['drushdrush9721036'];
     }

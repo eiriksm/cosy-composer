@@ -27,7 +27,7 @@ class UpToDateRaceConditionTest extends ComposerUpdateIntegrationBase
         }
     }
 
-    protected function getBranchesFlattened()
+    protected function getBranchesFlattened() : array
     {
         return [
             'psrlog100102',

@@ -66,7 +66,10 @@ class AssigneesTest extends ComposerUpdateIntegrationBase
         self::assertEquals($setting, $found_assignees);
     }
 
-    public static function assigneesProvider()
+    /**
+     * @return array<int, array{bool}>
+     */
+    public static function assigneesProvider() : array
     {
         return [
             [true],

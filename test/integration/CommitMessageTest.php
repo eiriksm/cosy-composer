@@ -50,7 +50,7 @@ class CommitMessageTest extends ComposerUpdateIntegrationBase
         }
     }
 
-    protected function getCorrectCommit()
+    protected function getCorrectCommit() : string
     {
         return 'git commit composer.json composer.lock -m Update psr/log';
     }

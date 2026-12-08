@@ -58,7 +58,7 @@ class UpdateConcurrentClosedStillRelevantTest extends ComposerUpdateIntegrationB
         ]);
     }
 
-    protected function getBranchesFlattened()
+    protected function getBranchesFlattened() : array
     {
         return [
             'psrlog113114',

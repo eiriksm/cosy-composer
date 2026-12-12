@@ -178,6 +178,21 @@ Some other text here.';
         self::assertStringNotContainsString('Changelog', $body);
     }
 
+    public function testCreateBodyWithChangedFilesAndReleaseNotes() : void
+    {
+        $pr_params_creator = new PrParamsCreator(new ViolinistMessages());
+        $item = (object) ['name' => 'vendor/package', 'version' => '1.0.0'];
+        $post_update_data = (object) ['version' => '1.0.1'];
+        $changed_files = ['src/Package.php', 'README.md'];
+        $release_notes = ['- [Release notes for 1.0.1](https://github.com/vendor/package/releases/tag/1.0.1)'];
+        $body = $pr_params_creator->createBody($item, $post_update_data, null, false, [], $changed_files, $release_notes);
+        self::assertStringContainsString('### Changed files', $body);
+        self::assertStringContainsString('src/Package.php', $body);
+        self::assertStringContainsString('README.md', $body);
+        self::assertStringContainsString('### Release notes', $body);
+        self::assertStringContainsString('https://github.com/vendor/package/releases/tag/1.0.1', $body);
+    }
+
     public static function prParamsProvider()
     {
         return [

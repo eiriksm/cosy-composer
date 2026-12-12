@@ -107,4 +107,47 @@ class NativeCheckerTest extends ComposerUpdateIntegrationBase
         self::assertNotEquals('[SECURITY] Update drupal/core-recommended from 10.2.1 to 10.2.2', $this->prParams["title"]);
         self::assertEquals('Update drupal/core-recommended from 10.2.1 to 10.2.2', $this->prParams["title"]);
     }
+
+    /**
+     * Composer before 2.4 has no audit command, for example Composer 2.2 LTS.
+     *
+     * Then the checker falls back to the symfony security checker.
+     */
+    public function testNativeCheckerFallsBackWhenAuditIsNotAvailable() : void
+    {
+        $native_checker = new NativeComposerChecker();
+        $commands = [];
+        $mock_process_factory = $this->createMock(ProcessFactoryInterface::class);
+        $mock_process_factory->method('getProcess')
+            ->willReturnCallback(function (array $command) use (&$commands) {
+                $commands[] = $command[0] . ' ' . ($command[1] ?? '');
+                $mock_process = $this->createMock(Process::class);
+                if (in_array('audit', $command, true)) {
+                    $mock_process->method('getErrorOutput')
+                        ->willReturn('Command "audit" is not defined.');
+                }
+                if (in_array('security:check', $command, true)) {
+                    $mock_process->method('getOutput')
+                        ->willReturn(json_encode([
+                            'drupal/core' => [
+                                'version' => '10.2.1',
+                                'advisories' => [
+                                    [
+                                        'title' => 'Drupal core - Moderately critical - Denial of Service - SA-CORE-2024-001',
+                                        'link' => 'https://www.drupal.org/sa-core-2024-001',
+                                        'cve' => null,
+                                    ],
+                                ],
+                            ],
+                        ]));
+                }
+                return $mock_process;
+            });
+        $native_checker->setProcessFactory($mock_process_factory);
+        $this->cosy->getCheckerFactory()->setChecker($native_checker);
+        $this->runtestExpectedOutput();
+        self::assertContains('symfony security:check', $commands);
+        // The title has a non-breaking space after [SECURITY].
+        self::assertEquals("[SECURITY]\u{00a0}Update drupal/core-recommended from 10.2.1 to 10.2.2", $this->prParams["title"]);
+    }
 }

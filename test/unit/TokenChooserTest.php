@@ -208,6 +208,15 @@ class TokenChooserTest extends TestCase
                 ],
                 null,
             ],
+            [
+                // parse_uri() returns false when its regex does not match,
+                // for example with a newline inside the fragment.
+                'https://github.com/user/repo',
+                'main_token',
+                "https://github.com/vendor/package#x\ny",
+                [],
+                null,
+            ],
         ];
     }
 }

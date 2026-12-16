@@ -66,9 +66,6 @@ class TokenChooser
     private static function getHostFromUrl(string $url) : ?string
     {
         $parsed = parse_uri($url);
-        if (empty($parsed)) {
-            return null;
-        }
         $host = $parsed['host'] ?? null;
         if (empty($host)) {
             // An scp-like URL, for example git@github.com:user/repo.git, is

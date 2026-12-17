@@ -324,7 +324,16 @@ abstract class BaseUpdater implements UpdaterInterface
         if (empty($post_update_data->source->url)) {
             throw new \Exception('No source URL to attempt to parse in post update data source');
         }
-        $data = $this->getFetcherForUrl($post_update_data->source->url)->retrieveTagsBetweenShas($lockdata, $package_name, $pre_update_data->source->reference, $post_update_data->source->reference);
+        // The tags are retrieved by cloning the URL of the package in
+        // $lockdata, so the token must be chosen for that URL, and not for the
+        // URL in the post update data, which can point to another host.
+        $lock_data_obj = new ComposerLockData();
+        $lock_data_obj->setData($lockdata);
+        $clone_data = $lock_data_obj->getPackageData($package_name);
+        if (empty($clone_data) || empty($clone_data->source->url)) {
+            throw new \Exception('Unknown source or non-git source found for vendor/package. Aborting.');
+        }
+        $data = $this->getFetcherForUrl($clone_data->source->url)->retrieveTagsBetweenShas($lockdata, $package_name, $pre_update_data->source->reference, $post_update_data->source->reference);
         $url = $post_update_data->source->url;
         $url = Helpers::stripGitSuffix($url);
         $url_parsed = parse_url($url);

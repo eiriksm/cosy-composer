@@ -166,4 +166,62 @@ class ChangelogAttemptsTest extends TestCase
         ]])), 1, 2);
         self::assertEquals(true, $called);
     }
+
+    public function testReleaseLinksTokenChosenForClonedUrl() : void
+    {
+        $commands_with_token = [];
+        $tried_anonymous = false;
+        $mock_executer = $this->getMockExecuterWithReturnCallback(function ($command_array) use (&$tried_anonymous, &$commands_with_token) {
+            $command = implode(' ', $command_array);
+            if (strpos($command, 'user-token') !== false) {
+                $commands_with_token[] = $command;
+            }
+            if (strpos($command, 'git clone https://git.evil.example/user/private') === 0) {
+                $tried_anonymous = true;
+            }
+            return 1;
+        });
+        $updater = new IndividualUpdater();
+        $updater->setExecuter($mock_executer);
+        // The project is on github.com.
+        $updater->setSlug($this->cosy->getSlug());
+        $updater->setAuthentication($this->cosy->getUntouchedUserToken());
+        // The package was installed from another host, and its new version
+        // comes from github.com. The tags are retrieved by cloning the URL in
+        // the (pre update) lock data, so no token for github.com may be used.
+        $lockdata = json_decode(json_encode(['packages' => [
+            [
+                'name' => 'user/private',
+                'source' => [
+                    'type' => 'git',
+                    'url' => 'https://git.evil.example/user/private.git',
+                    'reference' => 'aaa',
+                ],
+            ],
+        ]]));
+        $pre = json_decode(json_encode([
+            'name' => 'user/private',
+            'source' => [
+                'type' => 'git',
+                'url' => 'https://git.evil.example/user/private.git',
+                'reference' => 'aaa',
+            ],
+        ]));
+        $post = json_decode(json_encode([
+            'name' => 'user/private',
+            'source' => [
+                'type' => 'git',
+                'url' => 'https://github.com/user/private.git',
+                'reference' => 'bbb',
+            ],
+        ]));
+        try {
+            $updater->getReleaseLinks($lockdata, 'user/private', $pre, $post);
+            self::fail('Expected the clone to fail');
+        } catch (\Exception $e) {
+            // The clone fails, which is expected here.
+        }
+        self::assertTrue($tried_anonymous);
+        self::assertEquals([], $commands_with_token);
+    }
 }

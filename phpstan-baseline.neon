@@ -516,11 +516,6 @@ parameters:
 			path: src/Message.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:checkDirectory\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/NativeComposerChecker.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:checkDirectory\\(\\) has parameter \\$dir with no type specified\\.$#"
 			count: 1
 			path: src/NativeComposerChecker.php

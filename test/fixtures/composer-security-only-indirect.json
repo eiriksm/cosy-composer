@@ -1,0 +1,11 @@
+{
+    "require": {
+        "psr/cache": "^1.0.0"
+    },
+    "extra": {
+        "violinist": {
+            "security_updates_only": 1,
+            "check_only_direct_dependencies": 0
+        }
+    }
+}

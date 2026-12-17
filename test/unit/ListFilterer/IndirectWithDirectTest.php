@@ -73,4 +73,36 @@ class IndirectWithDirectTest extends TestCase
             ],
         ];
     }
+
+    /**
+     * The same package twice in the list does not give duplicate children.
+     */
+    public function testSamePackageTwiceGivesNoDuplicateChildren() : void
+    {
+        $lock = (object) [
+            'packages' => [
+                (object) [
+                    'name' => 'psr/log',
+                    'version' => '1.0.0',
+                ],
+            ],
+            'packages-dev' => [],
+        ];
+        $json = (object) [
+            'require' => (object) [
+                'psr/log' => '^1.0',
+            ],
+        ];
+        $item = (object) [
+            'name' => 'psr/log',
+            'version' => '1.0.0',
+            'latest' => '1.1.4',
+            'latest-status' => 'semver-safe-update',
+        ];
+        $new_list = IndirectWithDirectFilterer::create($lock, $json)->filter([$item, clone $item]);
+        self::assertNotEmpty($new_list);
+        foreach ($new_list as $new_item) {
+            self::assertEquals(['psr/log'], $new_item->children_with_update);
+        }
+    }
 }

@@ -455,6 +455,39 @@ class CosyComposer
                 }
             }
         }
+        foreach ($prs_named->getKnownGroupPrs() as $group_pr) {
+            $pr = $group_pr['pr'];
+            $packages = $group_pr['packages'];
+            // A group PR is only no longer relevant if none of its packages
+            // are still outdated.
+            if (array_intersect($packages, $all_outdated_package_names)) {
+                continue;
+            }
+            if (!empty($pr["base"]["ref"]) && $pr["base"]["ref"] !== $default_branch) {
+                continue;
+            }
+            if (!isset($pr['number'])) {
+                continue;
+            }
+            $pr_number = $pr['number'];
+            $packages_string = implode(', ', $packages);
+            $removed = array_diff($packages, $lock_package_names);
+            if (count($removed) === count($packages)) {
+                $comment = "Closing this pull request because the packages in it ($packages_string) have been removed from the project dependencies.";
+            } else {
+                $comment = "Closing this pull request because the packages in it ($packages_string) have been updated outside of this pull request, or the config changed in a way that makes this PR no longer relevant";
+            }
+            $this->getLogger()->log('info', new Message("Closing group PR number $pr_number since none of its packages ($packages_string) are outdated any more"));
+            try {
+                $this->getPrClient()->closePullRequestWithComment($this->slug, $pr_number, $comment);
+                $this->getLogger()->log('info', new Message("Successfully closed PR $pr_number"));
+            } catch (PullRequestNotOpenException $e) {
+                $this->getLogger()->log('info', new Message("Not closing PR $pr_number, since it is no longer open"));
+            } catch (\Throwable $e) {
+                $msg = $e->getMessage();
+                $this->getLogger()->log('error', new Message("Caught an exception trying to close pr $pr_number. The message was '$msg'"));
+            }
+        }
     }
 
     public function setViolinistHostname(string $hostname) : void

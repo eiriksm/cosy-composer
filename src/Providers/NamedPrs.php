@@ -10,6 +10,13 @@ class NamedPrs
     private $prs = [];
     private $knownPackagePrs = [];
 
+    /**
+     * Group PRs, as a list of ['packages' => string[], 'pr' => array].
+     *
+     * @var array<int, array{packages: string[], pr: array}>
+     */
+    private $knownGroupPrs = [];
+
     public static function createFromArray(array $prs) : NamedPrs
     {
         $value = new self();
@@ -37,7 +44,11 @@ class NamedPrs
         try {
             [$_discard, $data] = explode(Helpers::getCommitMessageSeparator(), $commit_message);
             $yaml = Yaml::parse($data);
-            if (!empty($yaml["update_data"]["package"])) {
+            if (($yaml["violinist_metadata"]["type"] ?? null) === 'group' && is_array($yaml["update_data"] ?? null)) {
+                $this->addGroupPr($yaml["update_data"], $pr_data);
+                return;
+            }
+            if (!empty($yaml["update_data"]["package"]) && is_string($yaml["update_data"]["package"])) {
                 if (empty($this->knownPackagePrs[$yaml["update_data"]["package"]])) {
                     $this->knownPackagePrs[$yaml["update_data"]["package"]] = [];
                 }
@@ -46,6 +57,32 @@ class NamedPrs
         } catch (\Throwable $e) {
             // Not possible then, I guess.
         }
+    }
+
+    protected function addGroupPr(array $update_data, array $pr_data) : void
+    {
+        $packages = [];
+        foreach ($update_data as $item) {
+            if (is_array($item) && !empty($item['package']) && is_string($item['package'])) {
+                $packages[] = $item['package'];
+            }
+        }
+        $packages = array_values(array_unique($packages));
+        if (empty($packages)) {
+            return;
+        }
+        $this->knownGroupPrs[] = [
+            'packages' => $packages,
+            'pr' => $pr_data,
+        ];
+    }
+
+    /**
+     * @return array<int, array{packages: string[], pr: array}>
+     */
+    public function getKnownGroupPrs() : array
+    {
+        return $this->knownGroupPrs;
     }
 
     public function getAllPrsNamed()
@@ -58,6 +95,11 @@ class NamedPrs
         foreach ($this->knownPackagePrs as $package => $prs) {
             foreach ($prs as $pr) {
                 $named[$pr['head']['ref']] = $pr;
+            }
+        }
+        foreach ($this->knownGroupPrs as $group_pr) {
+            if (isset($group_pr['pr']['head']['ref'])) {
+                $named[$group_pr['pr']['head']['ref']] = $group_pr['pr'];
             }
         }
         return $named;

@@ -417,7 +417,7 @@ class CosyComposer
         }
     }
 
-    protected function closePrsForNoLongerRelevantPackages(NamedPrs $prs_named, array $all_outdated_package_names, $composer_lock_data, $default_branch) : void
+    protected function closePrsForNoLongerRelevantPackages(NamedPrs $prs_named, array $all_outdated_package_names, $composer_lock_data, $default_branch, Config $config) : void
     {
         $lock_package_names = [];
         foreach (['packages', 'packages-dev'] as $key) {
@@ -463,6 +463,14 @@ class CosyComposer
             if (array_intersect($packages, $all_outdated_package_names)) {
                 continue;
             }
+            // The packages listed in the commit are only the ones that were
+            // updated when the PR was created. The group can still have other
+            // packages with updates, and those will be pushed to the same
+            // branch later in this run. So keep the PR open if any outdated
+            // package matches the group rule this branch belongs to.
+            if ($this->groupBranchHasOutdatedPackages($pr['head']['ref'] ?? '', $all_outdated_package_names, $config)) {
+                continue;
+            }
             if (!empty($pr["base"]["ref"]) && $pr["base"]["ref"] !== $default_branch) {
                 continue;
             }
@@ -488,6 +496,32 @@ class CosyComposer
                 $this->getLogger()->log('error', new Message("Caught an exception trying to close pr $pr_number. The message was '$msg'"));
             }
         }
+    }
+
+    /**
+     * Checks if a group rule using this branch matches any outdated package.
+     *
+     * @param string[] $all_outdated_package_names
+     */
+    protected function groupBranchHasOutdatedPackages(string $branch_name, array $all_outdated_package_names, Config $config) : bool
+    {
+        if ($branch_name === '' || empty($all_outdated_package_names)) {
+            return false;
+        }
+        foreach ($config->getRules() as $rule) {
+            if (!$rule instanceof \stdClass || empty($rule->name)) {
+                continue;
+            }
+            if (Helpers::createBranchNameForGroup($rule, $config) !== $branch_name) {
+                continue;
+            }
+            foreach ($all_outdated_package_names as $package_name) {
+                if ($config->getMatcherFactory()->hasMatches($rule, $package_name)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public function setViolinistHostname(string $hostname) : void
@@ -945,7 +979,7 @@ class CosyComposer
             // First attempt at cleaning up. If there are no updates, but we do
             // actually have open violinist PRs, then we should for sure close
             // them all.
-            $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch);
+            $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch, $config);
             $this->cleanUp($config);
             return;
         }
@@ -990,7 +1024,7 @@ class CosyComposer
             $all_outdated_package_names = array_unique($all_outdated_package_names);
         }
         // Now we are closing the ones that are no longer relevant.
-        $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch);
+        $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch, $config);
         $is_allowed_out_of_date_pr = [];
         $one_pr_per_dependency = $config->shouldUseOnePullRequestPerPackage();
         foreach ($data as $delta => $item) {

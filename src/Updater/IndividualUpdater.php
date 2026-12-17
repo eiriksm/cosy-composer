@@ -189,13 +189,16 @@ class IndividualUpdater extends BaseUpdater
                 }
             }
         }
-        if (empty($package_matches)) {
-            // That's very strange. Let's call it an error.
-            throw new \RuntimeException('No packages found in composer.json that matches the group rule');
-        }
         $branch_name = '';
         $pr_params = [];
         try {
+            if (empty($package_matches)) {
+                // This happens when the rule only matches packages that are not
+                // in composer.json, like indirect dependencies. Then there is
+                // nothing to update for this group, but the other updates should
+                // still run.
+                throw new \RuntimeException('No packages found in composer.json that matches the group rule');
+            }
             // Create a branch. This should be specified in the rule config, yeah?
             $rule = $item->getRule();
             if (empty($rule->name)) {

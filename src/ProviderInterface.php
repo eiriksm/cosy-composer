@@ -11,8 +11,17 @@ interface ProviderInterface
     const MERGE_METHOD_REBASE = 'rebase';
     const MERGE_METHOD_SQUASH = 'squash';
 
+    /**
+     * @param array<string, mixed> $pr_data
+     *   The pull request, as returned by createPullRequest().
+     * @param string[] $labels
+     */
     public function addLabels(array $pr_data, Slug $slug, array $labels) : bool;
 
+    /**
+     * @param array<string, mixed> $pr_data
+     *   The pull request, as returned by createPullRequest().
+     */
     public function enableAutomerge(array $pr_data, Slug $slug, $merge_method = self::MERGE_METHOD_MERGE) : bool;
 
     public function authenticate(string $user, ?string $token) : void;
@@ -49,7 +58,7 @@ interface ProviderInterface
 
     /**
      * @param Slug $slug
-     * @param array $params
+     * @param array<string, mixed> $params
      *   An array that consists of the following:
      *   - base (a base branch).
      *   - head (I think the branch name to pull in?)

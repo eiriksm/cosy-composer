@@ -234,6 +234,10 @@ abstract class Base extends TestCase
             });
     }
 
+    /**
+     * @param array<string, string> $output
+     *   The output of the last command, with "stdout" and "stderr".
+     */
     protected function processLastOutput(array &$output) : void
     {
     }

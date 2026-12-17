@@ -10,6 +10,9 @@ class NamedPrs
     private $prs = [];
     private $knownPackagePrs = [];
 
+    /**
+     * @param array<string, mixed>[] $prs
+     */
     public static function createFromArray(array $prs) : NamedPrs
     {
         $value = new self();
@@ -19,11 +22,17 @@ class NamedPrs
         return $value;
     }
 
+    /**
+     * @param array<string, mixed> $pr
+     */
     public function addFromPrData(array $pr) : void
     {
         $this->prs[$pr['head']['ref']] = $pr;
     }
 
+    /**
+     * @param array<string, mixed> $pr_data
+     */
     public function addFromCommit(string $commit_message, array $pr_data) : void
     {
         // Try to parse the commit message to find a package name. It's
@@ -63,11 +72,17 @@ class NamedPrs
         return $named;
     }
 
+    /**
+     * @return string[]
+     */
     public function getKnownPackageNames() : array
     {
         return array_keys($this->knownPackagePrs);
     }
 
+    /**
+     * @return array<string, mixed>[]
+     */
     public function getPrsFromPackage(string $package) : array
     {
         $relevant_prs = [];

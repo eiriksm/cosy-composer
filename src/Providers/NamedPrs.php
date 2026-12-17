@@ -13,7 +13,7 @@ class NamedPrs
     /**
      * Group PRs, as a list of ['packages' => string[], 'pr' => array].
      *
-     * @var array<int, array{packages: string[], pr: array}>
+     * @var array<int, array{packages: string[], pr: array<string, mixed>}>
      */
     private $knownGroupPrs = [];
 
@@ -59,6 +59,10 @@ class NamedPrs
         }
     }
 
+    /**
+     * @param array<mixed> $update_data
+     * @param array<string, mixed> $pr_data
+     */
     protected function addGroupPr(array $update_data, array $pr_data) : void
     {
         $packages = [];
@@ -78,7 +82,7 @@ class NamedPrs
     }
 
     /**
-     * @return array<int, array{packages: string[], pr: array}>
+     * @return array<int, array{packages: string[], pr: array<string, mixed>}>
      */
     public function getKnownGroupPrs() : array
     {

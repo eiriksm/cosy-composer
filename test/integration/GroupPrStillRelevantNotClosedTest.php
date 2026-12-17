@@ -17,7 +17,9 @@ class GroupPrStillRelevantNotClosedTest extends CloseOutdatedBase
     protected ?string $packageVersionForFromUpdateOutput = '1.1.3';
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected ?string $composerAssetFiles = 'composer.close.updated_package';
+    /** @var bool */
     protected $checkPrUrl = true;
+    /** @var int[] */
     protected $expectedClosedPrs = [];
 
     protected function handleExecutorReturnCallback($cmd, &$return) : void

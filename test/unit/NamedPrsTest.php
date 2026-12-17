@@ -50,7 +50,7 @@ update_data:
         self::assertContains('psr/cache', $known);
     }
 
-    public function testGroupFromCommit()
+    public function testGroupFromCommit() : void
     {
         $commit_message = 'Update group my-group
 

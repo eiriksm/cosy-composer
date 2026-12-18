@@ -752,6 +752,7 @@ class CosyComposer
             $config = $this->ensureFreshConfig($composer_json_data);
             $this->applyIgnorePlatformRequirements($config);
         }
+        $this->logResolvedConfig($composer_json_data, $config);
         $this->runAuthExport($hostname);
         $this->handleDrupalContribSa($composer_json_data);
         $this->handleTimeIntervalSetting($config);
@@ -870,16 +871,21 @@ class CosyComposer
             $package_config = $config->getConfigForPackage($item->name);
             if (!$package_config->shouldOnlyUpdateSecurityUpdates()) {
                 // We should not _only_ do security updates, so we do not remove.
+                if ($config->shouldOnlyUpdateSecurityUpdates()) {
+                    $this->log(sprintf('Not removing non-security update of %s, since a rule matching the package overrides security_updates_only', $item->name));
+                }
                 continue;
             }
             try {
                 $package_name_in_composer_json = Helpers::getComposerJsonName($composer_json_data, $item->name, $this->composerJsonDir);
                 if (isset($security_alerts[$package_name_in_composer_json])) {
+                    $this->log(sprintf('Keeping update of %s since it is a security update', $item->name));
                     continue;
                 }
             } catch (\Exception $e) {
                 // Totally fine. Let's check if it's there just by the name we have right here.
                 if (isset($security_alerts[$item->name])) {
+                    $this->log(sprintf('Keeping update of %s since it is a security update', $item->name));
                     continue;
                 }
             }
@@ -1148,6 +1154,9 @@ class CosyComposer
             }
             $update_type = self::UPDATE_ALL;
         }
+        if ($update_type === self::UPDATE_ALL && $config->shouldOnlyUpdateSecurityUpdates()) {
+            $this->log('The update type is update all, while security_updates_only is enabled. Update all runs composer update for all packages, so this can also update packages without security issues');
+        }
         switch ($update_type) {
             case self::UPDATE_INDIVIDUAL:
                 $updater = new IndividualUpdater();
@@ -1191,6 +1200,36 @@ class CosyComposer
     protected function ensureFreshConfig(\stdClass $composer_json_data) : Config
     {
         return Config::createFromComposerDataInPath($composer_json_data, sprintf('%s/%s', $this->composerJsonDir, 'composer.json'));
+    }
+
+    /**
+     * Log how the config was resolved, with focus on extends.
+     *
+     * An extends config that can not be found is silently ignored by the
+     * config library, so make it visible here.
+     */
+    protected function logResolvedConfig(\stdClass $composer_json_data, Config $config) : void
+    {
+        $declared_extends = $composer_json_data->extra->violinist->extends ?? null;
+        if ($declared_extends) {
+            $this->log(sprintf('The project config declares extends: %s', json_encode($declared_extends)));
+            $extend_items = array_filter($config->getExtendsStorage()->getExtendItems());
+            if (empty($extend_items)) {
+                $this->log(sprintf(
+                    'No config options were taken from the extends config %s. Either it was not found (it is looked up relative to %s and in %s/vendor), or it only contains default values',
+                    json_encode($declared_extends),
+                    $this->composerJsonDir,
+                    $this->composerJsonDir
+                ));
+            }
+            foreach ($extend_items as $extend_name => $items) {
+                $this->log(sprintf('The extends config %s set these options: %s', $extend_name, implode(', ', array_keys($items))));
+            }
+            $vendor_dir = $composer_json_data->config->{'vendor-dir'} ?? null;
+            if ($vendor_dir && trim($vendor_dir, '/') !== 'vendor') {
+                $this->log(sprintf('The project uses a custom vendor-dir (%s). Extends configs are only looked up in the vendor folder next to composer.json, so an extends package installed in the custom vendor-dir will not be found', $vendor_dir));
+            }
+        }
     }
 
     protected function handleUpdateAll($initial_composer_lock_data, $composer_lock_after_installing, $alerts, Config $config, $default_base, $default_branch, NamedPrs $prs_named) : void
@@ -1306,6 +1345,9 @@ class CosyComposer
     protected function handleLabels(Config $config, $pullRequest, $security_update = false) : void
     {
         if (!Helpers::hasAgencyOrEnterpriseRole($this->project)) {
+            if ($config->getLabels() || ($security_update && $config->getLabelsSecurity())) {
+                $this->log('Not adding labels to the PR, since the project does not have an agency or enterprise role');
+            }
             return;
         }
         Helpers::handleLabels($this->getPrClient(), $this->getLogger(), $this->slug, $config, $pullRequest, $security_update);

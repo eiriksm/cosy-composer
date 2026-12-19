@@ -7,7 +7,7 @@ use eiriksm\CosyComposer\Providers\NamedPrs;
 class UpdateAllBranchUpToDateTest extends UpdateAllBase
 {
 
-    public function testUpdateAllUpToDate()
+    public function testUpdateAllUpToDate() : void
     {
         $this->cosy->run();
         // We tried to update to see what happened. For sure.

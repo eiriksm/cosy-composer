@@ -22,13 +22,13 @@ class CommitMessageTest extends ComposerUpdateIntegrationBase
         putenv('USE_NEW_COMMIT_MSG');
     }
     
-    public function testCommitMessage()
+    public function testCommitMessage() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals($this->hasCorrectCommit, true);
     }
 
-    public function testNewCommit()
+    public function testNewCommit() : void
     {
         putenv('USE_NEW_COMMIT_MSG=1');
         $this->runtestExpectedOutput();
@@ -41,7 +41,7 @@ class CommitMessageTest extends ComposerUpdateIntegrationBase
         self::assertEquals($data["update_data"]["package"], 'psr/log');
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $cmd_string = implode(' ', $cmd);
         if (strpos($cmd_string, $this->getCorrectCommit()) !== false) {

@@ -15,13 +15,13 @@ class BranchPrefixTest extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composerbranch';
     protected $checkPrUrl = true;
 
-    public function testBranchPrefixUsed()
+    public function testBranchPrefixUsed() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals('my_prefixpsrlog100114', $this->prParams["head"]);
     }
 
-    public function testBranchPrefixUsedNotLatest()
+    public function testBranchPrefixUsedNotLatest() : void
     {
         // Set latest version to be newer than the updated version
         $this->packageVersionForToUpdateOutput = '1.2.4';

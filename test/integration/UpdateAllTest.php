@@ -8,7 +8,7 @@ use Violinist\SymfonyCloudSecurityChecker\SecurityChecker;
 class UpdateAllTest extends UpdateAllBase
 {
 
-    public function testUpdateAllPlain()
+    public function testUpdateAllPlain() : void
     {
         $this->cosy->run();
         self::assertEquals($this->foundCommand, true);
@@ -16,7 +16,7 @@ class UpdateAllTest extends UpdateAllBase
         self::assertEquals($this->foundBranch, true);
     }
 
-    public function testUpdateAllSecurity()
+    public function testUpdateAllSecurity() : void
     {
         $checker = $this->createMock(SecurityChecker::class);
         $checker->method('checkDirectory')

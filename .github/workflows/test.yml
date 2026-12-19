@@ -53,8 +53,10 @@ jobs:
       - name: Run tests
         run: composer test
 
+      # Coverage is reported from the main repository, which also covers pull
+      # requests from forks. Pushes to a fork do not need to report it.
       - name: Coveralls
-        if: matrix.php-version == 7.4
+        if: matrix.php-version == 7.4 && !github.event.repository.fork
         env:
           COVERALLS_REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           COVERALLS_PARALLEL: true
@@ -67,6 +69,7 @@ jobs:
         
   finish:
     needs: test
+    if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
     steps:
       - name: Close parallel build

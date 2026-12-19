@@ -35,6 +35,47 @@ class GitlabProviderTest extends ProvidersTestBase
         $this->assertEquals(true, $provider->repoIsPrivate($slug));
     }
 
+    /**
+     * Automerge gives up after 20 attempts, waiting a little longer each time.
+     */
+    public function testAutomergeGivesUpAfterTwentyAttempts() : void
+    {
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->expects($this->exactly(21))
+            ->method('merge')
+            ->willThrowException(new \RuntimeException('The pipeline is not created yet'));
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $waits = [];
+        // Replace the wait, so the test does not have to sleep.
+        $provider = $this->getMockBuilder(Gitlab::class)
+            ->setConstructorArgs([$mock_client])
+            ->onlyMethods(['waitBeforeRetry'])
+            ->getMock();
+        $provider->method('waitBeforeRetry')
+            ->willReturnCallback(function (int $attempt) use (&$waits) {
+                $waits[] = $attempt;
+            });
+        $this->assertFalse($provider->enableAutomerge([
+            'number' => 42,
+        ], Slug::createFromUrl('http://gitlab.com/testUser/testRepo')));
+        $this->assertEquals(range(1, 20), $waits);
+    }
+
+    /**
+     * The wait is 40 ms for each attempt so far.
+     */
+    public function testWaitBeforeRetry() : void
+    {
+        $provider = new Gitlab($this->getMockClient());
+        $method = new \ReflectionMethod($provider, 'waitBeforeRetry');
+        $method->setAccessible(true);
+        $start = microtime(true);
+        $method->invoke($provider, 2);
+        $this->assertGreaterThanOrEqual(0.08, microtime(true) - $start);
+    }
+
     public function testGetAuthenticatedUsername(): void
     {
         $mock_users_api = $this->createMock(Users::class);

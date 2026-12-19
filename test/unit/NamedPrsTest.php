@@ -49,4 +49,29 @@ update_data:
         self::assertContains('psr/log', $known);
         self::assertContains('psr/cache', $known);
     }
+
+    public function testGroupFromCommit() : void
+    {
+        $commit_message = 'Update group my-group
+
+------
+violinist_metadata:
+    source: violinist
+    type: group
+update_data:
+    - { package: vendor/package-a, from: 1.0.0, to: 1.1.0 }
+    - { package: vendor/package-b, from: 2.0.0, to: 2.0.1 }';
+        $named_prs = new NamedPrs();
+        $named_prs->addFromCommit($commit_message, [
+            'number' => 123,
+            'head' => ['ref' => 'my-group-branch'],
+        ]);
+        $group_prs = $named_prs->getKnownGroupPrs();
+        self::assertCount(1, $group_prs);
+        self::assertEquals(['vendor/package-a', 'vendor/package-b'], $group_prs[0]['packages']);
+        self::assertEquals(123, $group_prs[0]['pr']['number']);
+        // Group PRs should not be treated as PRs for a single package.
+        self::assertEquals([], $named_prs->getKnownPackageNames());
+        self::assertArrayHasKey('my-group-branch', $named_prs->getAllPrsNamed());
+    }
 }

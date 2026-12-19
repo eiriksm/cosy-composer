@@ -19,7 +19,7 @@ class BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest extends Compose
     protected ?string $packageVersionForToUpdateOutput = '1.1.3';
     protected ?string $composerAssetFiles = 'composerbranch.one_per';
 
-    public function testBranchPrefixUsedAndOnePer()
+    public function testBranchPrefixUsedAndOnePer() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Skipping psr/log because a pull request already exists', $this->cosy);

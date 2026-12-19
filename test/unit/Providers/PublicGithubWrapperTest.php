@@ -8,6 +8,7 @@ use Github\Exception\ValidationFailedException;
 use GuzzleHttp\Psr7\Utils;
 use Http\Client\HttpClient;
 use PHPUnit\Framework\TestCase;
+use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use Violinist\ProjectData\ProjectData;
 use Violinist\Slug\Slug;
@@ -277,6 +278,76 @@ class PublicGithubWrapperTest extends TestCase
         $this->provider->commitNewFiles($this->tempDir, 'abab', 'mybranchyeah', 'msgz', 'content content content');
         // And make sure we assert something, otherwise the test looks risky.
         self::assertTrue(true);
+    }
+
+    /**
+     * @dataProvider getRequestCases
+     *
+     * @param array<string, mixed> $expected_data
+     */
+    public function testRequestsArePostWithJsonBody(callable $call, string $expected_path, array $expected_data) : void
+    {
+        $sent_request = null;
+        $this->mockHttpClient->expects($this->once())
+            ->method('sendRequest')
+            ->willReturnCallback(function (RequestInterface $request) use (&$sent_request) {
+                $sent_request = $request;
+                return $this->getMockResponseWithString(json_encode(['ok' => true]));
+            });
+        $call($this->provider, $this->slug, $this->tempDir);
+        self::assertInstanceOf(RequestInterface::class, $sent_request);
+        self::assertSame('POST', $sent_request->getMethod());
+        self::assertSame('https://example.com/api/github/' . $expected_path, (string) $sent_request->getUri());
+        self::assertSame('', $sent_request->getUri()->getQuery());
+        self::assertSame('application/json', $sent_request->getHeaderLine('Content-type'));
+        $expected_data += [
+            'nid' => $this->nid,
+            'token' => 'my_user_token',
+        ];
+        $sent_data = json_decode((string) $sent_request->getBody(), true);
+        ksort($expected_data);
+        ksort($sent_data);
+        self::assertSame($expected_data, $sent_data);
+    }
+
+    /**
+     * @return array<string, array{callable, string, array<string, mixed>}>
+     */
+    public static function getRequestCases() : array
+    {
+        return [
+            'update branch' => [
+                fn (PublicGithubWrapper $p) => $p->forceUpdateBranch('my_branch', 'abc123'),
+                'update_branch',
+                ['branch' => 'my_branch', 'new_sha' => 'abc123'],
+            ],
+            'create fork' => [
+                fn (PublicGithubWrapper $p) => $p->createFork('user', 'project', 'fork_user'),
+                'create_fork',
+                [],
+            ],
+            'create PR' => [
+                fn (PublicGithubWrapper $p, Slug $slug) => $p->createPullRequest($slug, ['title' => 'My PR']),
+                'create_pr',
+                ['title' => 'My PR', 'user_name' => 'user', 'user_repo' => 'project'],
+            ],
+            'update PR' => [
+                fn (PublicGithubWrapper $p, Slug $slug) => $p->updatePullRequest($slug, 42, ['title' => 'My PR']),
+                'update_pr',
+                ['title' => 'My PR', 'id' => 42, 'user_name' => 'user', 'user_repo' => 'project'],
+            ],
+            'commit files' => [
+                fn (PublicGithubWrapper $p, Slug $slug, string $dir)
+                    => $p->commitNewFiles($dir, 'abab', 'my_branch', 'msg', 'lock'),
+                'create_commit',
+                [
+                    'files' => ['composer.json' => 'some data', 'composer.lock' => 'some data'],
+                    'sha' => 'abab',
+                    'branch' => 'my_branch',
+                    'message' => 'msg',
+                ],
+            ],
+        ];
     }
 
     public function get403Response()

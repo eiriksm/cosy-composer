@@ -10,7 +10,7 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider getDrupalUpdatesAndSec
      */
-    public function testDrupalSecUpdates($version, $package, $sec)
+    public function testDrupalSecUpdates($version, $package, $sec) : void
     {
         $composer_contents = json_encode([
             'require' => [
@@ -57,13 +57,13 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
         return ["composer", "require", '-n', '--no-ansi', "$package:$new_version", '--update-with-dependencies'];
     }
 
-    public function placeUpdatedLockFile($version, $package)
+    public function placeUpdatedLockFile($version, $package) : void
     {
         $new_version = $this->incrementVersion($version);
         $this->placeComposerLock($new_version, $package);
     }
 
-    public function placeComposerLock($version, $package)
+    public function placeComposerLock($version, $package) : void
     {
         $lock_contents = json_encode([
             'packages-dev' => [],
@@ -95,13 +95,13 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
         return $new_version;
     }
 
-    protected function getMockOutputWithUpdates($package, $version)
+    protected function getMockOutputWithUpdates($package, $version) : void
     {
         $new_version = $this->incrementVersion($version);
         $this->getMockOutputWithUpdate($package, $version, $new_version);
     }
 
-    protected function placeInitialComposerLock()
+    protected function placeInitialComposerLock() : void
     {
         // Empty on purpose, since we place those files more dynamically.
     }

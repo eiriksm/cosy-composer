@@ -8,6 +8,8 @@ on:
 jobs:
   release:
     name: Create Release
+    # Only release from the main repository, not from forks.
+    if: ${{ !github.event.repository.fork }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

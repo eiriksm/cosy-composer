@@ -41,10 +41,12 @@ class Gitlab extends AbstractProvider
 
     protected function getRepoIdentifier(Slug $slug) : string
     {
-        // GitLab identifies a project by the path of its URL. A slug without
-        // a URL would otherwise end up as an api call for an empty project.
+        // GitLab identifies a project by the full path of its URL. We can not
+        // rebuild that from the user name and repo of the slug, since a
+        // project in a nested group (group/subgroup/repo) has more than two
+        // parts. Guessing could mean a call for another project, so we refuse.
         if (!$slug->getUrl()) {
-            return parent::getRepoIdentifier($slug);
+            throw new \InvalidArgumentException('A GitLab project can only be identified by a slug with a URL');
         }
         return self::getProjectId($slug->getUrl());
     }
@@ -63,9 +65,6 @@ class Gitlab extends AbstractProvider
         return $this->getRepo($slug)['default_branch'];
     }
 
-    /**
-     * @return array<mixed>
-     */
     protected function getBranches(Slug $slug) : array
     {
         $project_id = $this->getRepoIdentifier($slug);

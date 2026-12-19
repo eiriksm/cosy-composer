@@ -68,9 +68,6 @@ class Bitbucket extends AbstractProvider implements LoggerAwareInterface
         return $repo["mainbranch"]["name"];
     }
 
-    /**
-     * @return array<mixed>
-     */
     protected function getBranches(Slug $slug) : array
     {
         return $this->wrapLookupInCache(

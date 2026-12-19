@@ -36,20 +36,35 @@ class GitlabProviderTest extends ProvidersTestBase
     }
 
     /**
-     * A slug without a URL is looked up by its user name and repo.
+     * A slug without a URL is refused, and never ends up as an api call.
      *
-     * GitLab identifies a project by the path of its URL, so without this the
-     * lookup would be for an empty project id.
+     * GitLab identifies a project by the full path of its URL. The user name
+     * and repo of the slug are not enough for a project in a nested group, so
+     * guessing could mean a call for another project.
      */
     public function testBranchesForSlugWithoutUrl() : void
     {
         $slug = new Slug();
         $slug->setUserName('testUser');
         $slug->setUserRepo('testRepo');
+        $mock_client = $this->getMockClient();
+        $mock_client->expects($this->never())
+            ->method('repositories');
+        $provider = $this->getProvider($mock_client);
+        $this->expectException(\InvalidArgumentException::class);
+        $provider->getBranchesFlattened($slug);
+    }
+
+    /**
+     * A project in a nested group is looked up by the full path of its URL.
+     */
+    public function testBranchesForNestedGroup() : void
+    {
+        $slug = Slug::createFromUrl('https://gitlab.com/group/subgroup/repo');
         $mock_branches_api = $this->createMock(Repositories::class);
         $mock_branches_api->expects($this->once())
             ->method('branches')
-            ->with('testUser/testRepo')
+            ->with('group/subgroup/repo')
             ->willReturn([
                 [
                     'name' => 'master',

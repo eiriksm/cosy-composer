@@ -13,9 +13,9 @@ use Gitlab\Exception\RuntimeException;
 /**
  * Test that the branches of a GitLab project are looked up for that project.
  *
- * CosyComposer looks up the existing branches with a slug it builds from the
- * user name and repo, without a URL. GitLab identifies projects by the path of
- * the URL, so that slug must never end up as an api call for an empty project.
+ * GitLab identifies projects by the path of the URL, so CosyComposer must look
+ * up the existing branches with a slug that has the URL. A slug built from just
+ * the user name and repo must never end up as an api call for another project.
  */
 class GitlabBranchesLookupTest extends ComposerUpdateIntegrationBase
 {
@@ -24,7 +24,7 @@ class GitlabBranchesLookupTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected ?string $composerAssetFiles = 'composer.close.outdated';
 
-    public function testBranchesAreLookedUpForTheProject()
+    public function testBranchesAreLookedUpForTheProject() : void
     {
         $project_ids_for_branches = [];
         $mock_repositories = $this->createMock(Repositories::class);
@@ -76,9 +76,12 @@ class GitlabBranchesLookupTest extends ComposerUpdateIntegrationBase
 
         $this->cosy->run();
 
-        self::assertNotEmpty($project_ids_for_branches);
-        foreach ($project_ids_for_branches as $project_id) {
-            self::assertSame('user/repo', $project_id, 'Branches were looked up for the wrong GitLab project');
-        }
+        // The branches are looked up once, for the project. Every later lookup
+        // of the branches for that project should be served from the cache.
+        self::assertSame(
+            ['user/repo'],
+            $project_ids_for_branches,
+            'Branches should be looked up exactly once, for the GitLab project'
+        );
     }
 }

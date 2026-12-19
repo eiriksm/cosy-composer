@@ -56,4 +56,11 @@ abstract class AbstractProvider implements ProviderInterface
      * @return array<mixed>
      */
     abstract protected function getRepo(Slug $slug) : array;
+
+    /**
+     * Get all the branches of the repo from the provider api.
+     *
+     * @return array<mixed>
+     */
+    abstract protected function getBranches(Slug $slug) : array;
 }

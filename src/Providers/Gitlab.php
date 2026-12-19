@@ -41,14 +41,20 @@ class Gitlab extends AbstractProvider
 
     protected function getRepoIdentifier(Slug $slug) : string
     {
+        // GitLab identifies a project by the path of its URL. A slug without
+        // a URL would otherwise end up as an api call for an empty project.
+        if (!$slug->getUrl()) {
+            return parent::getRepoIdentifier($slug);
+        }
         return self::getProjectId($slug->getUrl());
     }
 
     protected function getRepo(Slug $slug) : array
     {
+        $project_id = $this->getRepoIdentifier($slug);
         return $this->wrapLookupInCache(
             $this->getRepoCacheKey(self::REPO_CACHE_KEY, $slug),
-            fn () => $this->client->projects()->show(self::getProjectId($slug->getUrl()))
+            fn () => $this->client->projects()->show($project_id)
         );
     }
 
@@ -62,11 +68,12 @@ class Gitlab extends AbstractProvider
      */
     protected function getBranches(Slug $slug) : array
     {
+        $project_id = $this->getRepoIdentifier($slug);
         return $this->wrapLookupInCache(
             $this->getRepoCacheKey(self::BRANCHES_CACHE_KEY, $slug),
-            function () use ($slug) {
+            function () use ($project_id) {
                 $pager = new ResultPager($this->client);
-                return $pager->fetchAll($this->client->repositories(), 'branches', [self::getProjectId($slug->getUrl())]);
+                return $pager->fetchAll($this->client->repositories(), 'branches', [$project_id]);
             }
         );
     }

@@ -36,6 +36,34 @@ class GitlabProviderTest extends ProvidersTestBase
     }
 
     /**
+     * A slug without a URL is looked up by its user name and repo.
+     *
+     * GitLab identifies a project by the path of its URL, so without this the
+     * lookup would be for an empty project id.
+     */
+    public function testBranchesForSlugWithoutUrl() : void
+    {
+        $slug = new Slug();
+        $slug->setUserName('testUser');
+        $slug->setUserRepo('testRepo');
+        $mock_branches_api = $this->createMock(Repositories::class);
+        $mock_branches_api->expects($this->once())
+            ->method('branches')
+            ->with('testUser/testRepo')
+            ->willReturn([
+                [
+                    'name' => 'master',
+                ],
+            ]);
+        $mock_client = $this->getMockClient();
+        $mock_client->expects($this->once())
+            ->method('repositories')
+            ->willReturn($mock_branches_api);
+        $provider = $this->getProvider($mock_client);
+        $this->assertEquals(['master'], $provider->getBranchesFlattened($slug));
+    }
+
+    /**
      * Automerge gives up after 20 attempts, waiting a little longer each time.
      */
     public function testAutomergeGivesUpAfterTwentyAttempts() : void

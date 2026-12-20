@@ -2,6 +2,13 @@
     "name": "eiriksm/cosy-composer",
     "description": "Library that runs updates for Violinist",
     "license": "AGPL-3.0-or-later",
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/SignWo/violinist-config",
+            "no-api": true
+        }
+    ],
     "require-dev": {
         "php-coveralls/php-coveralls": "^2.1",
         "phpstan/phpstan-phpunit": "^1.0",
@@ -34,7 +41,7 @@
         "violinist-dev/slug-from-url": "^1",
         "violinist-dev/symfony-cloud-security-checker": "^3.1",
         "violinist-dev/timeframe-handler": "^1.0",
-        "violinist-dev/violinist-config": "^2.1.2",
+        "violinist-dev/violinist-config": "dev-feat/update-request-expiration-config as 2.11.0",
         "violinist-dev/violinist-messages": "^2.1.0",
         "wa72/simplelogger": "^1.0"
     },

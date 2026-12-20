@@ -21,7 +21,7 @@ class AuthExportTest extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composer.allow';
     protected ?string $packageForUpdateOutput = 'psr/cache';
 
-    public function testTokensAuthExported()
+    public function testTokensAuthExported() : void
     {
         $this->cosy->setTokens([
             'github.com' => self::FAKE_GITHUB_TOKEN,
@@ -37,7 +37,7 @@ class AuthExportTest extends ComposerUpdateIntegrationBase
         self::assertTrue($this->hasExportedGitlabSelfHosted);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $cmd_string = implode(' ', $cmd);
         if ($cmd_string === sprintf('composer config --auth github-oauth.github.com %s', self::FAKE_GITHUB_TOKEN)) {

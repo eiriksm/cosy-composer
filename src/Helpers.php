@@ -184,7 +184,7 @@ class Helpers
         return false;
     }
 
-    public static function handleAutoMerge(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false)
+    public static function handleAutoMerge(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false) : void
     {
         if ($config->shouldAutoMerge($security_update)) {
             $logger->log('info', 'Config indicated automerge should be enabled, Trying to enable automerge');
@@ -212,16 +212,17 @@ class Helpers
         return false;
     }
 
-    public static function handleLabels(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false)
+    public static function handleLabels(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false) : void
     {
         $labels = $config->getLabels();
         if ($security_update) {
             $labels = array_merge($labels, $config->getLabelsSecurity());
         }
         if (empty($labels)) {
+            $logger->log('info', sprintf('No labels to add to the PR (labels: %s, labels_security: %s, security update: %s)', json_encode($config->getLabels()), json_encode($config->getLabelsSecurity()), $security_update ? 'yes' : 'no'));
             return;
         }
-        $logger->log('info', 'Trying to add labels to PR');
+        $logger->log('info', sprintf('Trying to add labels to PR: %s (security update: %s)', implode(', ', $labels), $security_update ? 'yes' : 'no'));
         $result = $client->addLabels($pullRequest, $slug, $labels);
         if (!$result) {
             $logger->log('info', 'Error adding labels');

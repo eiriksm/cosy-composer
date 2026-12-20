@@ -24,7 +24,7 @@ class ClosePrsIndirectWithDirectStillRelevantTest extends CloseOutdatedBase
         $this->updateJson = '{"installed": [{"name": "psr/cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"}]}';
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $expected_command = $this->createExpectedCommandForPackage('psr/log');
         if ($expected_command === $cmd) {

@@ -66,7 +66,7 @@ class ComposerUpdateExitOneForGroupTest extends ComposerUpdateIntegrationBase
 }
 ';
 
-    public function testGroupUpdatesExistCodeOneOnComposerUpdate()
+    public function testGroupUpdatesExistCodeOneOnComposerUpdate() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();
@@ -88,7 +88,7 @@ class ComposerUpdateExitOneForGroupTest extends ComposerUpdateIntegrationBase
         self::fail('The exit code output was not found in the output');
     }
 
-    public function handleExecutorReturnCallback(array $cmd, &$return)
+    public function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         // If it contains all of these items it seems to be the contrib update
         // command.
@@ -98,7 +98,7 @@ class ComposerUpdateExitOneForGroupTest extends ComposerUpdateIntegrationBase
         }
     }
 
-    protected function processLastOutput(array &$output)
+    protected function processLastOutput(array &$output) : void
     {
         $output['stderr'] = 'constant stream of errors over here';
     }

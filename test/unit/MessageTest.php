@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class MessageTest extends TestCase
 {
-    public function testMethods()
+    public function testMethods() : void
     {
         $time = time();
         $msg = new Message('test', Message::PR_URL);

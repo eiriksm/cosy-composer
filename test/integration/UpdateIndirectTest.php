@@ -11,7 +11,7 @@ class UpdateIndirectTest extends ComposerUpdateIntegrationBase
     protected $usesDirect = false;
     protected $checkPrUrl = true;
 
-    public function testUpdateIndirect()
+    public function testUpdateIndirect() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals('Update dependencies of symfony/var-dumper', $this->prParams["title"]);

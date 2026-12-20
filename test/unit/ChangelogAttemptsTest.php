@@ -92,13 +92,51 @@ class ChangelogAttemptsTest extends TestCase
         self::assertEquals(true, $called);
     }
 
-    public function testClonedPrivateEvenIfProjectGithub() : void
+    public function testProjectTokenNotSentToOtherHost() : void
+    {
+        $tried_anonymous = false;
+        $commands_with_token = [];
+        $mock_executer = $this->getMockExecuterWithReturnCallback(function ($command_array) use (&$tried_anonymous, &$commands_with_token) {
+            $command = implode(' ', $command_array);
+            if (strpos($command, 'user-token') !== false) {
+                $commands_with_token[] = $command;
+            }
+            if (strpos($command, 'git clone git@bitbucket.org:user/private') === 0) {
+                $tried_anonymous = true;
+            }
+            return 1;
+        });
+        $this->cosy->setExecuter($mock_executer);
+        $updater = new IndividualUpdater();
+        $updater->setExecuter($mock_executer);
+        // The project is on github.com, the dependency on bitbucket.org.
+        $updater->setSlug($this->cosy->getSlug());
+        $updater->setAuthentication($this->cosy->getUntouchedUserToken());
+        try {
+            $updater->retrieveChangeLog('user/private', json_decode(json_encode(['packages' => [
+                [
+                    'name' => 'user/private',
+                    'source' => [
+                        'type' => 'git',
+                        'url' => 'git@bitbucket.org:user/private',
+                    ],
+                ],
+            ]])), 1, 2);
+            self::fail('Expected the clone to fail');
+        } catch (\Exception $e) {
+            self::assertEquals('Could not clone or pull the repo', $e->getMessage());
+        }
+        self::assertTrue($tried_anonymous);
+        self::assertEquals([], $commands_with_token);
+    }
+
+    public function testClonedPrivateOnProjectHost() : void
     {
         $called = false;
         $mock_executer = $this->getMockExecuterWithReturnCallback(function ($command_array) use (&$called) {
             $return = 1;
             $command = implode(' ', $command_array);
-            if (strpos($command, 'git clone https://x-token-auth:user-token@bitbucket.org/user/private') === 0) {
+            if (strpos($command, 'git clone https://x-access-token:user-token@github.com/user/private') === 0) {
                 $called = true;
                 $return = 0;
             }
@@ -117,12 +155,12 @@ class ChangelogAttemptsTest extends TestCase
         $updater->setExecuter($mock_executer);
         $updater->setSlug($this->cosy->getSlug());
         $updater->setAuthentication($this->cosy->getUntouchedUserToken());
-        $log = $updater->retrieveChangeLog('user/private', json_decode(json_encode(['packages' => [
+        $updater->retrieveChangeLog('user/private', json_decode(json_encode(['packages' => [
             [
                 'name' => 'user/private',
                 'source' => [
                     'type' => 'git',
-                    'url' => 'git@bitbucket.org:user/private',
+                    'url' => 'git@github.com:user/private',
                 ],
             ],
         ]])), 1, 2);

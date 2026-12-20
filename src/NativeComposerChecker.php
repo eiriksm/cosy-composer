@@ -7,7 +7,7 @@ use Violinist\SymfonyCloudSecurityChecker\SecurityChecker;
 class NativeComposerChecker extends SecurityChecker
 {
     /**
-     * @return array<string, mixed>
+     * @return array<mixed>
      */
     public function checkDirectory($dir) : array
     {

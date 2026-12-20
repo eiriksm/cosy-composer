@@ -417,7 +417,7 @@ class CosyComposer
         }
     }
 
-    protected function closePrsForNoLongerRelevantPackages(NamedPrs $prs_named, array $all_outdated_package_names, $composer_lock_data, $default_branch) : void
+    protected function closePrsForNoLongerRelevantPackages(NamedPrs $prs_named, array $all_outdated_package_names, $composer_lock_data, $default_branch, Config $config) : void
     {
         $lock_package_names = [];
         foreach (['packages', 'packages-dev'] as $key) {
@@ -455,6 +455,73 @@ class CosyComposer
                 }
             }
         }
+        foreach ($prs_named->getKnownGroupPrs() as $group_pr) {
+            $pr = $group_pr['pr'];
+            $packages = $group_pr['packages'];
+            // A group PR is only no longer relevant if none of its packages
+            // are still outdated.
+            if (array_intersect($packages, $all_outdated_package_names)) {
+                continue;
+            }
+            // The packages listed in the commit are only the ones that were
+            // updated when the PR was created. The group can still have other
+            // packages with updates, and those will be pushed to the same
+            // branch later in this run. So keep the PR open if any outdated
+            // package matches the group rule this branch belongs to.
+            if ($this->groupBranchHasOutdatedPackages($pr['head']['ref'] ?? '', $all_outdated_package_names, $config)) {
+                continue;
+            }
+            if (!empty($pr["base"]["ref"]) && $pr["base"]["ref"] !== $default_branch) {
+                continue;
+            }
+            if (!isset($pr['number'])) {
+                continue;
+            }
+            $pr_number = $pr['number'];
+            $packages_string = implode(', ', $packages);
+            $removed = array_diff($packages, $lock_package_names);
+            if (count($removed) === count($packages)) {
+                $comment = "Closing this pull request because the packages in it ($packages_string) have been removed from the project dependencies.";
+            } else {
+                $comment = "Closing this pull request because the packages in it ($packages_string) have been updated outside of this pull request, or the config changed in a way that makes this PR no longer relevant";
+            }
+            $this->getLogger()->log('info', new Message("Closing group PR number $pr_number since none of its packages ($packages_string) are outdated any more"));
+            try {
+                $this->getPrClient()->closePullRequestWithComment($this->slug, $pr_number, $comment);
+                $this->getLogger()->log('info', new Message("Successfully closed PR $pr_number"));
+            } catch (PullRequestNotOpenException $e) {
+                $this->getLogger()->log('info', new Message("Not closing PR $pr_number, since it is no longer open"));
+            } catch (\Throwable $e) {
+                $msg = $e->getMessage();
+                $this->getLogger()->log('error', new Message("Caught an exception trying to close pr $pr_number. The message was '$msg'"));
+            }
+        }
+    }
+
+    /**
+     * Checks if a group rule using this branch matches any outdated package.
+     *
+     * @param string[] $all_outdated_package_names
+     */
+    protected function groupBranchHasOutdatedPackages(string $branch_name, array $all_outdated_package_names, Config $config) : bool
+    {
+        if ($branch_name === '' || empty($all_outdated_package_names)) {
+            return false;
+        }
+        foreach ($config->getRules() as $rule) {
+            if (!$rule instanceof \stdClass || empty($rule->name)) {
+                continue;
+            }
+            if (Helpers::createBranchNameForGroup($rule, $config) !== $branch_name) {
+                continue;
+            }
+            foreach ($all_outdated_package_names as $package_name) {
+                if ($config->getMatcherFactory()->hasMatches($rule, $package_name)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public function setViolinistHostname(string $hostname) : void
@@ -685,6 +752,7 @@ class CosyComposer
             $config = $this->ensureFreshConfig($composer_json_data);
             $this->applyIgnorePlatformRequirements($config);
         }
+        $this->logResolvedConfig($composer_json_data, $config);
         $this->runAuthExport($hostname);
         $this->handleDrupalContribSa($composer_json_data);
         $this->handleTimeIntervalSetting($config);
@@ -803,16 +871,21 @@ class CosyComposer
             $package_config = $config->getConfigForPackage($item->name);
             if (!$package_config->shouldOnlyUpdateSecurityUpdates()) {
                 // We should not _only_ do security updates, so we do not remove.
+                if ($config->shouldOnlyUpdateSecurityUpdates()) {
+                    $this->log(sprintf('Not removing non-security update of %s, since a rule matching the package overrides security_updates_only', $item->name));
+                }
                 continue;
             }
             try {
                 $package_name_in_composer_json = Helpers::getComposerJsonName($composer_json_data, $item->name, $this->composerJsonDir);
                 if (isset($security_alerts[$package_name_in_composer_json])) {
+                    $this->log(sprintf('Keeping update of %s since it is a security update', $item->name));
                     continue;
                 }
             } catch (\Exception $e) {
                 // Totally fine. Let's check if it's there just by the name we have right here.
                 if (isset($security_alerts[$item->name])) {
+                    $this->log(sprintf('Keeping update of %s since it is a security update', $item->name));
                     continue;
                 }
             }
@@ -880,14 +953,16 @@ class CosyComposer
         }, $data);
 
         // Try to see if we have already dealt with this (i.e already have a branch for all the updates.
-        $branch_user = $this->forkUser;
-        if ($this->isPrivate) {
-            $branch_user = $user_name;
+        // For a private repo the branches live in the repo itself, so we use its
+        // slug. That slug also has the URL, which some providers (like GitLab)
+        // need to identify the project. For a public repo they live in the fork.
+        $branch_slug = $this->slug;
+        if (!$this->isPrivate) {
+            $branch_slug = new Slug();
+            $branch_slug->setProvider('github.com');
+            $branch_slug->setUserName($this->forkUser);
+            $branch_slug->setUserRepo($user_repo);
         }
-        $branch_slug = new Slug();
-        $branch_slug->setProvider('github.com');
-        $branch_slug->setUserName($branch_user);
-        $branch_slug->setUserRepo($user_repo);
         $branches_flattened = [];
         $prs_named = NamedPrs::createFromArray([]);
         $default_base = null;
@@ -912,7 +987,7 @@ class CosyComposer
             // First attempt at cleaning up. If there are no updates, but we do
             // actually have open violinist PRs, then we should for sure close
             // them all.
-            $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch);
+            $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch, $config);
             $this->cleanUp($config);
             return;
         }
@@ -957,7 +1032,7 @@ class CosyComposer
             $all_outdated_package_names = array_unique($all_outdated_package_names);
         }
         // Now we are closing the ones that are no longer relevant.
-        $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch);
+        $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch, $config);
         $is_allowed_out_of_date_pr = [];
         $one_pr_per_dependency = $config->shouldUseOnePullRequestPerPackage();
         foreach ($data as $delta => $item) {
@@ -1081,6 +1156,9 @@ class CosyComposer
             }
             $update_type = self::UPDATE_ALL;
         }
+        if ($update_type === self::UPDATE_ALL && $config->shouldOnlyUpdateSecurityUpdates()) {
+            $this->log('The update type is update all, while security_updates_only is enabled. Update all runs composer update for all packages, so this can also update packages without security issues');
+        }
         switch ($update_type) {
             case self::UPDATE_INDIVIDUAL:
                 $updater = new IndividualUpdater();
@@ -1124,6 +1202,36 @@ class CosyComposer
     protected function ensureFreshConfig(\stdClass $composer_json_data) : Config
     {
         return Config::createFromComposerDataInPath($composer_json_data, sprintf('%s/%s', $this->composerJsonDir, 'composer.json'));
+    }
+
+    /**
+     * Log how the config was resolved, with focus on extends.
+     *
+     * An extends config that can not be found is silently ignored by the
+     * config library, so make it visible here.
+     */
+    protected function logResolvedConfig(\stdClass $composer_json_data, Config $config) : void
+    {
+        $declared_extends = $composer_json_data->extra->violinist->extends ?? null;
+        if ($declared_extends) {
+            $this->log(sprintf('The project config declares extends: %s', json_encode($declared_extends)));
+            $extend_items = array_filter($config->getExtendsStorage()->getExtendItems());
+            if (empty($extend_items)) {
+                $this->log(sprintf(
+                    'No config options were taken from the extends config %s. Either it was not found (it is looked up relative to %s and in %s/vendor), or it only contains default values',
+                    json_encode($declared_extends),
+                    $this->composerJsonDir,
+                    $this->composerJsonDir
+                ));
+            }
+            foreach ($extend_items as $extend_name => $items) {
+                $this->log(sprintf('The extends config %s set these options: %s', $extend_name, implode(', ', array_keys($items))));
+            }
+            $vendor_dir = $composer_json_data->config->{'vendor-dir'} ?? null;
+            if ($vendor_dir && trim($vendor_dir, '/') !== 'vendor') {
+                $this->log(sprintf('The project uses a custom vendor-dir (%s). Extends configs are only looked up in the vendor folder next to composer.json, so an extends package installed in the custom vendor-dir will not be found', $vendor_dir));
+            }
+        }
     }
 
     protected function handleUpdateAll($initial_composer_lock_data, $composer_lock_after_installing, $alerts, Config $config, $default_base, $default_branch, NamedPrs $prs_named) : void
@@ -1239,6 +1347,9 @@ class CosyComposer
     protected function handleLabels(Config $config, $pullRequest, $security_update = false) : void
     {
         if (!Helpers::hasAgencyOrEnterpriseRole($this->project)) {
+            if ($config->getLabels() || ($security_update && $config->getLabelsSecurity())) {
+                $this->log('Not adding labels to the PR, since the project does not have an agency or enterprise role');
+            }
             return;
         }
         Helpers::handleLabels($this->getPrClient(), $this->getLogger(), $this->slug, $config, $pullRequest, $security_update);

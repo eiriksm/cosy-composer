@@ -3,18 +3,15 @@
 namespace eiriksm\CosyComposer\Providers;
 
 use eiriksm\CosyComposer\Exceptions\PullRequestNotOpenException;
-use eiriksm\CosyComposer\ProviderInterface;
 use Gitlab\Client;
 use Gitlab\ResultPager;
 use Violinist\Slug\Slug;
 
-class Gitlab implements ProviderInterface
+class Gitlab extends AbstractProvider
 {
     const MERGE_REQUEST_STATE_OPENED = 'opened';
 
     protected $client;
-
-    private $cache;
 
     public function __construct(Client $client)
     {
@@ -42,24 +39,42 @@ class Gitlab implements ProviderInterface
         return true;
     }
 
-    public function getDefaultBranch(Slug $slug)
+    protected function getRepoIdentifier(Slug $slug) : string
     {
-        $url = $slug->getUrl();
-        if (!isset($this->cache['repo'])) {
-            $this->cache['repo'] = $this->client->projects()->show(self::getProjectId($url));
+        // GitLab identifies a project by the full path of its URL. We can not
+        // rebuild that from the user name and repo of the slug, since a
+        // project in a nested group (group/subgroup/repo) has more than two
+        // parts. Guessing could mean a call for another project, so we refuse.
+        if (!$slug->getUrl()) {
+            throw new \InvalidArgumentException('A GitLab project can only be identified by a slug with a URL');
         }
-        return $this->cache['repo']['default_branch'];
+        return self::getProjectId($slug->getUrl());
     }
 
-    protected function getBranches(Slug $slug)
+    protected function getRepo(Slug $slug) : array
     {
-        if (!isset($this->cache['branches'])) {
-            $pager = new ResultPager($this->client);
-            $api = $this->client->repositories();
-            $method = 'branches';
-            $this->cache['branches'] = $pager->fetchAll($api, $method, [self::getProjectId($slug->getUrl())]);
-        }
-        return $this->cache['branches'];
+        $project_id = $this->getRepoIdentifier($slug);
+        return $this->wrapLookupInCache(
+            $this->getRepoCacheKey(self::REPO_CACHE_KEY, $slug),
+            fn () => $this->client->projects()->show($project_id)
+        );
+    }
+
+    public function getDefaultBranch(Slug $slug)
+    {
+        return $this->getRepo($slug)['default_branch'];
+    }
+
+    protected function getBranches(Slug $slug) : array
+    {
+        $project_id = $this->getRepoIdentifier($slug);
+        return $this->wrapLookupInCache(
+            $this->getRepoCacheKey(self::BRANCHES_CACHE_KEY, $slug),
+            function () use ($project_id) {
+                $pager = new ResultPager($this->client);
+                return $pager->fetchAll($this->client->repositories(), 'branches', [$project_id]);
+            }
+        );
     }
 
     public function getBranchesFlattened(Slug $slug)
@@ -116,15 +131,14 @@ class Gitlab implements ProviderInterface
 
     public function getAuthenticatedUsername() : ?string
     {
-        if (!isset($this->cache['authenticated_username'])) {
-            try {
+        try {
+            return $this->wrapLookupInCache(self::AUTHENTICATED_USERNAME_CACHE_KEY, function () {
                 $user = $this->client->users()->me();
-                $this->cache['authenticated_username'] = $user['username'] ?? null;
-            } catch (\Throwable $e) {
-                return null;
-            }
+                return $user['username'] ?? null;
+            });
+        } catch (\Throwable $e) {
+            return null;
         }
-        return $this->cache['authenticated_username'];
     }
 
     public function getDefaultBase(Slug $slug, $default_branch)
@@ -265,13 +279,24 @@ class Gitlab implements ProviderInterface
             if ($retries > 20) {
                 return false;
             }
-            // Sleep for 40 ms with a linear backoff. Max sleep time will be 800
-            // ms. We want to keep it under 1 second because as it says in the
-            // PHP documentation:
-            // "Note: Values larger than 1000000 (i.e. sleeping for more than a
-            // second) may not be supported by the operating system. Use sleep()
-            // instead."
-            usleep($retries * (1000 * 40));
+            $this->waitBeforeRetry($retries);
         }
+    }
+
+    /**
+     * Wait before the next attempt to enable automerge.
+     *
+     * @param int $attempt
+     *   How many attempts have been made so far.
+     */
+    protected function waitBeforeRetry(int $attempt) : void
+    {
+        // Sleep for 40 ms with a linear backoff. Max sleep time will be 800
+        // ms. We want to keep it under 1 second because as it says in the
+        // PHP documentation:
+        // "Note: Values larger than 1000000 (i.e. sleeping for more than a
+        // second) may not be supported by the operating system. Use sleep()
+        // instead."
+        usleep($attempt * (1000 * 40));
     }
 }

@@ -801,32 +801,12 @@ parameters:
 			path: src/Providers/Bitbucket.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getBranches\\(\\) has parameter \\$repo with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getBranches\\(\\) has parameter \\$user with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getDefaultBase\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getDefaultBase\\(\\) has parameter \\$default_branch with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getRepo\\(\\) has parameter \\$repo with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:getRepo\\(\\) has parameter \\$user with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
 
@@ -842,11 +822,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:updatePullRequest\\(\\) has parameter \\$params with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Bitbucket.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\Providers\\\\Bitbucket\\:\\:\\$cache has no type specified\\.$#"
 			count: 1
 			path: src/Providers/Bitbucket.php
 
@@ -901,16 +876,6 @@ parameters:
 			path: src/Providers/Github.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:getBranches\\(\\) has parameter \\$repo with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:getBranches\\(\\) has parameter \\$user with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:getDefaultBase\\(\\) has parameter \\$default_branch with no type specified\\.$#"
 			count: 1
 			path: src/Providers/Github.php
@@ -922,11 +887,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:updatePullRequest\\(\\) has parameter \\$params with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Github.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\Providers\\\\Github\\:\\:\\$cache has no type specified\\.$#"
 			count: 1
 			path: src/Providers/Github.php
 
@@ -1001,11 +961,6 @@ parameters:
 			path: src/Providers/Gitlab.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:getBranches\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:getDefaultBase\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/Providers/Gitlab.php
@@ -1032,11 +987,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:updatePullRequest\\(\\) has parameter \\$params with no type specified\\.$#"
-			count: 1
-			path: src/Providers/Gitlab.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\Providers\\\\Gitlab\\:\\:\\$cache has no type specified\\.$#"
 			count: 1
 			path: src/Providers/Gitlab.php
 

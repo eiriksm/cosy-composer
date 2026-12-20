@@ -35,6 +35,90 @@ class GitlabProviderTest extends ProvidersTestBase
         $this->assertEquals(true, $provider->repoIsPrivate($slug));
     }
 
+    /**
+     * A slug without a URL is refused, and never ends up as an api call.
+     *
+     * GitLab identifies a project by the full path of its URL. The user name
+     * and repo of the slug are not enough for a project in a nested group, so
+     * guessing could mean a call for another project.
+     */
+    public function testBranchesForSlugWithoutUrl() : void
+    {
+        $slug = new Slug();
+        $slug->setUserName('testUser');
+        $slug->setUserRepo('testRepo');
+        $mock_client = $this->getMockClient();
+        $mock_client->expects($this->never())
+            ->method('repositories');
+        $provider = $this->getProvider($mock_client);
+        $this->expectException(\InvalidArgumentException::class);
+        $provider->getBranchesFlattened($slug);
+    }
+
+    /**
+     * A project in a nested group is looked up by the full path of its URL.
+     */
+    public function testBranchesForNestedGroup() : void
+    {
+        $slug = Slug::createFromUrl('https://gitlab.com/group/subgroup/repo');
+        $mock_branches_api = $this->createMock(Repositories::class);
+        $mock_branches_api->expects($this->once())
+            ->method('branches')
+            ->with('group/subgroup/repo')
+            ->willReturn([
+                [
+                    'name' => 'master',
+                ],
+            ]);
+        $mock_client = $this->getMockClient();
+        $mock_client->expects($this->once())
+            ->method('repositories')
+            ->willReturn($mock_branches_api);
+        $provider = $this->getProvider($mock_client);
+        $this->assertEquals(['master'], $provider->getBranchesFlattened($slug));
+    }
+
+    /**
+     * Automerge gives up after 20 attempts, waiting a little longer each time.
+     */
+    public function testAutomergeGivesUpAfterTwentyAttempts() : void
+    {
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->expects($this->exactly(21))
+            ->method('merge')
+            ->willThrowException(new \RuntimeException('The pipeline is not created yet'));
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $waits = [];
+        // Replace the wait, so the test does not have to sleep.
+        $provider = $this->getMockBuilder(Gitlab::class)
+            ->setConstructorArgs([$mock_client])
+            ->onlyMethods(['waitBeforeRetry'])
+            ->getMock();
+        $provider->method('waitBeforeRetry')
+            ->willReturnCallback(function (int $attempt) use (&$waits) {
+                $waits[] = $attempt;
+            });
+        $this->assertFalse($provider->enableAutomerge([
+            'number' => 42,
+        ], Slug::createFromUrl('http://gitlab.com/testUser/testRepo')));
+        $this->assertEquals(range(1, 20), $waits);
+    }
+
+    /**
+     * The wait is 40 ms for each attempt so far.
+     */
+    public function testWaitBeforeRetry() : void
+    {
+        $provider = new Gitlab($this->getMockClient());
+        $method = new \ReflectionMethod($provider, 'waitBeforeRetry');
+        $method->setAccessible(true);
+        $start = microtime(true);
+        $method->invoke($provider, 2);
+        $this->assertGreaterThanOrEqual(0.08, microtime(true) - $start);
+    }
+
     public function testGetAuthenticatedUsername(): void
     {
         $mock_users_api = $this->createMock(Users::class);

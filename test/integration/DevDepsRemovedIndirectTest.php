@@ -13,7 +13,7 @@ class DevDepsRemovedIndirectTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected ?string $composerAssetFiles = 'composer-filter-dev-indirect';
 
-    public function testDevNameNotFail()
+    public function testDevNameNotFail() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('No updates found', $this->cosy);

@@ -78,7 +78,7 @@ class CosyComposerHelperUnitTest extends TestCase
      *
      * @dataProvider getComposerJsonVariations
      */
-    public function testComposerNameWithMergePlugin($json, $name, $expected)
+    public function testComposerNameWithMergePlugin($json, $name, $expected) : void
     {
         $tmp_dir = self::getMyTempDir();
         self::assertEquals($expected, Helpers::getComposerJsonName($json, $name, $tmp_dir));

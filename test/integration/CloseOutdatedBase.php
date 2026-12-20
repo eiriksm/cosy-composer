@@ -23,7 +23,7 @@ abstract class CloseOutdatedBase extends ComposerUpdateIntegrationBase
             });
     }
 
-    public function testOutdatedClosed()
+    public function testOutdatedClosed() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals($this->expectedClosedPrs, $this->closedPrs);

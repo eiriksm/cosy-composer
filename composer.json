@@ -32,7 +32,7 @@
         "violinist-dev/project-data": "^1.1.1",
         "violinist-dev/repo-and-token-to-clone-url": "^1.0",
         "violinist-dev/slug-from-url": "^1",
-        "violinist-dev/symfony-cloud-security-checker": "^3",
+        "violinist-dev/symfony-cloud-security-checker": "^3.1",
         "violinist-dev/timeframe-handler": "^1.0",
         "violinist-dev/violinist-config": "^2.1.2",
         "violinist-dev/violinist-messages": "^2.1.0",

@@ -24,7 +24,7 @@ class UpdateBranchTitleChangedTest extends ComposerUpdateIntegrationBase
         $this->cosy->setHttpClient($client);
     }
 
-    public function testSecUpdateUpdatesBranch()
+    public function testSecUpdateUpdatesBranch() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Updating the PR of drupal/core-recommended since the computed title does not match the title.', $this->cosy);

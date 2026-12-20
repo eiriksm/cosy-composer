@@ -11,7 +11,7 @@ class PullRequestsTest extends TestCase
 {
     use GetCosyTrait;
 
-    public function testPullrequestTitle()
+    public function testPullrequestTitle() : void
     {
         $pr_params = new PrParamsCreator(new ViolinistMessages());
         $item = (object) [

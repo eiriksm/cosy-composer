@@ -31,7 +31,7 @@ class Message implements \Stringable
     /**
      * @param mixed $context
      */
-    public function setContext($context)
+    public function setContext($context) : void
     {
         $this->context = $context;
     }

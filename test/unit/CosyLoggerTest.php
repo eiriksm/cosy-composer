@@ -9,7 +9,7 @@ use Wa72\SimpleLogger\ArrayLogger;
 
 class CosyLoggerTest extends TestCase
 {
-    public function testMethods()
+    public function testMethods() : void
     {
         $logger = new CosyLogger();
         $outer_logger = new ArrayLogger();

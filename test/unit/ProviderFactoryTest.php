@@ -15,7 +15,7 @@ class ProviderFactoryTest extends TestCase
     /**
      * @dataProvider getHostAndClass
      */
-    public function testCreateFromHost($url, $class)
+    public function testCreateFromHost($url, $class) : void
     {
         $pf = new ProviderFactory();
         $slug = Slug::createFromUrl($url);

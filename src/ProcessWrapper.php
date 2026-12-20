@@ -24,7 +24,7 @@ class ProcessWrapper extends Process
     /**
      * @param CommandExecuter $executor
      */
-    public function setExecutor(CommandExecuter $executor)
+    public function setExecutor(CommandExecuter $executor) : void
     {
         $this->executor = $executor;
     }

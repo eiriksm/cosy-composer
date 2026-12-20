@@ -11,7 +11,7 @@ class UpdateIndirectTwoAncestorsTest extends ComposerUpdateIntegrationBase
     protected $usesDirect = false;
     protected $checkPrUrl = true;
 
-    public function testUpdateIndirectSeveral()
+    public function testUpdateIndirectSeveral() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();
@@ -38,7 +38,7 @@ class UpdateIndirectTwoAncestorsTest extends ComposerUpdateIntegrationBase
         return ['bogus flippin bogus'];
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         // Always place intial composer.lock when we check out master.
         if ($cmd === ['git', 'checkout', 'master']) {

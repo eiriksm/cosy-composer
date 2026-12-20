@@ -91,6 +91,7 @@ class IndividualUpdater extends BaseUpdater
             if (isset($alerts[$package_name_in_composer_json])) {
                 $security_update = true;
             }
+            $this->logIndirectSecurityReasons($item, $alerts, $security_update);
             if ($max_number_of_prs) {
                 $this->log(sprintf('Current count of PRs is %d', $this->getPrCount()));
             }
@@ -913,9 +914,48 @@ class IndividualUpdater extends BaseUpdater
         }
     }
 
+    /**
+     * Log when an update is created to fix indirect dependencies.
+     *
+     * With allow_update_indirect_with_direct the update item is the direct
+     * dependency, while the security alert is for the indirect one. Since the
+     * security flag is decided from the name of the direct dependency, such
+     * an update is then treated as a regular update.
+     *
+     * @param array<string, mixed> $alerts
+     */
+    protected function logIndirectSecurityReasons(UpdateItemInterface $item, array $alerts, bool $security_update) : void
+    {
+        if (!$item instanceof IndividualUpdateItem) {
+            return;
+        }
+        $raw = $item->getRawData();
+        $children = $raw->children_with_update ?? [];
+        if (empty($children) && !empty($raw->child_with_update)) {
+            $children = [$raw->child_with_update];
+        }
+        $children = array_values(array_diff($children, [$item->getPackageName()]));
+        if (empty($children)) {
+            return;
+        }
+        $children_with_alerts = array_values(array_filter($children, function ($child) use ($alerts) {
+            return isset($alerts[$child]);
+        }));
+        $this->log(sprintf(
+            'Update of %s is done to update the indirect dependencies %s. Of these, %s have security alerts. The update is treated as a %s update',
+            $item->getPackageName(),
+            implode(', ', $children),
+            $children_with_alerts ? implode(', ', $children_with_alerts) : 'none',
+            $security_update ? 'security' : 'regular (non-security)'
+        ));
+    }
+
     protected function handleLabels(Config $config, $pullRequest, $security_update = false) : void
     {
         if (!Helpers::hasAgencyOrEnterpriseRole($this->projectData)) {
+            if ($config->getLabels() || ($security_update && $config->getLabelsSecurity())) {
+                $this->log('Not adding labels to the PR, since the project does not have an agency or enterprise role');
+            }
             return;
         }
         Helpers::handleLabels($this->getPrClient(), $this->getLogger(), $this->slug, $config, $pullRequest, $security_update);

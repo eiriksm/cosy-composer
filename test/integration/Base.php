@@ -64,7 +64,7 @@ abstract class Base extends TestCase
         return sprintf('{"installed": [{"name": "%s", "version": "%s", "latest": "%s", "latest-status": "semver-safe-update"}]}', $package, $version, $new_version);
     }
 
-    protected function registerProviderFactory($c)
+    protected function registerProviderFactory($c) : void
     {
         $mock_provider_factory = $this->createMock(ProviderFactory::class);
         $mock_provider = $this->createMock(Github::class);
@@ -91,7 +91,7 @@ abstract class Base extends TestCase
         return $this->defaultSha;
     }
 
-    protected function assertOutputContainsMessage($message, $c)
+    protected function assertOutputContainsMessage($message, $c) : void
     {
         /** @var CosyComposer $cosy */
         $cosy = $c;
@@ -115,7 +115,7 @@ abstract class Base extends TestCase
         return false;
     }
 
-    protected function placeComposerLockContentsFromFixture($filename, $dir)
+    protected function placeComposerLockContentsFromFixture($filename, $dir) : void
     {
         $composer_lock_contents = @file_get_contents(__DIR__ . '/../fixtures/' . $filename);
         if (empty($composer_lock_contents)) {
@@ -124,14 +124,14 @@ abstract class Base extends TestCase
         file_put_contents("$dir/composer.lock", $composer_lock_contents);
     }
 
-    protected function createComposerFileFromFixtures($dir, $filename)
+    protected function createComposerFileFromFixtures($dir, $filename) : void
     {
         $composer_contents = file_get_contents(__DIR__ . "/../fixtures/$filename");
         $composer_file = "$dir/composer.json";
         file_put_contents($composer_file, $composer_contents);
     }
 
-    protected function setupDirectory(CosyComposer $c, $directory)
+    protected function setupDirectory(CosyComposer $c, $directory) : void
     {
         mkdir($directory);
         $c->setTmpDir($directory);
@@ -163,7 +163,7 @@ abstract class Base extends TestCase
         return $this->mockProviderFactory;
     }
 
-    protected function setDummyGithubProvider()
+    protected function setDummyGithubProvider() : void
     {
         $mock_provider = $this->getMockProvider();
         $mock_provider->method('repoIsPrivate')
@@ -209,12 +209,12 @@ abstract class Base extends TestCase
         return NamedPrs::createFromArray([]);
     }
 
-    protected function getMockOutputWithUpdate($package, $version_from, $version_to)
+    protected function getMockOutputWithUpdate($package, $version_from, $version_to) : void
     {
         $this->updateJson = $this->createUpdateJsonFromData($package, $version_from, $version_to);
     }
 
-    protected function ensureMockExecuterProvidesLastOutput($mock_executer)
+    protected function ensureMockExecuterProvidesLastOutput($mock_executer) : void
     {
         $mock_executer->method('getLastOutput')
             ->willReturnCallback(function () {
@@ -234,7 +234,7 @@ abstract class Base extends TestCase
             });
     }
 
-    protected function processLastOutput(array &$output)
+    protected function processLastOutput(array &$output) : void
     {
     }
 }

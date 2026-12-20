@@ -7,7 +7,7 @@ use eiriksm\CosyComposer\CommandExecuter;
 class FailTest extends Base
 {
 
-    public function testGitFail()
+    public function testGitFail() : void
     {
         $c = $this->getMockCosy();
         $tmp_dir = '/tmp/' . uniqid();
@@ -28,7 +28,7 @@ class FailTest extends Base
         $c->run();
     }
 
-    public function testNoComposerFile()
+    public function testNoComposerFile() : void
     {
         $c = $this->getMockCosy();
         $dir = '/tmp/' . uniqid();
@@ -47,7 +47,7 @@ class FailTest extends Base
         $c->run();
     }
 
-    public function testInvalidComposerFile()
+    public function testInvalidComposerFile() : void
     {
         $c = $this->getMockCosy();
         $dir = '/tmp/' . uniqid();
@@ -67,7 +67,7 @@ class FailTest extends Base
         $c->run();
     }
 
-    public function testInvalidUpdateData()
+    public function testInvalidUpdateData() : void
     {
         $c = $this->getMockCosy();
         $dir = '/tmp/' . uniqid();

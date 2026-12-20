@@ -953,14 +953,16 @@ class CosyComposer
         }, $data);
 
         // Try to see if we have already dealt with this (i.e already have a branch for all the updates.
-        $branch_user = $this->forkUser;
-        if ($this->isPrivate) {
-            $branch_user = $user_name;
+        // For a private repo the branches live in the repo itself, so we use its
+        // slug. That slug also has the URL, which some providers (like GitLab)
+        // need to identify the project. For a public repo they live in the fork.
+        $branch_slug = $this->slug;
+        if (!$this->isPrivate) {
+            $branch_slug = new Slug();
+            $branch_slug->setProvider('github.com');
+            $branch_slug->setUserName($this->forkUser);
+            $branch_slug->setUserRepo($user_repo);
         }
-        $branch_slug = new Slug();
-        $branch_slug->setProvider('github.com');
-        $branch_slug->setUserName($branch_user);
-        $branch_slug->setUserRepo($user_repo);
         $branches_flattened = [];
         $prs_named = NamedPrs::createFromArray([]);
         $default_base = null;

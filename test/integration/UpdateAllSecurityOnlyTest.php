@@ -9,13 +9,13 @@ class UpdateAllSecurityOnlyTest extends UpdateAllBase
 
     protected $composerJson = 'composer.allow_all_security_updates_only.json';
 
-    public function testUpdateAllButNoSecRelease()
+    public function testUpdateAllButNoSecRelease() : void
     {
         $this->cosy->run();
         self::assertEquals($this->foundCommand, false);
     }
 
-    public function testUpdateallAndSecRelease()
+    public function testUpdateallAndSecRelease() : void
     {
         $checker = $this->createMock(SecurityChecker::class);
         $checker->method('checkDirectory')

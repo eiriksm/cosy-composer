@@ -23,7 +23,7 @@ class UpdateConcurrentAllowSecurityTest extends ComposerUpdateIntegrationBase
         $this->cosy->getCheckerFactory()->setChecker($checker);
     }
 
-    public function testUpdatesSecurityBeyondConcurrent()
+    public function testUpdatesSecurityBeyondConcurrent() : void
     {
         $this->runtestExpectedOutput();
         self::assertFalse($this->findMessage('Skipping drupal/core because the number of max concurrent PRs (1) seems to have been reached', $this->cosy));

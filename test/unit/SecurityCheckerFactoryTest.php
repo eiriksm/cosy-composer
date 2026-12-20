@@ -27,14 +27,14 @@ class SecurityCheckerFactoryTest extends TestCase
     /**
      * Make sure we can get and set the checker as we want.
     */
-    public function testCheckerSet()
+    public function testCheckerSet() : void
     {
         $checker = $this->createMock(NativeComposerChecker::class);
         $this->checkerFactory->setChecker($checker);
         self::assertInstanceOf(SecurityChecker::class, $this->checkerFactory->getChecker());
     }
 
-    public function testNoCheckerSet()
+    public function testNoCheckerSet() : void
     {
         self::assertInstanceOf(NativeComposerChecker::class, $this->checkerFactory->getChecker());
     }

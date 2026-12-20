@@ -15,7 +15,7 @@ class CloseOutdatedSkipExistingSwitchedToOnePerTest extends CloseOutdatedBase
     protected ?string $composerAssetFiles = 'composer.close.outdated.one_per';
     protected $expectedClosedPrs = [356, 123, 124, 125];
 
-    public function testOutdatedClosed()
+    public function testOutdatedClosed() : void
     {
         parent::testOutdatedClosed();
     }

@@ -28,7 +28,7 @@ class CloseOutdatedUpdateBranchTest extends CloseOutdatedBase
             });
     }
 
-    public function testGitlabUpdateBranch()
+    public function testGitlabUpdateBranch() : void
     {
         $this->exceptionClass = RuntimeException::class;
         $this->testOutdatedClosed();

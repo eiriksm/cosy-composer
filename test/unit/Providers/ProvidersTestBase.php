@@ -20,7 +20,7 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
     /** @var list<string|null> */
     protected $authenticatePrivateArguments = [];
 
-    public function testAuthenticate()
+    public function testAuthenticate() : void
     {
         $client = $this->getMockClient();
         $expect = $client->expects($this->once())
@@ -30,7 +30,7 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         $this->runAuthenticate($provider);
     }
 
-    public function testAuthenticatePrivate()
+    public function testAuthenticatePrivate() : void
     {
         $mock_client = $this->getMockClient();
         $expect = $mock_client->expects($this->once())
@@ -40,7 +40,7 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         $this->runAuthenticate($provider, 'authenticatePrivate');
     }
 
-    public function testDefaultBranch()
+    public function testDefaultBranch() : void
     {
         $slug = Slug::createFromUrl('http://github.com/testUser/testRepo');
         $user = $slug->getUserName();
@@ -54,9 +54,11 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         $this->configureShowClient($mock_client, $mock_show_api, $user, $repo);
         $provider = $this->getProvider($mock_client);
         $this->assertEquals('master', $provider->getDefaultBranch($slug));
+        // A second call should be served from cache, not hit the api again.
+        $this->assertEquals('master', $provider->getDefaultBranch($slug));
     }
 
-    public function testBranches()
+    public function testBranches() : void
     {
         $slug = Slug::createFromUrl('http://github.com/testUser/testRepo');
         $user = $slug->getUserName();
@@ -80,7 +82,7 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         $this->assertEquals(['master', 'develop'], $provider->getBranchesFlattened($slug));
     }
 
-    public function testAutomerge()
+    public function testAutomerge() : void
     {
         $slug = Slug::createFromUrl('http://github.com/testUser/testRepo');
         $mock_client = $this->getMockClient();
@@ -93,7 +95,7 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         self::assertSame($this->getExpectedAutomergeResult(), $result);
     }
 
-    public function testPrsNamed()
+    public function testPrsNamed() : void
     {
         $slug = Slug::createFromUrl('http://github.com/testUser/testRepo');
         $user = 'testUser';
@@ -111,7 +113,7 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         $this->assertEquals(['patch-1', 'patch-2'], array_keys($prs->getAllPrsNamed()));
     }
 
-    protected function configureArguments($key, InvocationMocker $object)
+    protected function configureArguments($key, InvocationMocker $object) : void
     {
         $arguments = $this->{$key};
         switch (count($arguments)) {
@@ -130,7 +132,7 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         }
     }
 
-    protected function runAuthenticate(ProviderInterface $provider, $method = 'authenticate')
+    protected function runAuthenticate(ProviderInterface $provider, $method = 'authenticate') : void
     {
         $user = 'testUser';
         $password = 'testPassword';

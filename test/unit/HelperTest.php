@@ -300,6 +300,72 @@ class HelperTest extends TestCase
         Helpers::handleAutoMerge($client, $logger, $slug, $config, ['number' => 1]);
     }
 
+    public function testHandleAutoMergeLogsWhenProviderCanNotEnableIt(): void
+    {
+        $config = Config::createFromComposerData((object) [
+            'extra' => (object) [
+                'violinist' => (object) [
+                    'automerge' => 1,
+                ],
+            ],
+        ]);
+        $client = $this->createMock(ProviderInterface::class);
+        $client->expects(self::once())
+            ->method('enableAutomerge')
+            ->willReturn(false);
+        $messages = [];
+        Helpers::handleAutoMerge($client, $this->getLoggerCollecting($messages), Slug::createFromUrl('http://github.com/testUser/testRepo'), $config, ['number' => 1]);
+        self::assertContains('Enabling automerge failed.', $messages);
+    }
+
+    /**
+     * @dataProvider addLabelsResultProvider
+     */
+    public function testHandleLabelsLogsTheResult(bool $result, string $expected_message): void
+    {
+        $config = Config::createFromComposerData((object) [
+            'extra' => (object) [
+                'violinist' => (object) [
+                    'labels' => ['dependencies'],
+                ],
+            ],
+        ]);
+        $client = $this->createMock(ProviderInterface::class);
+        $client->expects(self::once())
+            ->method('addLabels')
+            ->with(['number' => 1], self::isInstanceOf(Slug::class), ['dependencies'])
+            ->willReturn($result);
+        $messages = [];
+        Helpers::handleLabels($client, $this->getLoggerCollecting($messages), Slug::createFromUrl('http://github.com/testUser/testRepo'), $config, ['number' => 1]);
+        self::assertContains($expected_message, $messages);
+    }
+
+    /**
+     * @return array<string, array{bool, string}>
+     */
+    public static function addLabelsResultProvider(): array
+    {
+        return [
+            'labels added' => [true, 'Labels added successfully'],
+            'labels not added' => [false, 'Error adding labels'],
+        ];
+    }
+
+    /**
+     * A logger that collects the messages it gets.
+     *
+     * @param string[] $messages
+     */
+    private function getLoggerCollecting(array &$messages): LoggerInterface
+    {
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->method('log')
+            ->willReturnCallback(function ($level, $message) use (&$messages) {
+                $messages[] = (string) $message;
+            });
+        return $logger;
+    }
+
     public static function composerOutdatedCommandProvider()
     {
         return [

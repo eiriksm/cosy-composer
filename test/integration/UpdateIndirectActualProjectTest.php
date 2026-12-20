@@ -113,7 +113,7 @@ class UpdateIndirectActualProjectTest extends ComposerUpdateIntegrationBase
 ';
     }
 
-    public function testUpdateIndirect()
+    public function testUpdateIndirect() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

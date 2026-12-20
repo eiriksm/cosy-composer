@@ -14,7 +14,7 @@ class Issue164Test extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.3';
     protected ?string $composerAssetFiles = 'composer164';
 
-    public function testRequireDevAdded()
+    public function testRequireDevAdded() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage(

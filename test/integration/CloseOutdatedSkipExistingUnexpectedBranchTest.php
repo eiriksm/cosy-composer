@@ -15,14 +15,14 @@ class CloseOutdatedSkipExistingUnexpectedBranchTest extends CloseOutdatedBase
     protected ?string $composerAssetFiles = 'composer.close.outdated';
     protected $expectedClosedPrs = [123, 124, 125];
 
-    public function testOutdatedClosed()
+    public function testOutdatedClosed() : void
     {
         parent::testOutdatedClosed();
         self::assertNotEmpty($this->findMessage('Changing branch because of an unexpected update result. We expected the branch name to be psrlog100115 but instead we are now switching to psrlog100114.', $this->cosy));
         self::assertNotEmpty($this->findMessage('Skipping psr/log because a pull request already exists', $this->cosy));
     }
 
-    public function testOutdatedNoDefaultBase()
+    public function testOutdatedNoDefaultBase() : void
     {
         $this->defaultSha = null;
         $this->testOutdatedClosed();

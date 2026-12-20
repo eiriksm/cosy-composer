@@ -12,7 +12,7 @@ class Issue145Test extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composer145';
     private $numberOfIstalls = 0;
 
-    public function testIssue145()
+    public function testIssue145() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Creating pull request from psrsimplecache100101', $this->cosy);
@@ -24,7 +24,7 @@ class Issue145Test extends ComposerUpdateIntegrationBase
         return sprintf('{"installed": [{"name": "psr/simple-cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"}, {"name": "%s", "version": "%s", "latest": "%s", "latest-status": "semver-safe-update"}]}', $package, $version, $new_version);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         switch ($cmd) {
             case ['composer', 'require', '-n', '--no-ansi', 'psr/simple-cache:1.0.1', '--update-with-dependencies']:

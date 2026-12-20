@@ -19,7 +19,7 @@ class ClosePrsUpdatedPackageTest extends CloseOutdatedBase
     protected $checkPrUrl = true;
     protected $expectedClosedPrs = [789];
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $expected_command = $this->createExpectedCommandForPackage('psr/log');
         if ($expected_command === $cmd) {

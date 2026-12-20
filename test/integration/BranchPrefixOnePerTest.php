@@ -15,7 +15,7 @@ class BranchPrefixOnePerTest extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composerbranch.one_per';
     protected $checkPrUrl = true;
 
-    public function testBranchPrefixUsed()
+    public function testBranchPrefixUsed() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals('my_prefixviolinistpsrlog', $this->prParams["head"]);

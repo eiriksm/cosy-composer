@@ -25,7 +25,7 @@ class UpdateGitlabAssigneesTest extends UpdateExistingWithAssigneesTest
         return $this->myProvider;
     }
 
-    protected function setDummyGithubProvider()
+    protected function setDummyGithubProvider() : void
     {
         $mock_provider_factory = $this->getMockProviderFactory();
         $mock_provider_factory->method('createFromHost')
@@ -37,7 +37,7 @@ class UpdateGitlabAssigneesTest extends UpdateExistingWithAssigneesTest
     /**
      * @dataProvider exceptionDataProvider
      */
-    public function testPrUpdatedWhenConflict($exception_class)
+    public function testPrUpdatedWhenConflict($exception_class) : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

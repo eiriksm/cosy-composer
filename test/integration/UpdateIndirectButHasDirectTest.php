@@ -11,7 +11,7 @@ class UpdateIndirectButHasDirectTest extends ComposerUpdateIntegrationBase
     protected $usesDirect = false;
     protected $checkPrUrl = true;
 
-    public function testUpdateIndirect()
+    public function testUpdateIndirect() : void
     {
         $this->runtestExpectedOutput();
         self::assertEquals('Update symfony/polyfill-mbstring from v1.23.0 to v1.24.0', $this->prParams["title"]);

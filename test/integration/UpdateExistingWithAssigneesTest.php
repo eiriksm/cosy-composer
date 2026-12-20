@@ -19,7 +19,7 @@ class UpdateExistingWithAssigneesTest extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider exceptionDataProvider
      */
-    public function testPrUpdatedWhenConflict($exception_class)
+    public function testPrUpdatedWhenConflict($exception_class) : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

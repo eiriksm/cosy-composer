@@ -12,7 +12,7 @@ class DevMasterInUpdatedPackagesTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = 'dev-master dd738d0';
     protected ?string $composerAssetFiles = 'composer-dev-master';
 
-    public function testUpdatesInPackagesUpdated()
+    public function testUpdatesInPackagesUpdated() : void
     {
         $fake_pr_url = 'http://example.com/pr';
         $pr_params = [];

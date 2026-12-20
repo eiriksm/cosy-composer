@@ -10,7 +10,7 @@ class UpdateInsideConstraintButOtherAvailableTest extends ComposerUpdateIntegrat
     protected ?string $composerAssetFiles = 'composer.beyond.other_available';
     protected $checkPrUrl = false;
 
-    public function testUpdate()
+    public function testUpdate() : void
     {
         $this->runtestExpectedOutput();
         $output = $this->cosy->getOutput();

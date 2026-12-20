@@ -11,7 +11,7 @@ class OutputFromUpdateTest extends Base
     /**
      * Test that when we invoke the updater, the message log gets populated with the commands that are run.
      */
-    public function testUpdateOutput()
+    public function testUpdateOutput() : void
     {
         $c = $this->cosy;
         $dir = $this->dir;

@@ -111,6 +111,10 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         $provider = $this->getProvider($mock_client);
         $prs = $provider->getPrsNamed($slug);
         $this->assertEquals(['patch-1', 'patch-2'], array_keys($prs->getAllPrsNamed()));
+        // maximum_update_request_age needs to know when each was created.
+        foreach ($prs->getAllPrsNamed() as $pr) {
+            $this->assertSame('2026-01-01T10:00:00Z', $pr['created_at']);
+        }
     }
 
     protected function configureArguments($key, InvocationMocker $object) : void
@@ -333,6 +337,9 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
                 'target_branch' => 'master',
                 'title' => 'Patch 1',
                 'iid' => 123,
+                'created_at' => '2026-01-01T10:00:00Z',
+                // Bitbucket calls it created_on.
+                'created_on' => '2026-01-01T10:00:00Z',
                 'sha' => 'abab',
             ],
             [
@@ -344,6 +351,9 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
                 'target_branch' => 'master',
                 'title' => 'Patch 2',
                 'iid' => 456,
+                'created_at' => '2026-01-01T10:00:00Z',
+                // Bitbucket calls it created_on.
+                'created_on' => '2026-01-01T10:00:00Z',
                 'sha' => 'fefe',
             ],
         ];

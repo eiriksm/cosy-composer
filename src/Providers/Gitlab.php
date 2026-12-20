@@ -110,6 +110,7 @@ class Gitlab extends AbstractProvider
                 'body' => !empty($pr['description']) ? $pr['description'] : '',
                 'html_url' => !empty($pr['web_url']) ? $pr['web_url'] : '',
                 'number' => $pr["iid"],
+                'created_at' => $pr['created_at'] ?? null,
                 'base' => [
                     'sha' => !empty($commits[1]["id"]) ? $commits[1]["id"] : $pr['sha'],
                     'ref' => $pr["target_branch"],

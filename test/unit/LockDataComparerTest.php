@@ -10,7 +10,7 @@ class LockDataComparerTest extends TestCase
     /**
      * @dataProvider getTestLockData
      */
-    public function testLockData(\stdClass $before, \stdClass $after, $expected_update_list)
+    public function testLockData(\stdClass $before, \stdClass $after, $expected_update_list) : void
     {
         $comparer = new LockDataComparer($before, $after);
         self::assertEquals($expected_update_list, $comparer->getUpdateList());

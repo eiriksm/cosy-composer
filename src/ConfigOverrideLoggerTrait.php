@@ -13,7 +13,12 @@ trait ConfigOverrideLoggerTrait
             return;
         }
         $this->log(sprintf('The config option %s was set by the extends config %s', $optionKey, $extends));
-        $chain = $config->getReadableChainForExtendName($extends);
+        try {
+            $chain = $config->getReadableChainForExtendName($extends);
+        } catch (\RuntimeException $e) {
+            $this->log(sprintf('Could not resolve the chain of extends for %s: %s', $extends, $e->getMessage()));
+            return;
+        }
         if ($chain) {
             $this->log(sprintf('The chain of extends is %s', $chain));
         }

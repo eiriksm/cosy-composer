@@ -16,7 +16,7 @@ class UpdateAllUpdatePrTest extends UpdateAllBase
     /**
      * @dataProvider exceptionDataProvider
      */
-    public function testUpdateAllUpdatePR($exception_class)
+    public function testUpdateAllUpdatePR($exception_class) : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

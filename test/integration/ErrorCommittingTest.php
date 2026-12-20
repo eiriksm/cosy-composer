@@ -9,13 +9,13 @@ class ErrorCommittingTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.0.2';
     protected ?string $packageForUpdateOutput = 'psr/log';
 
-    public function testUpdatesRunButErrorCommiting()
+    public function testUpdatesRunButErrorCommiting() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Caught an exception: Error committing the composer files. They are probably not changed.', $this->cosy);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         $command_string = implode(' ', $cmd);
         if (strpos($command_string, 'git commit composer.json composer.lock -m Update psr/log') === 0) {

@@ -19,7 +19,7 @@ class BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest extends ComposerUpdat
     protected ?string $packageVersionForToUpdateOutput = '1.1.3';
     protected ?string $composerAssetFiles = 'composerbranch.one_per';
 
-    public function testBranchPrefixUsedAndOnePer()
+    public function testBranchPrefixUsedAndOnePer() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Will try to update the PR based on settings.', $this->cosy);

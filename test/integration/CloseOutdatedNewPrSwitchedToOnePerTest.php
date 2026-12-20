@@ -16,7 +16,7 @@ class CloseOutdatedNewPrSwitchedToOnePerTest extends CloseOutdatedBase
     protected $expectedClosedPrs = [356, 123, 124, 125];
     protected $checkPrUrl = true;
 
-    public function testOutdatedClosed()
+    public function testOutdatedClosed() : void
     {
         parent::testOutdatedClosed();
     }

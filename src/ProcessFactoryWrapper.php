@@ -17,7 +17,7 @@ class ProcessFactoryWrapper implements ProcessFactoryInterface
     /**
      * @param CommandExecuter $executor
      */
-    public function setExecutor($executor)
+    public function setExecutor($executor) : void
     {
         $this->executor = $executor;
     }

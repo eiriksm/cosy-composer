@@ -29,7 +29,7 @@ JSON;
 
     private $autoMergeMethodsByHead = [];
 
-    public function testGroupRulesApplyDifferentAutoMergeMethods()
+    public function testGroupRulesApplyDifferentAutoMergeMethods() : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);
@@ -68,7 +68,7 @@ JSON;
         self::assertNotEquals($this->autoMergeMethodsByHead['psrpackages'], $this->autoMergeMethodsByHead[$symfonyHead], 'Different packages should use different merge methods');
     }
 
-    protected function handleExecutorReturnCallback(array $cmd, &$return)
+    protected function handleExecutorReturnCallback(array $cmd, &$return) : void
     {
         if (in_array('composer', $cmd, true) && in_array('update', $cmd, true)) {
             if (in_array('psr/log', $cmd, true)) {

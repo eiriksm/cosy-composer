@@ -23,7 +23,7 @@ abstract class UpdateAllBase extends Base
         $this->setupMockExecuter();
     }
 
-    protected function setupMockExecuter()
+    protected function setupMockExecuter() : void
     {
         $executor = $this->getMockExecuterWithReturnCallback(function ($command) {
             // We are looking for the very blindly calling of composer update.

@@ -14,13 +14,13 @@ class TimeFrameTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected ?string $composerAssetFiles = 'composer.timeframe';
 
-    public function testTimeFrame()
+    public function testTimeFrame() : void
     {
         $this->expectException(OutsideProcessingHoursException::class);
         $this->runtestExpectedOutput();
     }
 
-    public function testTimeFrameWrongFormat()
+    public function testTimeFrameWrongFormat() : void
     {
         $this->composerAssetFiles = 'composer.timeframe_wrong';
         $this->createComposerFileFromFixtures($this->dir, sprintf('%s.json', $this->composerAssetFiles));
@@ -29,7 +29,7 @@ class TimeFrameTest extends ComposerUpdateIntegrationBase
         $this->runtestExpectedOutput();
     }
 
-    public function testTimeFrameNotOutside()
+    public function testTimeFrameNotOutside() : void
     {
         $this->composerAssetFiles = 'composer.timeframe_allowed';
         $this->createComposerFileFromFixtures($this->dir, sprintf('%s.json', $this->composerAssetFiles));

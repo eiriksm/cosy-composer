@@ -9,13 +9,13 @@ class ComposerUpdateFailsTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.0.2';
     protected ?string $packageForUpdateOutput = 'psr/log';
 
-    public function testUpdatesFoundButComposerUpdateFails()
+    public function testUpdatesFoundButComposerUpdateFails() : void
     {
         $this->runtestExpectedOutput();
         $this->assertOutputContainsMessage('Caught an exception: Composer update exited with exit code 1', $this->cosy);
     }
 
-    protected function handleExecutorReturnCallback($cmd, &$return)
+    protected function handleExecutorReturnCallback($cmd, &$return) : void
     {
         if ($cmd == $this->createExpectedCommandForPackage('psr/log')) {
             $return = 1;

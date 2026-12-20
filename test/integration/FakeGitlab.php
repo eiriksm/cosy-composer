@@ -8,13 +8,17 @@ use Violinist\Slug\Slug;
 
 class FakeGitlab extends Gitlab
 {
+    private FakeGitlabClient $fakeClient;
 
-    /**
-     * @return FakeGitlabClient
-     */
-    public function getClient() : \Gitlab\Client
+    public function __construct(FakeGitlabClient $client)
     {
-        return $this->client;
+        parent::__construct($client);
+        $this->fakeClient = $client;
+    }
+
+    public function getClient() : FakeGitlabClient
+    {
+        return $this->fakeClient;
     }
 
     public function getdefaultBranch($slug) : string

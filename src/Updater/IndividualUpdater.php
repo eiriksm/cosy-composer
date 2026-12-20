@@ -91,7 +91,10 @@ class IndividualUpdater extends BaseUpdater
             if (isset($alerts[$package_name_in_composer_json])) {
                 $security_update = true;
             }
-            $this->logIndirectSecurityReasons($item, $alerts, $security_update);
+            if (!$security_update && $this->getPackagesWithAlerts($this->getRelatedPackageNames($item), $alerts, $cdata)) {
+                $security_update = true;
+            }
+            $this->logIndirectSecurityReasons($item, $alerts, $security_update, $cdata);
             if ($max_number_of_prs) {
                 $this->log(sprintf('Current count of PRs is %d', $this->getPrCount()));
             }
@@ -912,32 +915,89 @@ class IndividualUpdater extends BaseUpdater
     }
 
     /**
+     * Get the names of the packages, other than the item itself, an update
+     * is done for.
+     *
+     * With allow_update_indirect_with_direct the update item is the direct
+     * dependency, while the packages actually being updated are its indirect
+     * dependencies (the children). For a group, this is all of the packages in
+     * the group, and their children.
+     *
+     * @return string[]
+     */
+    protected function getRelatedPackageNames(UpdateItemInterface $item) : array
+    {
+        $raw_items = [];
+        if ($item instanceof IndividualUpdateItem) {
+            $raw_items[] = $item->getRawData();
+        } elseif ($item instanceof GroupUpdateItem) {
+            $raw_items = $item->getData();
+        }
+        $names = [];
+        foreach ($raw_items as $raw) {
+            if ($item instanceof GroupUpdateItem && !empty($raw->name) && is_string($raw->name)) {
+                $names[] = $raw->name;
+            }
+            $children = $raw->children_with_update ?? [];
+            if (!is_array($children)) {
+                $children = [];
+            }
+            if (empty($children) && !empty($raw->child_with_update)) {
+                $children = [$raw->child_with_update];
+            }
+            foreach ($children as $child) {
+                if (is_string($child) && $child !== '') {
+                    $names[] = $child;
+                }
+            }
+        }
+        return array_values(array_unique(array_diff($names, [$item->getPackageName()])));
+    }
+
+    /**
+     * Filter the package names to the ones that have security alerts.
+     *
+     * @param string[] $package_names
+     * @param array<string, mixed> $alerts
+     * @param \stdClass $cdata
+     *
+     * @return string[]
+     */
+    protected function getPackagesWithAlerts(array $package_names, array $alerts, $cdata) : array
+    {
+        return array_values(array_filter($package_names, function ($package_name) use ($alerts, $cdata) {
+            if (isset($alerts[$package_name])) {
+                return true;
+            }
+            try {
+                $name_in_composer_json = Helpers::getComposerJsonName($cdata, $package_name, $this->composerJsonDir);
+            } catch (\Exception $e) {
+                return false;
+            }
+            return isset($alerts[$name_in_composer_json]);
+        }));
+    }
+
+    /**
      * Log when an update is created to fix indirect dependencies.
      *
      * With allow_update_indirect_with_direct the update item is the direct
-     * dependency, while the security alert is for the indirect one. Since the
-     * security flag is decided from the name of the direct dependency, such
-     * an update is then treated as a regular update.
+     * dependency, while the security alert might be for the indirect one. The
+     * update is then treated as a security update.
      *
      * @param array<string, mixed> $alerts
+     * @param \stdClass $cdata
      */
-    protected function logIndirectSecurityReasons(UpdateItemInterface $item, array $alerts, bool $security_update) : void
+    protected function logIndirectSecurityReasons(UpdateItemInterface $item, array $alerts, bool $security_update, $cdata) : void
     {
         if (!$item instanceof IndividualUpdateItem) {
             return;
         }
-        $raw = $item->getRawData();
-        $children = $raw->children_with_update ?? [];
-        if (empty($children) && !empty($raw->child_with_update)) {
-            $children = [$raw->child_with_update];
-        }
-        $children = array_values(array_diff($children, [$item->getPackageName()]));
+        $children = $this->getRelatedPackageNames($item);
         if (empty($children)) {
             return;
         }
-        $children_with_alerts = array_values(array_filter($children, function ($child) use ($alerts) {
-            return isset($alerts[$child]);
-        }));
+        $children_with_alerts = $this->getPackagesWithAlerts($children, $alerts, $cdata);
         $this->log(sprintf(
             'Update of %s is done to update the indirect dependencies %s. Of these, %s have security alerts. The update is treated as a %s update',
             $item->getPackageName(),

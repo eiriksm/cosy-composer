@@ -19,7 +19,7 @@ abstract class Base extends TestCase
 
     protected $usesDirect = true;
 
-    protected $defaultSha = 123;
+    protected $defaultSha = '123';
 
     protected $updateJson;
 
@@ -87,7 +87,7 @@ abstract class Base extends TestCase
         $c->setProviderFactory($mock_provider_factory);
     }
 
-    protected function getDefaultSha() : ?int
+    protected function getDefaultSha() : ?string
     {
         return $this->defaultSha;
     }

@@ -39,7 +39,7 @@ class UpToDateRaceConditionTest extends ComposerUpdateIntegrationBase
         // The first time this is called, we return one sha. The next time we
         // return a different one. The next one it should be the same as the
         // main branch sha.
-        $sha = 456;
+        $sha = '456';
         $this->prsNamedCount++;
         if ($this->prsNamedCount == 2) {
             $sha = $this->getDefaultSha();

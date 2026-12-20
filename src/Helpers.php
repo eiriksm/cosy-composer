@@ -222,9 +222,10 @@ class Helpers
             $labels = array_merge($labels, $config->getLabelsSecurity());
         }
         if (empty($labels)) {
+            $logger->log('info', sprintf('No labels to add to the PR (labels: %s, labels_security: %s, security update: %s)', json_encode($config->getLabels()), json_encode($config->getLabelsSecurity()), $security_update ? 'yes' : 'no'));
             return;
         }
-        $logger->log('info', 'Trying to add labels to PR');
+        $logger->log('info', sprintf('Trying to add labels to PR: %s (security update: %s)', implode(', ', $labels), $security_update ? 'yes' : 'no'));
         $result = $client->addLabels($pullRequest, $slug, $labels);
         if (!$result) {
             $logger->log('info', 'Error adding labels');

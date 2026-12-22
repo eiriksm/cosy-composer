@@ -187,6 +187,9 @@ class Helpers
     /**
      * Check if the body of a PR lists all of the packages at these versions.
      *
+     * The packages are in a list for individual updates, and in a table for
+     * groups.
+     *
      * Not all providers give us the body. Without it there is nothing to
      * compare with, so the PR is then assumed to be complete.
      *
@@ -200,7 +203,8 @@ class Helpers
             return true;
         }
         foreach ($versions as $name => $version) {
-            if (!preg_match(sprintf('/^- %s: %s(\s|$)/m', preg_quote($name, '/'), preg_quote($version, '/')), $pr['body'])) {
+            $pattern = sprintf('/^(- %1$s: %2$s(\s|$)|\| %1$s \| [^|]* \| `%2$s` \|)/m', preg_quote($name, '/'), preg_quote($version, '/'));
+            if (!preg_match($pattern, $pr['body'])) {
                 return false;
             }
         }

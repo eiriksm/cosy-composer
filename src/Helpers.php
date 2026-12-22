@@ -176,8 +176,8 @@ class Helpers
         if (!empty($prs_named[$branch_name]['title']) && $prs_named[$branch_name]['title'] != $pr_params['title']) {
             return true;
         }
-        if (!empty($prs_named[$branch_name]['body']) && !empty($pr_params['body'])) {
-            if (trim($prs_named[$branch_name]['body']) != trim($pr_params['body'])) {
+        if (array_key_exists('body', $prs_named[$branch_name] ?? []) && !empty($pr_params['body'])) {
+            if (trim((string) $prs_named[$branch_name]['body']) != trim($pr_params['body'])) {
                 return true;
             }
         }
@@ -187,11 +187,9 @@ class Helpers
     /**
      * Check if the body of a PR lists all of the packages at these versions.
      *
-     * The packages are in a list for individual updates, and in a table for
-     * groups.
-     *
-     * Not all providers give us the body. Without it there is nothing to
-     * compare with, so the PR is then assumed to be complete.
+     * If the PR data has no body at all, there is nothing to compare with, so
+     * the PR is then assumed to be complete. A body that is empty, on the other
+     * hand, does not list anything.
      *
      * @param array<string, mixed> $pr
      * @param array<string, string> $versions
@@ -199,12 +197,16 @@ class Helpers
      */
     public static function prListsPackageVersions(array $pr, array $versions) : bool
     {
-        if (empty($pr['body'])) {
+        if (!array_key_exists('body', $pr)) {
             return true;
         }
         foreach ($versions as $name => $version) {
-            $pattern = sprintf('/^(- %1$s: %2$s(\s|$)|\| %1$s \| [^|]* \| `%2$s` \|)/m', preg_quote($name, '/'), preg_quote($version, '/'));
-            if (!preg_match($pattern, $pr['body'])) {
+            $quoted_name = preg_quote($name, '/');
+            $quoted_version = preg_quote($version, '/');
+            // Either the list used for a single package, or the summary table
+            // used for groups.
+            $pattern = sprintf('/^(- %1$s: %2$s(\s|$)|\| %1$s \| `[^`]*` \| `%2$s` \|)/m', $quoted_name, $quoted_version);
+            if (!preg_match($pattern, (string) $pr['body'])) {
                 return false;
             }
         }

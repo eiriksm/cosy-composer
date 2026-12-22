@@ -190,12 +190,14 @@ class IndividualUpdater extends BaseUpdater
 
     /**
      * @param string[] $related_packages_with_alerts
-     *   The packages in the group, and their children, that have alerts.
+     *   The packages in the group, and their children, with alerts.
+     * @param bool $is_security_from_related
+     *   Whether this is a security update only because of those packages.
      * @param bool $exceeds_limit_as_regular_update
      *   Whether a new PR is only allowed past the concurrent limit because this
      *   is a security update.
      */
-    protected function handleGroup(GroupUpdateItem $item, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, NamedPrs $prs_named_object, $default_base, $hostname, $default_branch, bool $security_update, Config $global_config, $can_update_beyond, bool $counts_towards_concurrent_limit = true, array $related_packages_with_alerts = [], bool $exceeds_limit_as_regular_update = false)
+    protected function handleGroup(GroupUpdateItem $item, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, NamedPrs $prs_named_object, $default_base, $hostname, $default_branch, bool $security_update, Config $global_config, $can_update_beyond, bool $counts_towards_concurrent_limit = true, array $related_packages_with_alerts = [], bool $is_security_from_related = false, bool $exceeds_limit_as_regular_update = false)
     {
         $prs_named = $prs_named_object->getAllPrsNamed();
         // @todo: This should rather take the config from the rule.
@@ -292,14 +294,16 @@ class IndividualUpdater extends BaseUpdater
             $comparer = new LockDataComparer($lockdata, $new_lock_data);
             $package_lock_data = ComposerLockData::createFromString(json_encode($lockdata));
             $update_list = $comparer->getUpdateList();
-            if ($security_update && !$this->hasUpdatedAnyPackage($update_list, $related_packages_with_alerts)) {
-                $this->log(sprintf('None of the packages with security alerts (%s) were changed by updating the group %s. Treating it as a regular update', implode(', ', $related_packages_with_alerts), $rule->name));
+            if ($is_security_from_related && !$this->hasUpdatedAnyPackage($update_list, $related_packages_with_alerts)) {
+                $this->logNoAlertsAddressed($item->getPackageName(), $related_packages_with_alerts);
                 $security_update = false;
                 // The exemption from the concurrent limit for security updates
                 // does not apply after all.
-                $counts_towards_concurrent_limit = $this->getConcurrentLimitBypassPackage($item, $rule->name, $global_config) === null;
+                $counts_towards_concurrent_limit = $this->getConcurrentLimitBypassPackage($item, $item->getPackageName(), $global_config) === null;
+                // An existing PR is already open, so updating that one does not
+                // add to the number of PRs.
                 if ($exceeds_limit_as_regular_update && !array_key_exists($branch_name, $prs_named)) {
-                    $this->logConcurrentThrottled($rule->name, (int) $global_config->getNumberOfAllowedPrs());
+                    $this->logConcurrentThrottled($item->getPackageName(), (int) $global_config->getNumberOfAllowedPrs());
                     $this->executePostUpdateStep($default_branch, $lock_file_contents, $config);
                     return;
                 }
@@ -391,9 +395,15 @@ class IndividualUpdater extends BaseUpdater
             $pr_params = $pr_params_creator->getPrParamsForGroup($this->forkUser, $this->isPrivate, $this->slug, $branch_name, $body, $title, $target_branch, $item_config);
             $this->commitFilesForGroup($rule->name, $item_config, $update_list);
             $this->runAuthExport($hostname);
+            // If an existing PR is missing the fix for a package with an alert, it
+            // needs the new code, and not only a new description.
+            // With another target branch than the default one, we push if any of
+            // the versions differ, so the PR never describes something else than
+            // what is in the branch.
             $existing_pr = $prs_named[$branch_name] ?? [];
-            $is_missing_fix = $this->isMissingSecurityFix($existing_pr, $update_list, $related_packages_with_alerts);
-            $this->pushCode($branch_name, $default_base, $lock_file_contents, $default_branch, $is_missing_fix);
+            $required_versions = $this->getUpdatedVersions($update_list, $target_branch === $default_branch ? $related_packages_with_alerts : null);
+            $is_missing_update = !Helpers::prListsPackageVersions($existing_pr, $required_versions);
+            $this->pushCode($branch_name, $default_base, $lock_file_contents, $default_branch, $is_missing_update, $target_branch);
             if (!empty($existing_pr['number']) && !empty($existing_pr['base']['ref']) && $existing_pr['base']['ref'] !== $target_branch) {
                 // Creating a PR would not fail when the target branch is another
                 // one, and we would end up with two PRs for the same group.
@@ -634,7 +644,7 @@ class IndividualUpdater extends BaseUpdater
     protected function handleUpdateItem(UpdateItemInterface $item_object, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, NamedPrs $prs_named, $default_base, $hostname, $default_branch, bool $security_update, Config $global_config, $can_update_beyond, bool $counts_towards_concurrent_limit = true, array $related_packages_with_alerts = [], bool $is_security_from_related = false, bool $exceeds_limit_as_regular_update = false)
     {
         if ($item_object instanceof GroupUpdateItem) {
-            return $this->handleGroup($item_object, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, $prs_named, $default_base, $hostname, $default_branch, $security_update, $global_config, $can_update_beyond, $counts_towards_concurrent_limit, $related_packages_with_alerts, $exceeds_limit_as_regular_update);
+            return $this->handleGroup($item_object, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, $prs_named, $default_base, $hostname, $default_branch, $security_update, $global_config, $can_update_beyond, $counts_towards_concurrent_limit, $related_packages_with_alerts, $is_security_from_related, $exceeds_limit_as_regular_update);
         }
         if (!$item_object instanceof IndividualUpdateItem) {
             throw new \RuntimeException('The item object is not an instance of IndividualUpdateItem');
@@ -833,7 +843,7 @@ class IndividualUpdater extends BaseUpdater
             $update_list = $comparer->getUpdateList();
             $prs_named_array = $prs_named->getAllPrsNamed();
             if ($is_security_from_related && !$this->hasUpdatedAnyPackage($update_list, $related_packages_with_alerts)) {
-                $this->log(sprintf('None of the packages with security alerts (%s) were changed by updating %s. Treating it as a regular update', implode(', ', $related_packages_with_alerts), $package_name));
+                $this->logNoAlertsAddressed($package_name, $related_packages_with_alerts);
                 $security_update = false;
                 // The exemption from the concurrent limit for security updates
                 // does not apply after all.
@@ -854,8 +864,15 @@ class IndividualUpdater extends BaseUpdater
                 $target_branch = $config->getDefaultBranch($security_update);
             }
             $pr_params = $pr_params_creator->getPrParams($this->forkUser, $this->isPrivate, $this->getSlug(), $branch_name, $body, $title, $target_branch, $config);
+            // If an existing PR is missing the fix for a package with an alert, it
+            // needs the new code, and not only a new description.
+            // With another target branch than the default one, we push if any of
+            // the versions differ, so the PR never describes something else than
+            // what is in the branch.
+            $required_versions = $this->getUpdatedVersions($update_list, $target_branch === $default_branch ? $related_packages_with_alerts : null);
+            $is_missing_update = !Helpers::prListsPackageVersions($prs_named_array[$branch_name] ?? [], $required_versions);
             // Check if this new branch name has a pr up-to-date.
-            if (!Helpers::shouldUpdatePr($branch_name, $pr_params, $prs_named) && array_key_exists($branch_name, $prs_named_array)) {
+            if (!$is_missing_update && !Helpers::shouldUpdatePr($branch_name, $pr_params, $prs_named) && array_key_exists($branch_name, $prs_named_array)) {
                 if (!$default_base) {
                     $this->log(sprintf('Skipping %s because a pull request already exists', $item->name), Message::PR_EXISTS, [
                         'package' => $item->name,
@@ -868,7 +885,8 @@ class IndividualUpdater extends BaseUpdater
                     return;
                 }
                 // Is the pr up to date?
-                if ($prs_named_array[$branch_name]['base']['sha'] == $default_base) {
+                $existing_base = $prs_named_array[$branch_name]['base']['sha'];
+                if ($existing_base == $default_base || $existing_base == $this->getTargetBase($target_branch, $default_branch, $default_base)) {
                     $this->log(sprintf('Skipping %s because a pull request already exists', $item->name), Message::PR_EXISTS, [
                         'package' => $item->name,
                     ]);
@@ -882,8 +900,7 @@ class IndividualUpdater extends BaseUpdater
             }
             $this->commitFilesForPackage($list_item, $config, $is_require_dev);
             $this->runAuthExport($hostname);
-            $is_missing_fix = $this->isMissingSecurityFix($prs_named_array[$branch_name] ?? [], $update_list, $related_packages_with_alerts);
-            $this->pushCode($branch_name, $default_base, $lock_file_contents, $default_branch, $is_missing_fix);
+            $this->pushCode($branch_name, $default_base, $lock_file_contents, $default_branch, $is_missing_update, $target_branch);
             $pullRequest = $this->createPullrequest($pr_params);
             if (!empty($pullRequest['html_url'])) {
                 $this->log($pullRequest['html_url'], Message::PR_URL, [
@@ -1058,23 +1075,34 @@ class IndividualUpdater extends BaseUpdater
     }
 
     /**
-     * Check if an existing PR is missing the fix for a package with an alert.
-     *
-     * If it is, the PR needs the new code, and not only a new description.
-     *
-     * @param array<string, mixed> $existing_pr
-     * @param UpdateListItem[] $update_list
      * @param string[] $packages_with_alerts
      */
-    protected function isMissingSecurityFix(array $existing_pr, array $update_list, array $packages_with_alerts) : bool
+    private function logNoAlertsAddressed(string $name, array $packages_with_alerts) : void
+    {
+        $this->log(sprintf('None of the packages with security alerts (%s) were changed by updating %s. Treating it as a regular update', implode(', ', $packages_with_alerts), $name));
+    }
+
+    /**
+     * Get the new versions in an update, keyed by package name.
+     *
+     * @param UpdateListItem[] $update_list
+     * @param string[]|null $package_names
+     *   Only include these packages. Use null to include all of them.
+     *
+     * @return array<string, string>
+     */
+    protected function getUpdatedVersions(array $update_list, ?array $package_names = null) : array
     {
         $versions = [];
         foreach ($update_list as $update) {
-            if (!$update->isRemoved() && in_array($update->getPackageName(), $packages_with_alerts, true)) {
+            if ($update->isRemoved()) {
+                continue;
+            }
+            if ($package_names === null || in_array($update->getPackageName(), $package_names, true)) {
                 $versions[$update->getPackageName()] = $update->getNewVersion();
             }
         }
-        return !Helpers::prListsPackageVersions($existing_pr, $versions);
+        return $versions;
     }
 
     /**

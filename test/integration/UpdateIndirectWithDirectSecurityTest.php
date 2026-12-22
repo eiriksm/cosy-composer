@@ -253,9 +253,153 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
     public static function getBodiesWithoutFix() : array
     {
         return [
+            'empty body' => [''],
             'not listed' => ["- drupal/recaptcha: 3.3.0 (updated from 3.2.0)\n"],
             'older version' => ["- doctrine/annotations: 1.14.2 (updated from 1.13.3)\n- drupal/recaptcha: 3.3.0 (updated from 3.2.0)\n"],
         ];
+    }
+
+    /**
+     * @dataProvider getExistingPrBaseShas
+     */
+    public function testUnchangedPrAgainstSecurityBranchIsNotPushedAgain(int $base_sha, bool $expect_push) : void
+    {
+        $this->setAlerts(['doctrine/annotations' => true]);
+        $this->branchShas = ['security-branch' => 456];
+        $this->cosy->run();
+        self::assertCount(1, $this->prParamsArray);
+        $this->openPrFromLastRun($base_sha);
+        $this->cosy->run();
+        self::assertEquals($expect_push, $this->hasPushed($this->prParams['head']));
+        self::assertCount($expect_push ? 1 : 0, $this->prParamsArray);
+    }
+
+    /**
+     * @return array<string, array{int, bool}>
+     */
+    public static function getExistingPrBaseShas() : array
+    {
+        return [
+            'tip of the security branch' => [456, false],
+            'tip of the default branch' => [123, false],
+            'outdated' => [789, true],
+        ];
+    }
+
+    public function testChangedPrAgainstSecurityBranchIsPushed() : void
+    {
+        $this->setAlerts(['doctrine/annotations' => true]);
+        $this->branchShas = ['security-branch' => 456];
+        $this->cosy->run();
+        $this->openPrFromLastRun(456);
+        // The fix is the same, but another package in the update is not.
+        $this->lockVersionOverrides = ['drupal/captcha' => '2.0.6'];
+        $this->cosy->run();
+        self::assertTrue($this->hasPushed($this->prParams['head']));
+    }
+
+    public function testGroupWithFixIsSecurityUpdate() : void
+    {
+        $this->setAlerts(['doctrine/annotations' => true]);
+        $this->setGroupRule();
+        $this->hasAutoMerge = true;
+        $this->runtestExpectedOutput();
+        self::assertEquals("[SECURITY]\u{00A0}Update group `recaptcha`", $this->prParams['title']);
+        self::assertEquals('security-branch', $this->prParams['base']);
+        self::assertEquals(['updates', 'security'], $this->labelsAdded);
+    }
+
+    public function testGroupWithoutFixIsRegularUpdate() : void
+    {
+        $this->setAlerts(['doctrine/annotations' => true]);
+        $this->setGroupRule();
+        $this->packagesNotUpdated = ['doctrine/annotations'];
+        $this->hasAutoMerge = false;
+        $this->runtestExpectedOutput();
+        self::assertEquals('Update group `recaptcha`', $this->prParams['title']);
+        self::assertEquals(['updates'], $this->labelsAdded);
+        $this->assertOutputContainsMessage('None of the packages with security alerts (doctrine/annotations) were changed by updating recaptcha', $this->cosy);
+    }
+
+    public function testLimitAppliesToGroupWithoutFix() : void
+    {
+        $this->setAlerts(['doctrine/annotations' => true]);
+        $this->setUpReachedConcurrentLimit(true);
+        $this->addCaptchaUpdate();
+        $this->setGroupRule();
+        $this->packagesNotUpdated = ['doctrine/annotations'];
+        $this->cosy->run();
+        $this->assertOutputContainsMessage('Skipping recaptcha because the number of max concurrent PRs (1) seems to have been reached', $this->cosy);
+        self::assertCount(0, $this->prParamsArray);
+    }
+
+    /**
+     * @dataProvider getGroupVersionsInPr
+     */
+    public function testExistingGroupPrIsPushedWhenMissingTheFix(string $version, bool $expect_push) : void
+    {
+        $this->setAlerts(['doctrine/annotations' => true]);
+        $this->setGroupRule();
+        $this->cosy->run();
+        self::assertStringContainsString('| doctrine/annotations | `1.13.3` | `1.14.3` |', $this->prParams['body']);
+        $this->openPrFromLastRun(123);
+        $this->setGroupRule();
+        $this->existingPrs['recaptcha']['body'] = str_replace('`1.14.3`', sprintf('`%s`', $version), $this->existingPrs['recaptcha']['body']);
+        $this->cosy->run();
+        self::assertEquals('recaptcha', $this->prParams['head']);
+        self::assertEquals($expect_push, $this->hasPushed('recaptcha'));
+    }
+
+    /**
+     * @return array<string, array{string, bool}>
+     */
+    public static function getGroupVersionsInPr() : array
+    {
+        return [
+            'has the fix' => ['1.14.3', false],
+            'older version' => ['1.14.2', true],
+        ];
+    }
+
+    protected function setGroupRule() : void
+    {
+        $this->lockVersionOverrides = ['drupal/recaptcha' => '3.3.0'];
+        $composer_file = sprintf('%s/composer.json', $this->dir);
+        $composer_data = json_decode((string) file_get_contents($composer_file));
+        $composer_data->extra->violinist->rules = [
+            [
+                'name' => 'recaptcha',
+                'slug' => 'recaptcha',
+                'matchRules' => [
+                    ['type' => 'names', 'values' => ['drupal/recaptcha']],
+                ],
+            ],
+        ];
+        file_put_contents($composer_file, json_encode($composer_data));
+    }
+
+    /**
+     * Run again with the PR from the previous run being open.
+     */
+    protected function openPrFromLastRun(int $base_sha) : void
+    {
+        $head = $this->prParams['head'];
+        $pr = $this->createExistingPr($head, $this->prParams['title']);
+        $pr['body'] = $this->prParams['body'];
+        $pr['base'] = ['sha' => $base_sha, 'ref' => 'security-branch'];
+        $this->mockProvider = null;
+        $this->mockProviderFactory = null;
+        $this->setUp();
+        $this->setAlerts(['doctrine/annotations' => true]);
+        $this->existingPrs = [$head => $pr];
+        $this->prParamsArray = [];
+        $this->prParams = ['head' => $head];
+        $this->executedCommands = [];
+    }
+
+    protected function hasPushed(string $branch) : bool
+    {
+        return in_array(['git', 'push', 'origin', $branch, '--force'], $this->executedCommands);
     }
 
     protected function addCaptchaUpdate() : void

@@ -89,7 +89,7 @@ class GroupsSecurityUpdateTest extends ComposerUpdateIntegrationBase
         $this->setAlerts(['symfony/console']);
         $this->cosy->run();
         $this->assertRegularPr();
-        $this->assertOutputContainsMessage('None of the packages with security alerts (symfony/console) were changed by updating the group All packages. Treating it as a regular update', $this->cosy);
+        $this->assertOutputContainsMessage('None of the packages with security alerts (symfony/console) were changed by updating All packages. Treating it as a regular update', $this->cosy);
     }
 
     public function testSecurityBranchAtDifferentCommit() : void

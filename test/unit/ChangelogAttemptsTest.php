@@ -189,37 +189,16 @@ class ChangelogAttemptsTest extends TestCase
         // The package was installed from another host, and its new version
         // comes from github.com. The tags are retrieved by cloning the URL in
         // the (pre update) lock data, so no token for github.com may be used.
-        $lockdata = json_decode(json_encode(['packages' => [
-            [
-                'name' => 'user/private',
-                'source' => [
-                    'type' => 'git',
-                    'url' => 'https://git.evil.example/user/private.git',
-                    'reference' => 'aaa',
-                ],
-            ],
-        ]]));
-        $pre = json_decode(json_encode([
-            'name' => 'user/private',
-            'source' => [
-                'type' => 'git',
-                'url' => 'https://git.evil.example/user/private.git',
-                'reference' => 'aaa',
-            ],
-        ]));
-        $post = json_decode(json_encode([
-            'name' => 'user/private',
-            'source' => [
-                'type' => 'git',
-                'url' => 'https://github.com/user/private.git',
-                'reference' => 'bbb',
-            ],
-        ]));
         try {
-            $updater->getReleaseLinks($lockdata, 'user/private', $pre, $post);
+            $updater->getReleaseLinks(
+                $this->getReleaseLinksLockData('https://git.evil.example/user/private.git'),
+                'user/private',
+                $this->getReleaseLinksPackageData('https://git.evil.example/user/private.git', 'aaa'),
+                $this->getReleaseLinksPackageData('https://github.com/user/private.git', 'bbb')
+            );
             self::fail('Expected the clone to fail');
         } catch (\Exception $e) {
-            // The clone fails, which is expected here.
+            self::assertEquals('Could not clone or pull the repo', $e->getMessage());
         }
         self::assertTrue($tried_anonymous);
         self::assertEquals([], $commands_with_token);

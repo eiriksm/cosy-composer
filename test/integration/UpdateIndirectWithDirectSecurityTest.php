@@ -2,6 +2,7 @@
 
 namespace eiriksm\CosyComposerTest\integration;
 
+use eiriksm\CosyComposer\Providers\NamedPrs;
 use Violinist\ProjectData\ProjectData;
 use Violinist\Slug\Slug;
 use Violinist\SymfonyCloudSecurityChecker\SecurityChecker;
@@ -28,6 +29,37 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
      * @var array<string, bool>
      */
     protected $alerts = [];
+
+    /**
+     * The commit each branch points to, when not the default one.
+     *
+     * @var array<string, mixed>
+     */
+    protected $branchShas = [];
+
+    /**
+     * Versions to set in the lock file after updating drupal/recaptcha.
+     *
+     * @var array<string, string>
+     */
+    protected $lockVersionOverrides = [];
+
+    /**
+     * Packages to keep as they were in the lock file before the update.
+     *
+     * @var string[]
+     */
+    protected $packagesNotUpdated = [];
+
+    /**
+     * @var array<string, array<string, mixed>>
+     */
+    protected $existingPrs = [];
+
+    /**
+     * @var array<int, string[]>
+     */
+    protected $executedCommands = [];
 
     public function setUp() : void
     {
@@ -78,6 +110,199 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
         self::assertEquals(['updates'], $this->labelsAdded);
     }
 
+    public function testOnlyChildWithoutAlertUpdatedIsRegularUpdate() : void
+    {
+        $this->setAlerts([
+            'doctrine/annotations' => true,
+        ]);
+        // The update moves drupal/captcha, but the vulnerable package stays at
+        // the version it had. So the security issue is not fixed by this.
+        $this->packagesNotUpdated = ['doctrine/annotations'];
+        $this->hasAutoMerge = false;
+        $this->runtestExpectedOutput();
+        self::assertEquals('Update dependencies of drupal/recaptcha', $this->prParams['title']);
+        self::assertEquals('master', $this->prParams['base']);
+        self::assertEquals(['updates'], $this->labelsAdded);
+    }
+
+    public function testSecurityBranchAtDifferentCommitStillCreatesPr() : void
+    {
+        $this->setAlerts([
+            'doctrine/annotations' => true,
+        ]);
+        $this->branchShas = ['security-branch' => 456];
+        $this->hasAutoMerge = true;
+        $this->runtestExpectedOutput();
+        self::assertFalse($this->findMessage('The main branch has changed since we started', $this->cosy));
+        self::assertCount(1, $this->prParamsArray);
+        self::assertEquals('security-branch', $this->prParams['base']);
+    }
+
+    public function testSecurityBranchIsNotCheckedOutAfterUpdate() : void
+    {
+        $this->setAlerts([
+            'doctrine/annotations' => true,
+        ]);
+        $this->hasAutoMerge = true;
+        $this->runtestExpectedOutput();
+        self::assertEquals('security-branch', $this->prParams['base']);
+        // The repo is cloned with a depth of 1, so only the default branch is
+        // available locally. It is also what the next update should start from.
+        self::assertNotContains(['git', 'checkout', 'security-branch'], $this->executedCommands);
+        self::assertContains(['git', 'checkout', 'master'], $this->executedCommands);
+    }
+
+    public function testChildWithAlertBypassesConcurrentLimit() : void
+    {
+        $this->setAlerts([
+            'doctrine/annotations' => true,
+        ]);
+        $this->setUpReachedConcurrentLimit(true);
+        $this->hasAutoMerge = true;
+        $this->runtestExpectedOutput();
+        $this->assertOutputContainsMessage('The concurrent limit (1) is reached, but the update of drupal/recaptcha is a security update, so we will try to update it anyway.', $this->cosy);
+        self::assertEquals('[SECURITY] Update dependencies of drupal/recaptcha', $this->prParams['title']);
+    }
+
+    public function testChildWithoutAlertDoesNotBypassConcurrentLimit() : void
+    {
+        $this->setAlerts([]);
+        $this->setUpReachedConcurrentLimit(true);
+        $this->checkPrUrl = false;
+        $this->runtestExpectedOutput();
+        $this->assertOutputContainsMessage('Skipping drupal/recaptcha because the number of max concurrent PRs (1) seems to have been reached', $this->cosy);
+        self::assertCount(0, $this->prParamsArray);
+    }
+
+    public function testChildWithAlertDoesNotBypassConcurrentLimitWhenDisallowed() : void
+    {
+        $this->setAlerts([
+            'doctrine/annotations' => true,
+        ]);
+        $this->setUpReachedConcurrentLimit(false);
+        $this->checkPrUrl = false;
+        $this->runtestExpectedOutput();
+        $this->assertOutputContainsMessage('Skipping drupal/recaptcha because the number of max concurrent PRs (1) seems to have been reached', $this->cosy);
+        self::assertCount(0, $this->prParamsArray);
+    }
+
+    public function testExistingSecurityPrForChildDoesNotCountTowardsLimit() : void
+    {
+        $this->setUpExistingSecurityPrForDirect();
+        $this->cosy->run();
+        self::assertFalse($this->findMessage('Skipping drupal/core-composer-scaffold because the number of max concurrent PRs (1) seems to have been reached', $this->cosy));
+        $this->assertNoNewPrForRecaptcha();
+    }
+
+    public function testExistingSecurityPrForChildHasMatchingTitle() : void
+    {
+        $this->setUpExistingSecurityPrForDirect();
+        $this->cosy->run();
+        self::assertFalse($this->findMessage('Updating the PR of drupal/recaptcha since the computed title does not match the title.', $this->cosy));
+        $this->assertNoNewPrForRecaptcha();
+    }
+
+    /**
+     * Use up the limit of 1 with an up to date PR for another package.
+     */
+    protected function setUpReachedConcurrentLimit(bool $allow_security_updates) : void
+    {
+        $this->setConcurrentLimitConfig($allow_security_updates);
+        $this->updateJson = '{"installed": [{"name": "drupal/core-composer-scaffold", "version": "9.5.10", "latest": "9.5.11", "latest-status": "semver-safe-update"}, {"name": "doctrine/annotations", "version": "1.13.3", "latest": "1.14.3", "latest-status": "semver-safe-update"}]}';
+        $this->existingPrs = [
+            'drupalcorecomposerscaffold95109511' => $this->createExistingPr('drupalcorecomposerscaffold95109511', 'Update drupal/core-composer-scaffold from 9.5.10 to 9.5.11'),
+        ];
+    }
+
+    /**
+     * The direct dependency is outdated, only the child has an alert, and the
+     * up to date security PR for this is already there.
+     */
+    protected function setUpExistingSecurityPrForDirect() : void
+    {
+        $this->setAlerts([
+            'doctrine/annotations' => true,
+        ]);
+        $this->setConcurrentLimitConfig(true);
+        $this->checkPrUrl = false;
+        $this->updateJson = '{"installed": [{"name": "drupal/recaptcha", "version": "3.2.0", "latest": "3.3.0", "latest-status": "semver-safe-update"}, {"name": "doctrine/annotations", "version": "1.13.3", "latest": "1.14.3", "latest-status": "semver-safe-update"}, {"name": "drupal/core-composer-scaffold", "version": "9.5.10", "latest": "9.5.11", "latest-status": "semver-safe-update"}]}';
+        $this->lockVersionOverrides = ['drupal/recaptcha' => '3.3.0'];
+        // The title from the message factory has a non-breaking space after the
+        // security prefix.
+        $this->existingPrs = [
+            'drupalrecaptcha320330' => $this->createExistingPr('drupalrecaptcha320330', "[SECURITY]\u{00A0}Update drupal/recaptcha from 3.2.0 to 3.3.0"),
+        ];
+    }
+
+    protected function assertNoNewPrForRecaptcha() : void
+    {
+        foreach ($this->prParamsArray as $params) {
+            self::assertStringNotContainsString('drupal/recaptcha', $params['title']);
+        }
+    }
+
+    protected function setConcurrentLimitConfig(bool $allow_security_updates) : void
+    {
+        $composer_file = sprintf('%s/composer.json', $this->dir);
+        $composer_data = json_decode((string) file_get_contents($composer_file));
+        $composer_data->extra->violinist->number_of_concurrent_updates = 1;
+        $composer_data->extra->violinist->allow_security_updates_on_concurrent_limit = (int) $allow_security_updates;
+        file_put_contents($composer_file, json_encode($composer_data));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    protected function createExistingPr(string $branch, string $title) : array
+    {
+        return [
+            'base' => [
+                'sha' => $this->defaultSha,
+            ],
+            'number' => 123,
+            'title' => $title,
+            'head' => [
+                'ref' => $branch,
+            ],
+        ];
+    }
+
+    protected function getPrsNamed() : NamedPrs
+    {
+        return NamedPrs::createFromArray($this->existingPrs);
+    }
+
+    protected function getDefaultShaForBranch(string $branch)
+    {
+        return $this->branchShas[$branch] ?? parent::getDefaultShaForBranch($branch);
+    }
+
+    protected function handleExecutorReturnCallback(array $cmd, &$return) : void
+    {
+        $this->executedCommands[] = $cmd;
+    }
+
+    protected function placeUpdatedComposerLock() : void
+    {
+        $lock_file = sprintf('%s/composer.lock', $this->dir);
+        $original_packages = [];
+        foreach (json_decode((string) file_get_contents($lock_file))->packages as $package) {
+            $original_packages[$package->name] = $package;
+        }
+        parent::placeUpdatedComposerLock();
+        $lock = json_decode((string) file_get_contents($lock_file));
+        foreach ($lock->packages as $delta => $package) {
+            if (in_array($package->name, $this->packagesNotUpdated)) {
+                $lock->packages[$delta] = $original_packages[$package->name];
+            }
+            if (isset($this->lockVersionOverrides[$package->name])) {
+                $package->version = $this->lockVersionOverrides[$package->name];
+                $package->source->reference = $this->lockVersionOverrides[$package->name];
+            }
+        }
+        file_put_contents($lock_file, json_encode($lock));
+    }
+
     /**
      * @param string $package
      * @param string $version
@@ -85,6 +310,6 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
      */
     protected function createUpdateJsonFromData($package, $version, $new_version) : string
     {
-        return '{"installed": [{"name": "doctrine/annotations", "version": "1.13.3", "latest": "2.0.5", "latest-status": "semver-safe-update"}, {"name": "drupal/captcha", "version": "2.0.4", "latest": "2.0.5", "latest-status": "semver-safe-update"}]}';
+        return '{"installed": [{"name": "doctrine/annotations", "version": "1.13.3", "latest": "1.14.3", "latest-status": "semver-safe-update"}, {"name": "drupal/captcha", "version": "2.0.4", "latest": "2.0.5", "latest-status": "semver-safe-update"}]}';
     }
 }

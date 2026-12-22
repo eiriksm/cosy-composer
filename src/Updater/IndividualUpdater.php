@@ -91,8 +91,13 @@ class IndividualUpdater extends BaseUpdater
             if (isset($alerts[$package_name_in_composer_json])) {
                 $security_update = true;
             }
-            if (!$security_update && $this->getPackagesWithAlerts($this->getRelatedPackageNames($item), $alerts, $cdata)) {
-                $security_update = true;
+            // If the alerts are only for the related packages, we have to check
+            // that the update actually changed one of them before we create a
+            // security PR.
+            $related_packages_with_alerts = [];
+            if (!$security_update) {
+                $related_packages_with_alerts = $this->getPackagesWithAlerts($this->getRelatedPackageNames($item), $alerts, $cdata);
+                $security_update = !empty($related_packages_with_alerts);
             }
             $this->logIndirectSecurityReasons($item, $alerts, $security_update, $cdata);
             if ($max_number_of_prs) {
@@ -143,7 +148,8 @@ class IndividualUpdater extends BaseUpdater
                 $security_update,
                 $config,
                 $can_update_beyond,
-                $counts_towards_concurrent_limit
+                $counts_towards_concurrent_limit,
+                $related_packages_with_alerts
             );
         }
     }
@@ -564,7 +570,12 @@ class IndividualUpdater extends BaseUpdater
         }
     }
 
-    protected function handleUpdateItem(UpdateItemInterface $item_object, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, NamedPrs $prs_named, $default_base, $hostname, $default_branch, bool $security_update, Config $global_config, $can_update_beyond, bool $counts_towards_concurrent_limit = true)
+    /**
+     * @param string[] $related_packages_with_alerts
+     *   The packages with alerts, when this is a security update only because of
+     *   packages other than the item itself.
+     */
+    protected function handleUpdateItem(UpdateItemInterface $item_object, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, NamedPrs $prs_named, $default_base, $hostname, $default_branch, bool $security_update, Config $global_config, $can_update_beyond, bool $counts_towards_concurrent_limit = true, array $related_packages_with_alerts = [])
     {
         if ($item_object instanceof GroupUpdateItem) {
             return $this->handleGroup($item_object, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, $prs_named, $default_base, $hostname, $default_branch, $security_update, $global_config, $can_update_beyond, $counts_towards_concurrent_limit);
@@ -579,6 +590,10 @@ class IndividualUpdater extends BaseUpdater
         $package_name = $item->name;
         $branch_name = '';
         $pr_params = [];
+        // The branch the PR should be merged into. This can be different from the
+        // default branch, which is the one that is checked out locally, and the
+        // one we compare with to see if anything changed while running.
+        $target_branch = $default_branch;
         try {
             $package_lock_data = ComposerLockData::createFromString(json_encode($lockdata));
             $pre_update_data = $package_lock_data->getPackageData($package_name);
@@ -760,14 +775,21 @@ class IndividualUpdater extends BaseUpdater
             }
             $comparer = new LockDataComparer($lockdata, $new_lock_data);
             $update_list = $comparer->getUpdateList();
+            if ($related_packages_with_alerts && !$this->hasUpdatedAnyPackage($update_list, $related_packages_with_alerts)) {
+                $this->log(sprintf('None of the packages with security alerts (%s) were changed by updating %s. Treating it as a regular update', implode(', ', $related_packages_with_alerts), $package_name));
+                $security_update = false;
+                // The exemption from the concurrent limit for security updates
+                // does not apply after all.
+                $counts_towards_concurrent_limit = $this->getConcurrentLimitBypassPackage($item_object, $package_name_in_composer_json, $global_config) === null;
+            }
             $pr_params_creator = $this->getPrParamsCreator();
             $body = $pr_params_creator->createBody($item, $post_update_data, $changelog, $security_update, $update_list, $changed_files, $release_links, $repo_url);
             $title = $pr_params_creator->createTitle($item, $post_update_data, $security_update);
             if ($config->getDefaultBranch($security_update)) {
                 $this->log('Default target branch branch from config is set to ' . $config->getDefaultBranch($security_update));
-                $default_branch = $config->getDefaultBranch($security_update);
+                $target_branch = $config->getDefaultBranch($security_update);
             }
-            $pr_params = $pr_params_creator->getPrParams($this->forkUser, $this->isPrivate, $this->getSlug(), $branch_name, $body, $title, $default_branch, $config);
+            $pr_params = $pr_params_creator->getPrParams($this->forkUser, $this->isPrivate, $this->getSlug(), $branch_name, $body, $title, $target_branch, $config);
             // Check if this new branch name has a pr up-to-date.
             $prs_named_array = $prs_named->getAllPrsNamed();
             if (!Helpers::shouldUpdatePr($branch_name, $pr_params, $prs_named) && array_key_exists($branch_name, $prs_named_array)) {
@@ -779,7 +801,7 @@ class IndividualUpdater extends BaseUpdater
                         $this->countPR($item->name);
                     }
                     $pr_id = $prs_named_array[$branch_name]['number'];
-                    $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $pr_id, $prs_named, $default_branch);
+                    $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $pr_id, $prs_named, $target_branch);
                     return;
                 }
                 // Is the pr up to date?
@@ -791,7 +813,7 @@ class IndividualUpdater extends BaseUpdater
                         $this->countPR($item->name);
                     }
                     $pr_id = $prs_named_array[$branch_name]['number'];
-                    $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $pr_id, $prs_named, $default_branch);
+                    $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $pr_id, $prs_named, $target_branch);
                     return;
                 }
             }
@@ -807,7 +829,7 @@ class IndividualUpdater extends BaseUpdater
                 Helpers::handleAutoMerge($this->client, $this->logger, $this->slug, $config, $pullRequest, $security_update);
                 $this->handleLabels($config, $pullRequest, $security_update);
                 if (!empty($pullRequest['number'])) {
-                    $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $pullRequest['number'], $prs_named, $default_branch);
+                    $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $pullRequest['number'], $prs_named, $target_branch);
                 }
             }
             if ($counts_towards_concurrent_limit) {
@@ -866,7 +888,7 @@ class IndividualUpdater extends BaseUpdater
                 if ($counts_towards_concurrent_limit) {
                     $this->countPR($item->name);
                 }
-                $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $prs_named_array[$branch_name]['number'], $prs_named, $default_branch);
+                $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $prs_named_array[$branch_name]['number'], $prs_named, $target_branch);
             }
         } catch (\Gitlab\Exception\RuntimeException $e) {
             $this->handlePossibleUpdatePrScenario($e, $branch_name, $pr_params, $prs_named, $config, $security_update);
@@ -875,7 +897,7 @@ class IndividualUpdater extends BaseUpdater
                 if ($counts_towards_concurrent_limit) {
                     $this->countPR($item->name);
                 }
-                $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $prs_named_array[$branch_name]['number'], $prs_named, $default_branch);
+                $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $prs_named_array[$branch_name]['number'], $prs_named, $target_branch);
             }
         } catch (ComposerUpdateProcessFailedException $e) {
             $this->log('Caught an exception: ' . $e->getMessage(), 'error');
@@ -952,6 +974,20 @@ class IndividualUpdater extends BaseUpdater
             }
         }
         return array_values(array_unique(array_diff($names, [$item->getPackageName()])));
+    }
+
+    /**
+     * @param UpdateListItem[] $update_list
+     * @param string[] $package_names
+     */
+    protected function hasUpdatedAnyPackage(array $update_list, array $package_names) : bool
+    {
+        foreach ($update_list as $update) {
+            if (in_array($update->getPackageName(), $package_names, true)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

@@ -88,7 +88,8 @@ class IndividualUpdater extends BaseUpdater
                 $package_name_in_composer_json = Helpers::getComposerJsonName($cdata, $item_name, $this->composerJsonDir);
             } catch (\Exception $e) {
             }
-            if (isset($alerts[$package_name_in_composer_json])) {
+            // The name of a group is the name of the rule, and not a package.
+            if (!$item instanceof GroupUpdateItem && isset($alerts[$package_name_in_composer_json])) {
                 $security_update = true;
             }
             // If the alerts are only for the related packages, we have to check
@@ -98,6 +99,9 @@ class IndividualUpdater extends BaseUpdater
             $is_security_from_related = !$security_update && !empty($related_packages_with_alerts);
             $security_update = $security_update || $is_security_from_related;
             $this->logIndirectSecurityReasons($item, $alerts, $security_update, $cdata);
+            if ($item instanceof GroupUpdateItem && $related_packages_with_alerts) {
+                $this->log(sprintf('The group %s has packages with security alerts: %s. It is treated as a security update if any of them are updated', $item_name, implode(', ', $related_packages_with_alerts)));
+            }
             if ($max_number_of_prs) {
                 $this->log(sprintf('Current count of PRs is %d', $this->getPrCount()));
             }
@@ -108,7 +112,8 @@ class IndividualUpdater extends BaseUpdater
             $counts_towards_concurrent_limit = true;
             $exceeds_limit_as_regular_update = false;
             if ($max_number_of_prs) {
-                $security_bypasses_limit = $security_update && $config->shouldAllowSecurityUpdatesOnConcurrentLimit();
+                $item_config = $item instanceof GroupUpdateItem ? $config->getConfigForRuleObject($item->getRule()) : $config;
+                $security_bypasses_limit = $security_update && $item_config->shouldAllowSecurityUpdatesOnConcurrentLimit();
                 $bypass_package = $security_bypasses_limit ? null : $this->getConcurrentLimitBypassPackage($item, $package_name_in_composer_json, $config);
                 $counts_towards_concurrent_limit = !$security_bypasses_limit && $bypass_package === null;
                 if ($this->getPrCount() >= $max_number_of_prs) {
@@ -376,15 +381,38 @@ class IndividualUpdater extends BaseUpdater
                 return $update_obj;
             }, $update_list);
             $body = $pr_params_creator->createBodyForGroup($rule->name, $update_array);
-            $title = sprintf('Update group `%s`', $rule->name);
-            $pr_params = $pr_params_creator->getPrParamsForGroup($this->forkUser, $this->isPrivate, $this->slug, $branch_name, $body, $title, $default_branch, $item_config);
+            // The space after the prefix is a non-breaking one, the same as in the
+            // titles from the message factory.
+            $title = sprintf('%sUpdate group `%s`', $security_update ? "[SECURITY]\u{00A0}" : '', $rule->name);
+            // This is only the branch the PR should be merged into. The default
+            // branch is still the one that is checked out locally, and the one we
+            // compare with to see if anything changed while running.
+            $target_branch = $default_branch;
+            if ($item_config->getDefaultBranch($security_update)) {
+                $target_branch = $item_config->getDefaultBranch($security_update);
+                $this->log('Default target branch from config is set to ' . $target_branch);
+            }
+            $pr_params = $pr_params_creator->getPrParamsForGroup($this->forkUser, $this->isPrivate, $this->slug, $branch_name, $body, $title, $target_branch, $item_config);
             $this->commitFilesForGroup($rule->name, $item_config, $update_list);
             $this->runAuthExport($hostname);
             // If an existing PR is missing the fix for a package with an alert, it
             // needs the new code, and not only a new description.
-            $is_missing_fix = !Helpers::prListsPackageVersions($prs_named[$branch_name] ?? [], $this->getUpdatedVersions($update_list, $related_packages_with_alerts));
-            $this->pushCode($branch_name, $default_base, $lock_file_contents, $default_branch, $is_missing_fix);
-            $pullRequest = $this->createPullrequest($pr_params);
+            // With another target branch than the default one, we push if any of
+            // the versions differ, so the PR never describes something else than
+            // what is in the branch.
+            $existing_pr = $prs_named[$branch_name] ?? [];
+            $required_versions = $this->getUpdatedVersions($update_list, $target_branch === $default_branch ? $related_packages_with_alerts : null);
+            $is_missing_update = !Helpers::prListsPackageVersions($existing_pr, $required_versions);
+            $this->pushCode($branch_name, $default_base, $lock_file_contents, $default_branch, $is_missing_update, $target_branch);
+            if (!empty($existing_pr['number']) && !empty($existing_pr['base']['ref']) && $existing_pr['base']['ref'] !== $target_branch) {
+                // Creating a PR would not fail when the target branch is another
+                // one, and we would end up with two PRs for the same group.
+                $this->log(sprintf('Changing the target branch of the existing pull request for the group %s from %s to %s', $rule->name, $existing_pr['base']['ref'], $target_branch));
+                $this->getPrClient()->updatePullRequest($this->slug, $existing_pr['number'], $pr_params);
+                $pullRequest = $existing_pr;
+            } else {
+                $pullRequest = $this->createPullrequest($pr_params);
+            }
             if (!empty($pullRequest['html_url'])) {
                 $this->log($pullRequest['html_url'], Message::PR_URL, [
                     'package' => $package_name,
@@ -1026,7 +1054,10 @@ class IndividualUpdater extends BaseUpdater
                 }
             }
         }
-        return array_values(array_unique(array_diff($names, [$item->getPackageName()])));
+        if ($item instanceof IndividualUpdateItem) {
+            $names = array_diff($names, [$item->getPackageName()]);
+        }
+        return array_values(array_unique($names));
     }
 
     /**

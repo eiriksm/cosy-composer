@@ -304,7 +304,8 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
         $this->setGroupRule();
         $this->hasAutoMerge = true;
         $this->runtestExpectedOutput();
-        self::assertEquals('Update group `recaptcha`', $this->prParams['title']);
+        self::assertEquals("[SECURITY]\u{00A0}Update group `recaptcha`", $this->prParams['title']);
+        self::assertEquals('security-branch', $this->prParams['base']);
         self::assertEquals(['updates', 'security'], $this->labelsAdded);
     }
 
@@ -339,9 +340,11 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
     {
         $this->setAlerts(['doctrine/annotations' => true]);
         $this->setGroupRule();
-        $pr = $this->createExistingPr('recaptcha', 'Update group `recaptcha`');
-        $pr['body'] = sprintf("| doctrine/annotations | `1.13.3` | `%s` |\n", $version);
-        $this->existingPrs = ['recaptcha' => $pr];
+        $this->cosy->run();
+        self::assertStringContainsString('| doctrine/annotations | `1.13.3` | `1.14.3` |', $this->prParams['body']);
+        $this->openPrFromLastRun(123);
+        $this->setGroupRule();
+        $this->existingPrs['recaptcha']['body'] = str_replace('`1.14.3`', sprintf('`%s`', $version), $this->existingPrs['recaptcha']['body']);
         $this->cosy->run();
         self::assertEquals('recaptcha', $this->prParams['head']);
         self::assertEquals($expect_push, $this->hasPushed('recaptcha'));

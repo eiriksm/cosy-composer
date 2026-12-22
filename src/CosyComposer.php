@@ -1026,14 +1026,21 @@ class CosyComposer
         // Direct dependencies that would be updated because of an indirect
         // dependency with a security alert.
         $direct_with_child_alerts = [];
+        // The latest versions of the indirect dependencies with alerts, keyed by
+        // the direct dependency they would be updated with.
+        $child_alert_versions = [];
         if ($config->shouldUpdateIndirectWithDirect()) {
             $filterer = IndirectWithDirectFilterer::create($composer_lock_after_installing, $composer_json_data);
             $filtered_data = $filterer->filter($data);
+            $latest_versions = array_column($data, 'latest', 'name');
             foreach ($filtered_data as $item) {
                 $all_outdated_package_names[] = $item->name;
                 foreach ($item->children_with_update as $child) {
                     if (isset($security_alerts[$child])) {
                         $direct_with_child_alerts[$item->name] = true;
+                        if ($child !== $item->name && isset($latest_versions[$child])) {
+                            $child_alert_versions[$item->name][$child] = $latest_versions[$child];
+                        }
                     }
                 }
             }
@@ -1106,6 +1113,13 @@ class CosyComposer
                         // array. This will mean it will probably get an updated title later.
                         if ($prs_named_array[$branch_name]['title'] != $this->getPrParamsCreator()->createTitle($item, $fake_post_update, $security_update)) {
                             $this->log(sprintf('Updating the PR of %s since the computed title does not match the title.', $item->name), Message::MESSAGE);
+                            continue;
+                        }
+                        // The PR can be older than the alert, or the fix, for an indirect dependency. If so we
+                        // keep the item, so the same PR gets updated.
+                        if (!Helpers::prListsPackageVersions($prs_named_array[$branch_name], $child_alert_versions[$item->name] ?? [])) {
+                            $this->log(sprintf('Checking the update of %s again, since the existing pull request does not list the latest version of all indirect dependencies with security alerts', $item->name), Message::MESSAGE);
+                            $is_allowed_out_of_date_pr[] = $item->name;
                             continue;
                         }
                         $context = [

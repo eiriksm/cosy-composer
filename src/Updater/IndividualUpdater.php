@@ -94,11 +94,9 @@ class IndividualUpdater extends BaseUpdater
             // If the alerts are only for the related packages, we have to check
             // that the update actually changed one of them before we create a
             // security PR.
-            $related_packages_with_alerts = [];
-            if (!$security_update) {
-                $related_packages_with_alerts = $this->getPackagesWithAlerts($this->getRelatedPackageNames($item), $alerts, $cdata);
-                $security_update = !empty($related_packages_with_alerts);
-            }
+            $related_packages_with_alerts = $this->getPackagesWithAlerts($this->getRelatedPackageNames($item), $alerts, $cdata);
+            $is_security_from_related = !$security_update && !empty($related_packages_with_alerts);
+            $security_update = $security_update || $is_security_from_related;
             $this->logIndirectSecurityReasons($item, $alerts, $security_update, $cdata);
             if ($max_number_of_prs) {
                 $this->log(sprintf('Current count of PRs is %d', $this->getPrCount()));
@@ -108,28 +106,21 @@ class IndividualUpdater extends BaseUpdater
             // themselves. Otherwise they could still end up blocking a package that is not
             // exempt from the limit, which would defeat the purpose of the exemption.
             $counts_towards_concurrent_limit = true;
+            $exceeds_limit_as_regular_update = false;
             if ($max_number_of_prs) {
                 $security_bypasses_limit = $security_update && $config->shouldAllowSecurityUpdatesOnConcurrentLimit();
                 $bypass_package = $security_bypasses_limit ? null : $this->getConcurrentLimitBypassPackage($item, $package_name_in_composer_json, $config);
                 $counts_towards_concurrent_limit = !$security_bypasses_limit && $bypass_package === null;
                 if ($this->getPrCount() >= $max_number_of_prs) {
                     if ($security_bypasses_limit) {
+                        $exceeds_limit_as_regular_update = !in_array($item_name, $is_allowed_out_of_date_pr)
+                            && $this->getConcurrentLimitBypassPackage($item, $package_name_in_composer_json, $config) === null;
                         $this->log(sprintf('The concurrent limit (%d) is reached, but the update of %s is a security update, so we will try to update it anyway.', $max_number_of_prs, $package_name_in_composer_json));
                     } elseif (!in_array($item_name, $is_allowed_out_of_date_pr)) {
                         if ($bypass_package !== null) {
                             $this->log(sprintf('The concurrent limit (%d) is reached, but %s is configured to bypass the concurrent limit, so we will try to update it anyway.', $max_number_of_prs, $bypass_package));
                         } else {
-                            $this->log(
-                                sprintf(
-                                    'Skipping %s because the number of max concurrent PRs (%d) seems to have been reached',
-                                    $item_name,
-                                    $max_number_of_prs
-                                ),
-                                Message::CONCURRENT_THROTTLED,
-                                [
-                                    'package' => $item_name,
-                                ]
-                            );
+                            $this->logConcurrentThrottled($item_name, $max_number_of_prs);
                             continue;
                         }
                     }
@@ -149,9 +140,26 @@ class IndividualUpdater extends BaseUpdater
                 $config,
                 $can_update_beyond,
                 $counts_towards_concurrent_limit,
-                $related_packages_with_alerts
+                $related_packages_with_alerts,
+                $is_security_from_related,
+                $exceeds_limit_as_regular_update
             );
         }
+    }
+
+    private function logConcurrentThrottled(string $package_name, int $max_number_of_prs) : void
+    {
+        $this->log(
+            sprintf(
+                'Skipping %s because the number of max concurrent PRs (%d) seems to have been reached',
+                $package_name,
+                $max_number_of_prs
+            ),
+            Message::CONCURRENT_THROTTLED,
+            [
+                'package' => $package_name,
+            ]
+        );
     }
 
     private function getConcurrentLimitBypassPackage(UpdateItemInterface $item, string $package_name_in_composer_json, Config $config): ?string
@@ -572,10 +580,14 @@ class IndividualUpdater extends BaseUpdater
 
     /**
      * @param string[] $related_packages_with_alerts
-     *   The packages with alerts, when this is a security update only because of
-     *   packages other than the item itself.
+     *   The packages with alerts, other than the item itself.
+     * @param bool $is_security_from_related
+     *   Whether this is a security update only because of those packages.
+     * @param bool $exceeds_limit_as_regular_update
+     *   Whether a new PR is only allowed past the concurrent limit because this
+     *   is a security update.
      */
-    protected function handleUpdateItem(UpdateItemInterface $item_object, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, NamedPrs $prs_named, $default_base, $hostname, $default_branch, bool $security_update, Config $global_config, $can_update_beyond, bool $counts_towards_concurrent_limit = true, array $related_packages_with_alerts = [])
+    protected function handleUpdateItem(UpdateItemInterface $item_object, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, NamedPrs $prs_named, $default_base, $hostname, $default_branch, bool $security_update, Config $global_config, $can_update_beyond, bool $counts_towards_concurrent_limit = true, array $related_packages_with_alerts = [], bool $is_security_from_related = false, bool $exceeds_limit_as_regular_update = false)
     {
         if ($item_object instanceof GroupUpdateItem) {
             return $this->handleGroup($item_object, $lockdata, $cdata, $one_pr_per_dependency, $lock_file_contents, $prs_named, $default_base, $hostname, $default_branch, $security_update, $global_config, $can_update_beyond, $counts_towards_concurrent_limit);
@@ -775,12 +787,20 @@ class IndividualUpdater extends BaseUpdater
             }
             $comparer = new LockDataComparer($lockdata, $new_lock_data);
             $update_list = $comparer->getUpdateList();
-            if ($related_packages_with_alerts && !$this->hasUpdatedAnyPackage($update_list, $related_packages_with_alerts)) {
+            $prs_named_array = $prs_named->getAllPrsNamed();
+            if ($is_security_from_related && !$this->hasUpdatedAnyPackage($update_list, $related_packages_with_alerts)) {
                 $this->log(sprintf('None of the packages with security alerts (%s) were changed by updating %s. Treating it as a regular update', implode(', ', $related_packages_with_alerts), $package_name));
                 $security_update = false;
                 // The exemption from the concurrent limit for security updates
                 // does not apply after all.
                 $counts_towards_concurrent_limit = $this->getConcurrentLimitBypassPackage($item_object, $package_name_in_composer_json, $global_config) === null;
+                // An existing PR is already open, so updating that one does not
+                // add to the number of PRs.
+                if ($exceeds_limit_as_regular_update && !array_key_exists($branch_name, $prs_named_array)) {
+                    $this->logConcurrentThrottled($package_name, (int) $global_config->getNumberOfAllowedPrs());
+                    $this->executePostUpdateStep($default_branch, $lock_file_contents, $config);
+                    return;
+                }
             }
             $pr_params_creator = $this->getPrParamsCreator();
             $body = $pr_params_creator->createBody($item, $post_update_data, $changelog, $security_update, $update_list, $changed_files, $release_links, $repo_url);
@@ -791,7 +811,6 @@ class IndividualUpdater extends BaseUpdater
             }
             $pr_params = $pr_params_creator->getPrParams($this->forkUser, $this->isPrivate, $this->getSlug(), $branch_name, $body, $title, $target_branch, $config);
             // Check if this new branch name has a pr up-to-date.
-            $prs_named_array = $prs_named->getAllPrsNamed();
             if (!Helpers::shouldUpdatePr($branch_name, $pr_params, $prs_named) && array_key_exists($branch_name, $prs_named_array)) {
                 if (!$default_base) {
                     $this->log(sprintf('Skipping %s because a pull request already exists', $item->name), Message::PR_EXISTS, [
@@ -819,7 +838,16 @@ class IndividualUpdater extends BaseUpdater
             }
             $this->commitFilesForPackage($list_item, $config, $is_require_dev);
             $this->runAuthExport($hostname);
-            $this->pushCode($branch_name, $default_base, $lock_file_contents, $default_branch);
+            // If an existing PR is missing the fix for a package with an alert, it
+            // needs the new code, and not only a new description.
+            $updated_versions_with_alerts = [];
+            foreach ($update_list as $update) {
+                if (!$update->isRemoved() && in_array($update->getPackageName(), $related_packages_with_alerts, true)) {
+                    $updated_versions_with_alerts[$update->getPackageName()] = $update->getNewVersion();
+                }
+            }
+            $is_missing_fix = !Helpers::prListsPackageVersions($prs_named_array[$branch_name] ?? [], $updated_versions_with_alerts);
+            $this->pushCode($branch_name, $default_base, $lock_file_contents, $default_branch, $is_missing_fix);
             $pullRequest = $this->createPullrequest($pr_params);
             if (!empty($pullRequest['html_url'])) {
                 $this->log($pullRequest['html_url'], Message::PR_URL, [

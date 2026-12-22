@@ -124,7 +124,12 @@ trait GitCommandsTrait
         $this->commitFiles($msg, !empty($update_list) ? $update_list : null, 'group');
     }
 
-    protected function pushCode($branch_name, $default_base, $lock_file_contents, string $default_branch) : void
+    /**
+     * @param bool $push_to_up_to_date_pr
+     *   Push even if there is an open PR for the branch based on the latest
+     *   commit. Needed when the content of that PR has to change.
+     */
+    protected function pushCode($branch_name, $default_base, $lock_file_contents, string $default_branch, bool $push_to_up_to_date_pr = false) : void
     {
         if ($this->isPrivate) {
             $origin = 'origin';
@@ -138,7 +143,7 @@ trait GitCommandsTrait
             // with the branch name we are about to push.
             $all_prs = $this->getPrClient()->getPrsNamed($this->getSlug());
             $all_of_them = $all_prs->getAllPrsNamed();
-            if (!empty($all_of_them[$branch_name]["base"]["sha"])) {
+            if (!$push_to_up_to_date_pr && !empty($all_of_them[$branch_name]["base"]["sha"])) {
                 if ($all_of_them[$branch_name]["base"]["sha"] === $main_sha) {
                     $this->log('A pull request already exists for branch ' . $branch_name . ' and it is up to date. Not pushing any code.');
                     return;

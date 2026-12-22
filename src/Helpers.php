@@ -184,6 +184,29 @@ class Helpers
         return false;
     }
 
+    /**
+     * Check if the body of a PR lists all of the packages at these versions.
+     *
+     * Not all providers give us the body. Without it there is nothing to
+     * compare with, so the PR is then assumed to be complete.
+     *
+     * @param array<string, mixed> $pr
+     * @param array<string, string> $versions
+     *   Versions, keyed by package name.
+     */
+    public static function prListsPackageVersions(array $pr, array $versions) : bool
+    {
+        if (empty($pr['body'])) {
+            return true;
+        }
+        foreach ($versions as $name => $version) {
+            if (!preg_match(sprintf('/^- %s: %s(\s|$)/m', preg_quote($name, '/'), preg_quote($version, '/')), $pr['body'])) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public static function handleAutoMerge(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false) : void
     {
         if ($config->shouldAutoMerge($security_update)) {

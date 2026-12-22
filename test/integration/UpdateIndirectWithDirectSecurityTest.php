@@ -202,6 +202,74 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
         $this->assertNoNewPrForRecaptcha();
     }
 
+    public function testLimitAppliesWhenChildWithAlertIsNotUpdated() : void
+    {
+        $this->setAlerts([
+            'doctrine/annotations' => true,
+        ]);
+        $this->setUpReachedConcurrentLimit(true);
+        $this->addCaptchaUpdate();
+        $this->packagesNotUpdated = ['doctrine/annotations'];
+        $this->cosy->run();
+        $this->assertOutputContainsMessage('Skipping drupal/recaptcha because the number of max concurrent PRs (1) seems to have been reached', $this->cosy);
+        self::assertCount(0, $this->prParamsArray);
+        self::assertContains(['git', 'checkout', 'master'], $this->executedCommands);
+    }
+
+    public function testExistingPrListingTheFixIsSkipped() : void
+    {
+        $this->setUpExistingSecurityPrForDirect();
+        $this->existingPrs['drupalrecaptcha320330']['body'] = "- doctrine/annotations: 1.14.3 (updated from 1.13.3)\n- drupal/recaptcha: 3.3.0 (updated from 3.2.0)\n";
+        $this->cosy->run();
+        $this->assertOutputContainsMessage('Skipping drupal/recaptcha because a pull request already exists', $this->cosy);
+        $this->assertNoNewPrForRecaptcha();
+        self::assertNotContains(['git', 'push', 'origin', 'drupalrecaptcha320330', '--force'], $this->executedCommands);
+    }
+
+    /**
+     * @dataProvider getBodiesWithoutFix
+     */
+    public function testExistingPrMissingTheFixIsUpdated(string $body) : void
+    {
+        $this->setUpExistingSecurityPrForDirect();
+        // Then the existing PR was a security update also before the alert for the
+        // indirect dependency.
+        $this->setAlerts([
+            'drupal/recaptcha' => true,
+            'doctrine/annotations' => true,
+        ]);
+        $this->existingPrs['drupalrecaptcha320330']['body'] = $body;
+        $this->cosy->run();
+        self::assertContains(['git', 'push', 'origin', 'drupalrecaptcha320330', '--force'], $this->executedCommands);
+        $heads = array_column($this->prParamsArray, 'head');
+        self::assertContains('drupalrecaptcha320330', $heads);
+        // It should be the same PR, and not an additional one.
+        self::assertNotContains('drupalrecaptcha320dependencies', $heads);
+    }
+
+    /**
+     * @return array<string, string[]>
+     */
+    public static function getBodiesWithoutFix() : array
+    {
+        return [
+            'not listed' => ["- drupal/recaptcha: 3.3.0 (updated from 3.2.0)\n"],
+            'older version' => ["- doctrine/annotations: 1.14.2 (updated from 1.13.3)\n- drupal/recaptcha: 3.3.0 (updated from 3.2.0)\n"],
+        ];
+    }
+
+    protected function addCaptchaUpdate() : void
+    {
+        $update_data = json_decode($this->updateJson);
+        $update_data->installed[] = (object) [
+            'name' => 'drupal/captcha',
+            'version' => '2.0.4',
+            'latest' => '2.0.5',
+            'latest-status' => 'semver-safe-update',
+        ];
+        $this->updateJson = (string) json_encode($update_data);
+    }
+
     /**
      * Use up the limit of 1 with an up to date PR for another package.
      */

@@ -4,9 +4,13 @@ namespace eiriksm\CosyComposerTest\unit;
 
 use eiriksm\CosyComposer\GroupUpdateItem;
 use eiriksm\CosyComposer\IndividualUpdateItem;
+use eiriksm\CosyComposer\Providers\NamedPrs;
+use eiriksm\CosyComposer\UpdateItemInterface;
 use eiriksm\CosyComposer\Updater\IndividualUpdater;
 use PHPUnit\Framework\TestCase;
 use Violinist\Config\Config;
+use Violinist\ProjectData\ProjectData;
+use Wa72\SimpleLogger\ArrayLogger;
 
 class IndividualUpdaterTest extends TestCase
 {
@@ -205,5 +209,84 @@ class IndividualUpdaterTest extends TestCase
             'in require-dev' => ['phpunit/phpunit', 'require-dev', '^9.6'],
             'not in composer.json' => ['vendor/missing', '', ''],
         ];
+    }
+
+    /**
+     * Only groups and individual packages can be updated.
+     */
+    public function testUpdateItemOfUnknownType() : void
+    {
+        $item = new class implements UpdateItemInterface {
+            public function getPackageName() : string
+            {
+                return 'vendor/package';
+            }
+        };
+        $method = new \ReflectionMethod(IndividualUpdater::class, 'handleUpdateItem');
+        $method->setAccessible(true);
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('The item object is not an instance of IndividualUpdateItem');
+        $method->invoke(new IndividualUpdater(), $item, null, null, false, null, new NamedPrs(), null, null, null, false, new Config(), false);
+    }
+
+    /**
+     * IndirectWithDirectFilterer always sets children_with_update to an array,
+     * but the related package names do not rely on it.
+     *
+     * @param string[] $expected
+     *
+     * @dataProvider relatedPackageNamesProvider
+     */
+    public function testRelatedPackageNames(\stdClass $data, array $expected) : void
+    {
+        $method = new \ReflectionMethod(IndividualUpdater::class, 'getRelatedPackageNames');
+        $method->setAccessible(true);
+        self::assertSame($expected, $method->invoke(new IndividualUpdater(), new IndividualUpdateItem($data)));
+    }
+
+    /**
+     * @return array<string, array{\stdClass, string[]}>
+     */
+    public static function relatedPackageNamesProvider() : array
+    {
+        return [
+            'children_with_update that is not an array' => [
+                (object) [
+                    'name' => 'vendor/direct',
+                    'children_with_update' => 'vendor/indirect',
+                ],
+                [],
+            ],
+            'only child_with_update' => [
+                (object) [
+                    'name' => 'vendor/direct',
+                    'child_with_update' => 'vendor/indirect',
+                ],
+                ['vendor/indirect'],
+            ],
+        ];
+    }
+
+    public function testLabelsWithoutAgencyOrEnterpriseRole() : void
+    {
+        $config = Config::createFromComposerData((object) [
+            'extra' => (object) [
+                'violinist' => (object) [
+                    'labels' => ['dependencies'],
+                ],
+            ],
+        ]);
+        $logger = new ArrayLogger();
+        $updater = new IndividualUpdater();
+        $updater->setLogger($logger);
+        $updater->setProjectData(new ProjectData());
+        $method = new \ReflectionMethod(IndividualUpdater::class, 'handleLabels');
+        $method->setAccessible(true);
+        // No client is set, so this would fail if it tried to add the labels.
+        $method->invoke($updater, $config, ['number' => 123]);
+        $messages = array_map(function (array $item) : string {
+            return (string) $item['message'];
+        }, $logger->get());
+        self::assertContains('Not adding labels to the PR, since the project does not have an agency or enterprise role', $messages);
     }
 }

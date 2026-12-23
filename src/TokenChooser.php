@@ -75,6 +75,13 @@ class TokenChooser
                 return null;
             }
             $host = substr($scheme, strrpos($scheme, '@') + 1);
+        } elseif (($parsed['path'] ?? '') !== '' && $parsed['path'][0] !== '/') {
+            // The parser accepts things after the host that are not a path,
+            // for example https://github.com:.evil.example/user/repo, which has
+            // the host "github.com" and the path ".evil.example/user/repo". The
+            // clone URL is built by joining the two, so the token would end up
+            // being sent to github.com.evil.example.
+            return null;
         }
         $host = self::normalizeHost($host);
         return $host === '' ? null : $host;

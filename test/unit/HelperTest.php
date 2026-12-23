@@ -226,6 +226,12 @@ class HelperTest extends TestCase
         ];
 
         return [
+            'cleared body returns true' => [
+                'my-branch',
+                ['title' => $base_pr['title'], 'body' => $base_pr['body']],
+                NamedPrs::createFromArray([['body' => null] + $base_pr]),
+                true,
+            ],
             'empty branch name returns false' => [
                 '',
                 ['title' => 'Update', 'body' => 'body'],

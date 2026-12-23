@@ -10,6 +10,7 @@ use eiriksm\CosyComposerTest\GetCosyTrait;
 use eiriksm\CosyComposerTest\GetExecuterTrait;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\Console\Input\InputDefinition;
+use Violinist\Slug\Slug;
 
 abstract class Base extends TestCase
 {
@@ -89,6 +90,16 @@ abstract class Base extends TestCase
     protected function getDefaultSha()
     {
         return $this->defaultSha;
+    }
+
+    /**
+     * Override this to have branches point at different commits.
+     *
+     * @return mixed
+     */
+    protected function getDefaultShaForBranch(string $branch)
+    {
+        return $this->getDefaultSha();
     }
 
     protected function assertOutputContainsMessage($message, $c) : void
@@ -175,8 +186,8 @@ abstract class Base extends TestCase
                 return $this->getBranchesFlattened();
             });
         $mock_provider->method('getDefaultBase')
-            ->willReturnCallback(function () {
-                return $this->getDefaultSha();
+            ->willReturnCallback(function (Slug $slug, $branch) {
+                return $this->getDefaultShaForBranch((string) $branch);
             });
         $mock_provider->method('getPrsNamed')
             ->willReturnCallback(function () {

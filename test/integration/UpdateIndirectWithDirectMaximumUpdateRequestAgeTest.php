@@ -10,9 +10,9 @@ use Violinist\SymfonyCloudSecurityChecker\SecurityChecker;
 /**
  * Freezing with allow_update_indirect_with_direct.
  *
- * The project requires drupal/recaptcha, and doctrine/annotations is an
- * indirect dependency of it. drupal/recaptcha has had an open update request
- * for longer than maximum_update_request_age.
+ * The project requires drupal/recaptcha, and doctrine/annotations and
+ * drupal/captcha are indirect dependencies of it. drupal/recaptcha has had an
+ * open update request for longer than maximum_update_request_age.
  */
 class UpdateIndirectWithDirectMaximumUpdateRequestAgeTest extends ComposerUpdateIntegrationBase
 {
@@ -50,6 +50,45 @@ class UpdateIndirectWithDirectMaximumUpdateRequestAgeTest extends ComposerUpdate
     }
 
     /**
+     * Only its indirect dependency with a security alert is outdated.
+     */
+    public function testSecurityUpdateOnlyThroughIndirectDependencyIsNotFrozen() : void
+    {
+        $this->setAlerts(['doctrine/annotations' => true]);
+        $this->setOnlyIndirectDependenciesOutdated();
+        $this->cosy->run();
+
+        $this->assertOutputContainsMessage(self::SECURITY_MESSAGE, $this->cosy);
+        self::assertFalse($this->findMessage(self::FROZEN_MESSAGE, $this->cosy));
+        $this->assertOutputContainsMessage(self::UPDATE_MESSAGE, $this->cosy);
+    }
+
+    /**
+     * Its outdated indirect dependencies do not bring it back.
+     */
+    public function testFrozenPackageIsNotUpdatedForItsIndirectDependencies() : void
+    {
+        $this->setAlerts([]);
+        $this->cosy->run();
+
+        $this->assertOutputContainsMessage(self::FROZEN_MESSAGE, $this->cosy);
+        self::assertFalse($this->findMessage(self::UPDATE_MESSAGE, $this->cosy));
+    }
+
+    /**
+     * Only its indirect dependencies are outdated, not drupal/recaptcha itself.
+     */
+    public function testPackageOutdatedOnlyThroughIndirectDependenciesIsFrozen() : void
+    {
+        $this->setAlerts([]);
+        $this->setOnlyIndirectDependenciesOutdated();
+        $this->cosy->run();
+
+        $this->assertOutputContainsMessage(self::FROZEN_MESSAGE, $this->cosy);
+        self::assertFalse($this->findMessage(self::UPDATE_MESSAGE, $this->cosy));
+    }
+
+    /**
      * @param array<string, bool> $alerts
      */
     private function setAlerts(array $alerts) : void
@@ -58,6 +97,11 @@ class UpdateIndirectWithDirectMaximumUpdateRequestAgeTest extends ComposerUpdate
         $checker->method('checkDirectory')
             ->willReturn($alerts);
         $this->cosy->getCheckerFactory()->setChecker($checker);
+    }
+
+    private function setOnlyIndirectDependenciesOutdated() : void
+    {
+        $this->updateJson = '{"installed": [{"name": "doctrine/annotations", "version": "1.13.3", "latest": "1.14.3", "latest-status": "semver-safe-update"}, {"name": "drupal/captcha", "version": "2.0.4", "latest": "2.0.5", "latest-status": "semver-safe-update"}]}';
     }
 
     protected function getPrsNamed() : NamedPrs

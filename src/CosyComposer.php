@@ -1050,9 +1050,12 @@ class CosyComposer
         $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch, $config);
         $is_allowed_out_of_date_pr = [];
         $has_up_to_date_security_pr = [];
+        // Whether each package that is checked is frozen, keyed by its name.
+        $is_frozen = [];
         $one_pr_per_dependency = $config->shouldUseOnePullRequestPerPackage();
         foreach ($data as $delta => $item) {
-            if ($this->isFrozenByUpdateRequestAge($item, $config, $prs_named, $security_alerts, $composer_json_data, $direct_with_child_alerts)) {
+            $is_frozen[$item->name] = $this->isFrozenByUpdateRequestAge($item, $config, $prs_named, $security_alerts, $composer_json_data, $direct_with_child_alerts);
+            if ($is_frozen[$item->name]) {
                 unset($data[$delta]);
                 continue;
             }
@@ -1149,8 +1152,17 @@ class CosyComposer
             $filterer = IndirectWithDirectFilterer::create($composer_lock_after_installing, $composer_json_data);
             // The indirect dependencies are still in the list, and would bring back
             // the direct ones we just skipped. The existing PR already covers those.
-            $data = array_filter($filterer->filter($data), function ($item) use ($has_up_to_date_security_pr) {
-                return !isset($has_up_to_date_security_pr[$item->name]);
+            // The same goes for frozen packages. A direct dependency that is only
+            // outdated through its indirect dependencies is new in the list, so it
+            // is checked for freezing here.
+            $data = array_filter($filterer->filter($data), function ($item) use ($has_up_to_date_security_pr, &$is_frozen, $config, $prs_named, $security_alerts, $composer_json_data, $direct_with_child_alerts) {
+                if (isset($has_up_to_date_security_pr[$item->name])) {
+                    return false;
+                }
+                if (!isset($is_frozen[$item->name])) {
+                    $is_frozen[$item->name] = $this->isFrozenByUpdateRequestAge($item, $config, $prs_named, $security_alerts, $composer_json_data, $direct_with_child_alerts);
+                }
+                return !$is_frozen[$item->name];
             });
         }
         if (!count($data)) {

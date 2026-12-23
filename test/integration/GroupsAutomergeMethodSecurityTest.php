@@ -78,11 +78,8 @@ JSON;
         self::assertArrayHasKey($symfonyHead, $this->autoMergeMethodsByHead, 'Symfony console should have automerge method set');
         self::assertEquals('merge', $this->autoMergeMethodsByHead[$symfonyHead], 'Symfony console should use project default merge method for security updates');
 
-        // If the PSR group also got automerge enabled, verify it uses the group-specific method
-        if (isset($this->autoMergeMethodsByHead['psrpackages'])) {
-            self::assertEquals('rebase', $this->autoMergeMethodsByHead['psrpackages'], 'PSR packages should use rebase method from group rule for security updates');
-            self::assertNotEquals($this->autoMergeMethodsByHead['psrpackages'], $this->autoMergeMethodsByHead[$symfonyHead], 'Different packages should use different merge methods');
-        }
+        self::assertArrayHasKey('psrpackages', $this->autoMergeMethodsByHead, 'PSR group should have automerge method set');
+        self::assertEquals('rebase', $this->autoMergeMethodsByHead['psrpackages'], 'PSR packages should use rebase method from group rule for security updates');
     }
 
     protected function handleExecutorReturnCallback(array $cmd, &$return) : void

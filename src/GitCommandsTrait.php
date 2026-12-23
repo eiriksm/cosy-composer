@@ -124,7 +124,14 @@ trait GitCommandsTrait
         $this->commitFiles($msg, !empty($update_list) ? $update_list : null, 'group');
     }
 
-    protected function pushCode($branch_name, $default_base, $lock_file_contents, string $default_branch) : void
+    /**
+     * @param bool $push_to_up_to_date_pr
+     *   Push even if there is an open PR for the branch based on the latest
+     *   commit. Needed when the content of that PR has to change.
+     * @param string|null $target_branch
+     *   The branch the PR should be merged into, if not the default branch.
+     */
+    protected function pushCode($branch_name, $default_base, $lock_file_contents, string $default_branch, bool $push_to_up_to_date_pr = false, ?string $target_branch = null) : void
     {
         if ($this->isPrivate) {
             $origin = 'origin';
@@ -138,8 +145,8 @@ trait GitCommandsTrait
             // with the branch name we are about to push.
             $all_prs = $this->getPrClient()->getPrsNamed($this->getSlug());
             $all_of_them = $all_prs->getAllPrsNamed();
-            if (!empty($all_of_them[$branch_name]["base"]["sha"])) {
-                if ($all_of_them[$branch_name]["base"]["sha"] === $main_sha) {
+            if (!$push_to_up_to_date_pr && !empty($all_of_them[$branch_name]["base"]["sha"])) {
+                if ($all_of_them[$branch_name]["base"]["sha"] === $main_sha || $all_of_them[$branch_name]["base"]["sha"] === $this->getTargetBase($target_branch ?? $default_branch, $default_branch, $main_sha)) {
                     $this->log('A pull request already exists for branch ' . $branch_name . ' and it is up to date. Not pushing any code.');
                     return;
                 }
@@ -157,6 +164,21 @@ trait GitCommandsTrait
             $msg = $this->commitMessage;
             $this_client->commitNewFiles($this->tmpDir, $default_base, $branch_name, $msg, $lock_file_contents);
         }
+    }
+
+    /**
+     * Get the commit a PR against the target branch would have as its base.
+     *
+     * @param mixed $default_base
+     *
+     * @return mixed
+     */
+    protected function getTargetBase(string $target_branch, string $default_branch, $default_base)
+    {
+        if ($target_branch === $default_branch) {
+            return $default_base;
+        }
+        return $this->getPrClient()->getDefaultBase($this->getSlug(), $target_branch);
     }
 
     protected function createPullrequest($pr_params)

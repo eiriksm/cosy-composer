@@ -94,7 +94,7 @@ class PrParamsCreator
         $update->setSecurityUpdate($security_update);
         if ($item->version === $post_update_data->version) {
             // I guess we are updating the dependencies? We are surely not updating from one version to the same.
-            return sprintf('Update dependencies of %s', $item->name);
+            return sprintf('%sUpdate dependencies of %s', $security_update ? '[SECURITY] ' : '', $item->name);
         }
         return trim($this->messageFactory->getPullRequestTitle($update));
     }

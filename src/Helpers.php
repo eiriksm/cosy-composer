@@ -179,12 +179,41 @@ class Helpers
         if (!empty($prs_named[$branch_name]['title']) && $prs_named[$branch_name]['title'] != $pr_params['title']) {
             return true;
         }
-        if (!empty($prs_named[$branch_name]['body']) && !empty($pr_params['body'])) {
-            if (trim($prs_named[$branch_name]['body']) != trim($pr_params['body'])) {
+        if (array_key_exists('body', $prs_named[$branch_name] ?? []) && !empty($pr_params['body'])) {
+            if (trim((string) $prs_named[$branch_name]['body']) != trim($pr_params['body'])) {
                 return true;
             }
         }
         return false;
+    }
+
+    /**
+     * Check if the body of a PR lists all of the packages at these versions.
+     *
+     * If the PR data has no body at all, there is nothing to compare with, so
+     * the PR is then assumed to be complete. A body that is empty, on the other
+     * hand, does not list anything.
+     *
+     * @param array<string, mixed> $pr
+     * @param array<string, string> $versions
+     *   Versions, keyed by package name.
+     */
+    public static function prListsPackageVersions(array $pr, array $versions) : bool
+    {
+        if (!array_key_exists('body', $pr)) {
+            return true;
+        }
+        foreach ($versions as $name => $version) {
+            $quoted_name = preg_quote($name, '/');
+            $quoted_version = preg_quote($version, '/');
+            // Either the list used for a single package, or the summary table
+            // used for groups.
+            $pattern = sprintf('/^(- %1$s: %2$s(\s|$)|\| %1$s \| `[^`]*` \| `%2$s` \|)/m', $quoted_name, $quoted_version);
+            if (!preg_match($pattern, (string) $pr['body'])) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static function handleAutoMerge(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false) : void

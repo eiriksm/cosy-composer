@@ -83,6 +83,15 @@ class TokenChooser
                 return null;
             }
             $host = substr($scheme, strrpos($scheme, '@') + 1);
+        } elseif (strpos($parsed['path'] ?? '', '/') !== 0) {
+            // The parser accepts things after the host that are not a path,
+            // for example https://github.com:.evil.example/user/repo, which has
+            // the host "github.com" and the path ".evil.example/user/repo". The
+            // clone URL is built by joining the two, so the token would end up
+            // being sent to github.com.evil.example. An empty path is no better:
+            // for https://bitbucket.org the builder appends ".git" directly to
+            // the host, so the token would be sent to bitbucket.org.git.
+            return null;
         }
         $host = self::normalizeHost($host);
         return $host === '' ? null : $host;

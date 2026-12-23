@@ -178,6 +178,15 @@ Some other text here.';
         self::assertStringNotContainsString('Changelog', $body);
     }
 
+    public function testCreateTitleForDependenciesUpdate() : void
+    {
+        $pr_params_creator = new PrParamsCreator(new ViolinistMessages());
+        $item = (object) ['name' => 'vendor/package', 'version' => '1.0.0'];
+        $post_update_data = (object) ['version' => '1.0.0'];
+        self::assertEquals('Update dependencies of vendor/package', $pr_params_creator->createTitle($item, $post_update_data));
+        self::assertEquals('[SECURITY] Update dependencies of vendor/package', $pr_params_creator->createTitle($item, $post_update_data, true));
+    }
+
     public function testCreateBodyWithChangedFilesAndReleaseNotes() : void
     {
         $pr_params_creator = new PrParamsCreator(new ViolinistMessages());

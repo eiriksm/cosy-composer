@@ -29,7 +29,7 @@ class TokenChooserTest extends TestCase
     }
 
     /**
-     * URLs where something other than a path follows the host get no token.
+     * URLs where the host is not followed by a path get no token.
      *
      * The clone URL builder joins the host and the path, so for these URLs the
      * token would be sent to another host than the one that was checked.
@@ -55,6 +55,14 @@ class TokenChooserTest extends TestCase
         foreach (['github.com', 'gitlab.com', 'bitbucket.org', 'gitlab.company.com'] as $host) {
             foreach ([':.evil.example', ':443.evil.example', ':@evil.example:x', '^.evil.example', '^@evil.example', '\\.evil.example', '\\@evil.example', '::.evil.example'] as $suffix) {
                 $url = "https://$host$suffix/a/b.git";
+                $cases[$url] = ["https://$host/user/repo", $url];
+            }
+        }
+        // Without a path there is no repository to clone, and for bitbucket.org
+        // the clone URL would get ".git" appended directly to the host.
+        foreach (['github.com', 'gitlab.com', 'bitbucket.org', 'gitlab.company.com'] as $host) {
+            foreach (['', ':443', '#x', '?x'] as $suffix) {
+                $url = "https://$host$suffix";
                 $cases[$url] = ["https://$host/user/repo", $url];
             }
         }

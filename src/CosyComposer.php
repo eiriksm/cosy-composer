@@ -1059,17 +1059,33 @@ class CosyComposer
                 $this->log(sprintf('Current commit timestamp for %s is %s', $default_branch, $default_base_timestamp));
             }
         }
+        // Direct dependencies that would be updated because of an indirect
+        // dependency with a security alert.
+        $direct_with_child_alerts = [];
+        // The latest versions of the indirect dependencies with alerts, keyed by
+        // the direct dependency they would be updated with.
+        $child_alert_versions = [];
         if ($config->shouldUpdateIndirectWithDirect()) {
             $filterer = IndirectWithDirectFilterer::create($composer_lock_after_installing, $composer_json_data);
             $filtered_data = $filterer->filter($data);
+            $latest_versions = array_column($data, 'latest', 'name');
             foreach ($filtered_data as $item) {
                 $all_outdated_package_names[] = $item->name;
+                foreach ($item->children_with_update as $child) {
+                    if (isset($security_alerts[$child])) {
+                        $direct_with_child_alerts[$item->name] = true;
+                        if ($child !== $item->name && isset($latest_versions[$child])) {
+                            $child_alert_versions[$item->name][$child] = $latest_versions[$child];
+                        }
+                    }
+                }
             }
             $all_outdated_package_names = array_unique($all_outdated_package_names);
         }
         // Now we are closing the ones that are no longer relevant.
         $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch, $config, $branch_slug);
         $is_allowed_out_of_date_pr = [];
+        $has_up_to_date_security_pr = [];
         $one_pr_per_dependency = $config->shouldUseOnePullRequestPerPackage();
         foreach ($data as $delta => $item) {
             $branch_name = Helpers::createBranchName($item, $one_pr_per_dependency, $config);
@@ -1089,7 +1105,7 @@ class CosyComposer
                             $existing_pr_package_name_in_composer_json = Helpers::getComposerJsonName($composer_json_data, $item->name, $this->composerJsonDir);
                         } catch (\Exception $e) {
                         }
-                        $existing_pr_is_security_update = isset($security_alerts[$existing_pr_package_name_in_composer_json]);
+                        $existing_pr_is_security_update = isset($security_alerts[$existing_pr_package_name_in_composer_json]) || isset($direct_with_child_alerts[$item->name]);
                         $security_bypasses_limit = $existing_pr_is_security_update && $config->shouldAllowSecurityUpdatesOnConcurrentLimit();
                         $counts_towards_concurrent_limit = !$security_bypasses_limit
                             && !$config->shouldBypassConcurrentLimitForPackage($existing_pr_package_name_in_composer_json);
@@ -1123,7 +1139,7 @@ class CosyComposer
                             // Taking a risk :o.
                             $package_name_in_composer_json = $item->name;
                         }
-                        if (isset($security_alerts[$package_name_in_composer_json])) {
+                        if (isset($security_alerts[$package_name_in_composer_json]) || isset($direct_with_child_alerts[$item->name])) {
                             $security_update = true;
                         }
                         // If the title does not match, it means either has there arrived a security issue for the
@@ -1135,6 +1151,13 @@ class CosyComposer
                             $this->log(sprintf('Updating the PR of %s since the computed title does not match the title.', $item->name), Message::MESSAGE);
                             continue;
                         }
+                        // The PR can be older than the alert, or the fix, for an indirect dependency. If so we
+                        // keep the item, so the same PR gets updated.
+                        if (!Helpers::prListsPackageVersions($prs_named_array[$branch_name], $child_alert_versions[$item->name] ?? [])) {
+                            $this->log(sprintf('Checking the update of %s again, since the existing pull request does not list the latest version of all indirect dependencies with security alerts', $item->name), Message::MESSAGE);
+                            $is_allowed_out_of_date_pr[] = $item->name;
+                            continue;
+                        }
                         $context = [
                             'package' => $item->name,
                         ];
@@ -1142,6 +1165,9 @@ class CosyComposer
                             $context['url'] = $prs_named_array[$branch_name]['html_url'];
                         }
                         $this->log(sprintf('Skipping %s because a pull request already exists', $item->name), Message::PR_EXISTS, $context);
+                        if (isset($direct_with_child_alerts[$item->name])) {
+                            $has_up_to_date_security_pr[$item->name] = true;
+                        }
                         $this->closeOutdatedPrsForPackage($item->name, $item->version, $config, $prs_named_array[$branch_name]['number'], $prs_named, $default_branch, $branch_slug, $branch_name);
                         unset($data[$delta]);
                     } else {
@@ -1153,7 +1179,11 @@ class CosyComposer
         if ($config->shouldUpdateIndirectWithDirect()) {
             $this->log('Config suggested we should update indirect with direct. Altering the update data based on this');
             $filterer = IndirectWithDirectFilterer::create($composer_lock_after_installing, $composer_json_data);
-            $data = $filterer->filter($data);
+            // The indirect dependencies are still in the list, and would bring back
+            // the direct ones we just skipped. The existing PR already covers those.
+            $data = array_filter($filterer->filter($data), function ($item) use ($has_up_to_date_security_pr) {
+                return !isset($has_up_to_date_security_pr[$item->name]);
+            });
         }
         if (!count($data)) {
             $this->log('No updates that have not already been pushed.');

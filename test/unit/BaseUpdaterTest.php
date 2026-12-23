@@ -25,15 +25,15 @@ class BaseUpdaterTest extends TestCase
     {
         $updater = $this->getUpdaterWithTags(['1.0.1']);
         $this->expectException(\Exception::class);
-        $this->expectExceptionMessage('No source URL to attempt to parse in post update data source');
-        $updater->getReleaseLinks([], 'vendor/package', $this->createPackageData(''), $this->createPackageData(''));
+        $this->expectExceptionMessage('Unknown source or non-git source found for vendor/package. Aborting.');
+        $updater->getReleaseLinks($this->createLockData('vendor/package', ''), 'vendor/package', $this->createPackageData(''), $this->createPackageData(''));
     }
 
     public function testReleaseLinksForOldDrupalGitHost() : void
     {
         $url = 'https://git.drupal.org/project/token.git';
         $updater = $this->getUpdaterWithTags(['8.x-1.1']);
-        $links = $updater->getReleaseLinks([], 'drupal/token', $this->createPackageData($url), $this->createPackageData($url));
+        $links = $updater->getReleaseLinks($this->createLockData('drupal/token', $url), 'drupal/token', $this->createPackageData($url), $this->createPackageData($url));
         self::assertEquals([
             '- [Release notes for tag 8.x-1.1](https://www.drupal.org/project/token/releases/8.x-1.1)',
         ], $links);
@@ -47,7 +47,7 @@ class BaseUpdaterTest extends TestCase
         $updater = $this->getUpdaterWithTags(['1.0.1']);
         $this->expectException(\Exception::class);
         $this->expectExceptionMessage($expected_message);
-        $updater->getReleaseLinks([], 'vendor/package', $this->createPackageData($url), $this->createPackageData($url));
+        $updater->getReleaseLinks($this->createLockData('vendor/package', $url), 'vendor/package', $this->createPackageData($url), $this->createPackageData($url));
     }
 
     /**
@@ -77,6 +77,26 @@ class BaseUpdaterTest extends TestCase
         $updater->method('getFetcherForUrl')
             ->willReturn($fetcher);
         return $updater;
+    }
+
+    /**
+     * The lock file with one package, which is where the release links are
+     * built from.
+     */
+    private function createLockData(string $package_name, string $url) : \stdClass
+    {
+        return (object) [
+            'packages' => [
+                (object) [
+                    'name' => $package_name,
+                    'source' => (object) [
+                        'type' => 'git',
+                        'url' => $url,
+                        'reference' => 'abc123',
+                    ],
+                ],
+            ],
+        ];
     }
 
     /**

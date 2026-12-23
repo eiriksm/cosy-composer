@@ -95,10 +95,8 @@ abstract class Base extends TestCase
 
     /**
      * Override this to have branches point at different commits.
-     *
-     * @return mixed
      */
-    protected function getDefaultShaForBranch(string $branch)
+    protected function getDefaultShaForBranch(string $branch) : ?string
     {
         return $this->getDefaultSha();
     }

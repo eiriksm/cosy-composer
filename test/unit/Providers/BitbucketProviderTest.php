@@ -35,6 +35,13 @@ class BitbucketProviderTest extends ProvidersTestBase
      */
     private $mergeBaseResult = [];
 
+    /**
+     * The description of the pull requests, or null to leave it out.
+     *
+     * @var string|null
+     */
+    private $prDescription = null;
+
     /** @var list<string|null> */
     protected $authenticateArguments = [
         Client::AUTH_HTTP_PASSWORD, 'testUser', 'testPassword',
@@ -69,6 +76,24 @@ class BitbucketProviderTest extends ProvidersTestBase
         $prs = $this->getPrsNamedFromFixture();
         foreach ($prs->getAllPrsNamed() as $pr) {
             $this->assertSame(substr($merge_base, 0, 12), $pr['base']['sha']);
+        }
+    }
+
+    /**
+     * The body is needed to know if an open PR contains a security fix.
+     */
+    public function testPrsNamedIncludesDescriptionAsBody() : void
+    {
+        $this->prDescription = '- vendor/package: 1.0.1 (updated from 1.0.0)';
+        foreach ($this->getPrsNamedFromFixture()->getAllPrsNamed() as $pr) {
+            $this->assertSame($this->prDescription, $pr['body']);
+        }
+    }
+
+    public function testPrsNamedWithoutDescriptionHasEmptyBody() : void
+    {
+        foreach ($this->getPrsNamedFromFixture()->getAllPrsNamed() as $pr) {
+            $this->assertSame('', $pr['body']);
         }
     }
 
@@ -1003,6 +1028,9 @@ class BitbucketProviderTest extends ProvidersTestBase
         $values = array_map(function (array $pr) : array {
             $pr['state'] = Bitbucket::MERGE_REQUEST_STATE_OPEN;
             $pr['id'] = $pr['iid'];
+            if ($this->prDescription !== null) {
+                $pr['description'] = $this->prDescription;
+            }
             $pr['destination'] = [
                 'commit' => [
                     'hash' => self::DESTINATION_HASH,

@@ -1057,9 +1057,14 @@ class CosyComposer
                 // Is there a PR for this?
                 $prs_named_array = $prs_named->getAllPrsNamed();
                 if (array_key_exists($branch_name, $prs_named_array)) {
-                    $existing_pr_package_name_in_composer_json = Helpers::getComposerJsonNameOrFallback($composer_json_data, $item->name, $this->composerJsonDir);
-                    $existing_pr_is_security_update = isset($security_alerts[$existing_pr_package_name_in_composer_json]) || isset($direct_with_child_alerts[$item->name]);
-                    if (Helpers::countsTowardsConcurrentLimit($config, [$existing_pr_package_name_in_composer_json], $existing_pr_is_security_update)) {
+                    $counts_towards_concurrent_limit = true;
+                    if ($config->getNumberOfAllowedPrs()) {
+                        $existing_pr_package_name_in_composer_json = Helpers::getComposerJsonNameOrFallback($composer_json_data, $item->name, $this->composerJsonDir);
+                        $existing_pr_is_security_update = isset($security_alerts[$existing_pr_package_name_in_composer_json]) || isset($direct_with_child_alerts[$item->name]);
+                        $security_bypasses_limit = Helpers::securityUpdateBypassesConcurrentLimit($config, $existing_pr_is_security_update);
+                        $counts_towards_concurrent_limit = Helpers::countsTowardsConcurrentLimit($config, [$existing_pr_package_name_in_composer_json], $security_bypasses_limit);
+                    }
+                    if ($counts_towards_concurrent_limit) {
                         $this->countPR($item->name);
                     }
                     if (!$default_base && !$one_pr_per_dependency) {

@@ -178,6 +178,17 @@ class Helpers
     }
 
     /**
+     * Whether a security update may be created past a reached concurrent limit.
+     *
+     * For a group, pass the config of its rule, since the rule can set
+     * allow_security_updates_on_concurrent_limit.
+     */
+    public static function securityUpdateBypassesConcurrentLimit(Config $config, bool $security_update) : bool
+    {
+        return $security_update && $config->shouldAllowSecurityUpdatesOnConcurrentLimit();
+    }
+
+    /**
      * Security updates allowed through a reached limit, and packages configured
      * to bypass the limit, should never eat into the shared concurrent limit
      * budget themselves. Otherwise they could still end up blocking a package
@@ -185,13 +196,16 @@ class Helpers
      * exemption.
      *
      * @param string[] $package_names
+     * @param bool $security_bypasses_limit
+     *   The result of securityUpdateBypassesConcurrentLimit(). Pass false to
+     *   ask whether the update counts as a regular update.
      */
-    public static function countsTowardsConcurrentLimit(Config $config, array $package_names, bool $security_update) : bool
+    public static function countsTowardsConcurrentLimit(Config $config, array $package_names, bool $security_bypasses_limit) : bool
     {
         if (!$config->getNumberOfAllowedPrs()) {
             return true;
         }
-        if ($security_update && $config->shouldAllowSecurityUpdatesOnConcurrentLimit()) {
+        if ($security_bypasses_limit) {
             return false;
         }
         return self::getConcurrentLimitBypassPackage($config, $package_names) === null;

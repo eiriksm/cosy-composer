@@ -1052,7 +1052,7 @@ class CosyComposer
         $has_up_to_date_security_pr = [];
         $one_pr_per_dependency = $config->shouldUseOnePullRequestPerPackage();
         foreach ($data as $delta => $item) {
-            if ($this->isFrozenByUpdateRequestAge($item, $config, $prs_named, $security_alerts, $composer_json_data)) {
+            if ($this->isFrozenByUpdateRequestAge($item, $config, $prs_named, $security_alerts, $composer_json_data, $direct_with_child_alerts)) {
                 unset($data[$delta]);
                 continue;
             }
@@ -1275,12 +1275,17 @@ class CosyComposer
      * package that has had an open update request for longer than that is
      * frozen: the update request no longer counts toward the limit and is not
      * updated, and the package gets no new update request for newer versions,
-     * until someone closes or merges it. Security updates are never frozen.
+     * until someone closes or merges it. Security updates are never frozen,
+     * also when the security alert is for an indirect dependency that is
+     * updated with the package.
      *
      * @param array<mixed> $security_alerts
      * @param mixed $composer_json_data
+     * @param array<string, bool> $direct_with_child_alerts
+     *   Direct dependencies that would be updated because of an indirect
+     *   dependency with a security alert.
      */
-    private function isFrozenByUpdateRequestAge(\stdClass $item, Config $config, NamedPrs $prs_named, array $security_alerts, $composer_json_data) : bool
+    private function isFrozenByUpdateRequestAge(\stdClass $item, Config $config, NamedPrs $prs_named, array $security_alerts, $composer_json_data, array $direct_with_child_alerts) : bool
     {
         if (!$config->getNumberOfAllowedPrs()) {
             return false;
@@ -1298,7 +1303,7 @@ class CosyComposer
         if (!$open_since || !UpdateRequestAge::isOlderThan($open_since, $maximum_age, new \DateTimeImmutable())) {
             return false;
         }
-        if (isset($security_alerts[$package_name_in_composer_json]) || isset($security_alerts[$item->name])) {
+        if (isset($security_alerts[$package_name_in_composer_json]) || isset($security_alerts[$item->name]) || isset($direct_with_child_alerts[$item->name])) {
             $this->log(sprintf('Not freezing %s, even though it has had an open update request since %s, longer than maximum_update_request_age (%s), because it is a security update', $item->name, $open_since->format('Y-m-d'), $maximum_age));
             return false;
         }

@@ -1334,6 +1334,7 @@ class CosyComposer
                     'package' => 'all',
                 ]);
                 $this->handleAutomerge($config, $pullRequest, $security_update);
+                $this->handleLabels($config, $pullRequest, $security_update);
             }
         } catch (ValidationFailedException $e) {
             // @todo: Do some better checking. Could be several things, this.

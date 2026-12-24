@@ -139,7 +139,10 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         $provider->{$method}($user, $password);
     }
 
-    protected function getPrData()
+    /**
+     * @return array<int, mixed>
+     */
+    protected function getPrData() : array
     {
         return [
             'testUser',
@@ -150,16 +153,25 @@ abstract class ProvidersTestBase extends TestCase implements TestProviderInterfa
         ];
     }
 
+    /**
+     * @return string
+     */
     protected function getRepoClassName($context)
     {
         return Repo::class;
     }
 
+    /**
+     * @return string
+     */
     protected function getPrClassName()
     {
         return PullRequest::class;
     }
 
+    /**
+     * @return string
+     */
     protected function getPrApiMethod()
     {
         return 'pr';

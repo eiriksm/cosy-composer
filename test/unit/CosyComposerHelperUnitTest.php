@@ -84,12 +84,15 @@ class CosyComposerHelperUnitTest extends TestCase
         self::assertEquals($expected, Helpers::getComposerJsonName($json, $name, $tmp_dir));
     }
 
-    public static function getMyTempDir()
+    public static function getMyTempDir() : string
     {
         return sprintf('%s/%s', sys_get_temp_dir(), self::TEMP_DIR_NAME);
     }
 
-    public static function getComposerJsonVariations()
+    /**
+     * @return array<int, array{\stdClass, string, string}>
+     */
+    public static function getComposerJsonVariations() : array
     {
         $standard_json = (object) [
             'require' => (object) [

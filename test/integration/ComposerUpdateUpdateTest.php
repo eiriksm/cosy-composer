@@ -121,7 +121,7 @@ a custom message
             ->willReturn('master');
         $mock_provider->method('getBranchesFlattened')
             ->willReturn([]);
-        $default_sha = 123;
+        $default_sha = '123';
         $mock_provider->method('getDefaultBase')
             ->willReturn($default_sha);
         $mock_provider->method('getPrsNamed')

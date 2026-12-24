@@ -168,6 +168,9 @@ class PublicGithubWrapper extends Github
         return $this->getHttpClient()->sendRequest($request);
     }
 
+    /**
+     * @return mixed
+     */
     protected function handleStatusCodeAndJsonResponse(ResponseInterface $response, string $response_name)
     {
         if ($response->getStatusCode() != 200) {
@@ -184,7 +187,7 @@ class PublicGithubWrapper extends Github
         $this->httpClient = $client;
     }
 
-    protected function getHttpClient()
+    protected function getHttpClient() : HttpClient
     {
         if (!$this->httpClient) {
             $this->httpClient = HttpClientDiscovery::find();

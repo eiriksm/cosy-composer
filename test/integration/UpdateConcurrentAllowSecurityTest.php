@@ -80,7 +80,7 @@ class UpdateConcurrentAllowSecurityTest extends ComposerUpdateIntegrationBase
         ]);
     }
 
-    protected function getBranchesFlattened()
+    protected function getBranchesFlattened() : array
     {
         return [
             'psrhttpfactory102110',

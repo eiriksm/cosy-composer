@@ -316,7 +316,7 @@ class UpdateConcurrentMaximumUpdateRequestAgeTest extends ComposerUpdateIntegrat
         $this->prListings++;
         $pr = [
             'base' => [
-                'sha' => 456,
+                'sha' => '456',
             ],
             'number' => 123,
             'title' => 'Update psr/cache from 1.0.0 to 1.0.1',

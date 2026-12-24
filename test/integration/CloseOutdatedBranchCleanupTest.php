@@ -57,7 +57,7 @@ class CloseOutdatedBranchCleanupTest extends CloseOutdatedBase
                 ],
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100114',
@@ -71,7 +71,7 @@ class CloseOutdatedBranchCleanupTest extends CloseOutdatedBase
                 ],
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100112',
@@ -85,7 +85,7 @@ class CloseOutdatedBranchCleanupTest extends CloseOutdatedBase
                 ],
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100111',

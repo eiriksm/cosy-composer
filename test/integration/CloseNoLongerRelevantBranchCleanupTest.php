@@ -54,7 +54,7 @@ update_data:
             ],
             'base' => [
                 'ref' => 'master',
-                'sha' => 123,
+                'sha' => '123',
             ],
             'head' => [
                 'ref' => 'psrcache100101',

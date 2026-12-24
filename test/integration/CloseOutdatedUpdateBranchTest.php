@@ -47,7 +47,7 @@ class CloseOutdatedUpdateBranchTest extends CloseOutdatedBase
                 'title' => 'Test update',
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100114',

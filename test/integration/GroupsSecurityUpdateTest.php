@@ -40,7 +40,7 @@ class GroupsSecurityUpdateTest extends ComposerUpdateIntegrationBase
     private $prsUpdated = [];
 
     /**
-     * @var array<string, mixed>
+     * @var array<string, string>
      */
     private $branchShas = [];
 
@@ -95,7 +95,7 @@ class GroupsSecurityUpdateTest extends ComposerUpdateIntegrationBase
     public function testSecurityBranchAtDifferentCommit() : void
     {
         $this->setAlerts(['psr/log']);
-        $this->branchShas = ['security-branch' => 456];
+        $this->branchShas = ['security-branch' => '456'];
         $this->cosy->run();
         $this->assertSecurityPr();
         self::assertNotContains(['git', 'checkout', 'security-branch'], $this->executedCommands);
@@ -296,7 +296,7 @@ class GroupsSecurityUpdateTest extends ComposerUpdateIntegrationBase
         return NamedPrs::createFromArray($this->existingPrs);
     }
 
-    protected function getDefaultShaForBranch(string $branch)
+    protected function getDefaultShaForBranch(string $branch) : ?string
     {
         return $this->branchShas[$branch] ?? parent::getDefaultShaForBranch($branch);
     }

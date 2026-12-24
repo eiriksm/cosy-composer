@@ -44,7 +44,7 @@ class TokenChooser
      * from a lock file, so for any other host this returns null, and the
      * caller must then not use a token at all.
      */
-    public function getChosenToken(string $repository_url)
+    public function getChosenToken(string $repository_url) : ?string
     {
         $repository_host = self::getHostFromUrl($repository_url);
         if ($repository_host === null) {

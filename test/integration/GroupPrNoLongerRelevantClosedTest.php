@@ -46,7 +46,7 @@ update_data:
             'title' => 'Update group my-group',
             'base' => [
                 'ref' => 'master',
-                'sha' => 123,
+                'sha' => '123',
             ],
             'head' => [
                 'ref' => 'violinist-group-my-group',

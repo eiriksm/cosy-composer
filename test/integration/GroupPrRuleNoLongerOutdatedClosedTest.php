@@ -49,7 +49,7 @@ update_data:
             'title' => 'Update group `PSR cache`',
             'base' => [
                 'ref' => 'master',
-                'sha' => 123,
+                'sha' => '123',
             ],
             'head' => [
                 'ref' => 'psr-cache',

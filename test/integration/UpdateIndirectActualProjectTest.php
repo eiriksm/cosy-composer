@@ -10,7 +10,7 @@ class UpdateIndirectActualProjectTest extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composer.actual_project';
     protected $usesDirect = false;
 
-    protected function createUpdateJsonFromData($package, $version, $new_version)
+    protected function createUpdateJsonFromData($package, $version, $new_version) : string
     {
         return '{
     "installed": [

@@ -113,7 +113,7 @@ class ClosePrsErrorsTest extends ComposerUpdateIntegrationBase
     private function createPr(int $number, string $branch, ?string $base_ref = null, string $title = 'Test update') : array
     {
         $base = [
-            'sha' => 123,
+            'sha' => '123',
         ];
         if ($base_ref) {
             $base['ref'] = $base_ref;

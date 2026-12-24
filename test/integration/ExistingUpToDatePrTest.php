@@ -50,7 +50,7 @@ class ExistingUpToDatePrTest extends ComposerUpdateIntegrationBase
                 'base' => [
                     'ref' => 'master',
                     // The same as the default base, so the PR is up to date.
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100114',

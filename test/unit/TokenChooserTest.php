@@ -103,7 +103,10 @@ class TokenChooserTest extends TestCase
         ];
     }
 
-    public static function tokenChooserProvider()
+    /**
+     * @return array<int, array{string, ?string, string, array<string, string>, ?string}>
+     */
+    public static function tokenChooserProvider() : array
     {
         return [
             [

@@ -1211,7 +1211,7 @@ class CosyComposer
         $this->cleanUp($config);
     }
 
-    protected function getPrParamsCreator()
+    protected function getPrParamsCreator() : PrParamsCreator
     {
         if (!$this->prParamsCreator instanceof PrParamsCreator) {
             $this->prParamsCreator = new PrParamsCreator($this->messageFactory, $this->project);
@@ -1573,7 +1573,7 @@ class CosyComposer
    /**
     * Changes to a different directory.
     */
-    private function chdir($dir)
+    private function chdir($dir) : bool
     {
         if (!file_exists($dir)) {
             return false;

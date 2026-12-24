@@ -25,7 +25,10 @@ class ProviderFactoryTest extends TestCase
         $this->assertEquals(get_class($provider), $class);
     }
 
-    public function getHostAndClass()
+    /**
+     * @return array<int, array{string, class-string}>
+     */
+    public function getHostAndClass() : array
     {
         return [
             [

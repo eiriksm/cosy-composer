@@ -97,7 +97,7 @@ class PrParamsCreator
         return trim($this->messageFactory->getPullRequestTitle($update));
     }
 
-    public static function getHead($fork_user, $is_private, $branch_name)
+    public static function getHead($fork_user, $is_private, $branch_name) : string
     {
         $head = $fork_user . ':' . $branch_name;
         if ($is_private) {
@@ -118,7 +118,10 @@ class PrParamsCreator
         $body = preg_replace('/<\/?summary[^>]*>/', '', $body);
     }
 
-    public function getPrParamsForGroup($fork_user, bool $is_private, Slug $slug, $branch_name, $body, $title, $default_branch, $config)
+    /**
+     * @return array<string, mixed>
+     */
+    public function getPrParamsForGroup($fork_user, bool $is_private, Slug $slug, $branch_name, $body, $title, $default_branch, $config) : array
     {
         // @todo: Currently re-using the same as regular params. At some point
         // we might want to either remove this method, or make the difference
@@ -126,7 +129,10 @@ class PrParamsCreator
         return $this->getPrParams($fork_user, $is_private, $slug, $branch_name, $body, $title, $default_branch, $config);
     }
 
-    protected function processAssignees(Config $config, $is_private)
+    /**
+     * @return mixed[]
+     */
+    protected function processAssignees(Config $config, $is_private) : array
     {
         $assignees = $config->getAssignees();
         $assignees_allowed = $this->getAssigneesAllowed();
@@ -144,7 +150,10 @@ class PrParamsCreator
         return $assignees;
     }
 
-    public function getPrParams($fork_user, bool $is_private, Slug $slug, $branch_name, $body, $title, $default_branch, Config $config)
+    /**
+     * @return array<string, mixed>
+     */
+    public function getPrParams($fork_user, bool $is_private, Slug $slug, $branch_name, $body, $title, $default_branch, Config $config) : array
     {
         $head = self::getHead($fork_user, $is_private, $branch_name);
         self::cleanupBody($slug, $body);

@@ -71,12 +71,12 @@ class Message implements \Stringable
         return $this->message;
     }
 
-    public function getTimestamp()
+    public function getTimestamp() : int
     {
         return $this->timestamp;
     }
 
-    public function getType()
+    public function getType() : string
     {
         return $this->type;
     }

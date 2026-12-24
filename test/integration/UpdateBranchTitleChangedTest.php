@@ -77,7 +77,7 @@ This is an automated pull request from [Violinist](https://violinist.io/): Conti
         return NamedPrs::createFromArray([
             'drupalcorerecommended10211022' => [
                 'base' => [
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'number' => 342,
                 'title' => $title,
@@ -89,7 +89,7 @@ This is an automated pull request from [Violinist](https://violinist.io/): Conti
         ]);
     }
 
-    public function getBranchesFlattened()
+    public function getBranchesFlattened() : array
     {
         return [
             'drupalcorerecommended10211022',

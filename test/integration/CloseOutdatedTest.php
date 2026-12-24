@@ -24,7 +24,7 @@ class CloseOutdatedTest extends CloseOutdatedBase
                 'title' => 'Test update',
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100114',
@@ -35,7 +35,7 @@ class CloseOutdatedTest extends CloseOutdatedBase
                 'title' => 'Test update',
                 'base' => [
                     'ref' => 'notmaster',
-                    'sha' => 456,
+                    'sha' => '456',
                 ],
                 'head' => [
                     'ref' => 'psrlog100113',
@@ -46,7 +46,7 @@ class CloseOutdatedTest extends CloseOutdatedBase
                 'title' => 'Test update',
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100112',
@@ -57,7 +57,7 @@ class CloseOutdatedTest extends CloseOutdatedBase
                 'title' => 'Test update',
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100111',

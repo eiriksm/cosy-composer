@@ -39,7 +39,7 @@ update_data:
             'title' => 'Update psr/cache from 1.0.0 to 1.0.1',
             'base' => [
                 'ref' => 'master',
-                'sha' => 123,
+                'sha' => '123',
             ],
             'head' => [
                 'ref' => 'psrcache100101',

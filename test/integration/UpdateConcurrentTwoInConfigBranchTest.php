@@ -25,7 +25,7 @@ class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
 
     public function testUpdateConcurrentWithOutdatedBranch() : void
     {
-        $this->sha = 456;
+        $this->sha = '456';
         $this->runtestExpectedOutput();
         // This means we expect the first package (psr/cache) to be updated, since the PR is out of date. This should
         // show in the messages then.

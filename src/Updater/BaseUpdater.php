@@ -261,7 +261,7 @@ abstract class BaseUpdater implements UpdaterInterface
     /**
      * Helper to retrieve changelog.
      */
-    public function retrieveChangeLog($package_name, $lockdata, $version_from, $version_to)
+    public function retrieveChangeLog($package_name, $lockdata, $version_from, $version_to) : ChangeLogData
     {
         $lock_data_obj = new ComposerLockData();
         $lock_data_obj->setData($lockdata);
@@ -295,7 +295,10 @@ abstract class BaseUpdater implements UpdaterInterface
         return $log;
     }
 
-    protected function retrieveChangedFiles($package_name, $lockdata, $version_from, $version_to)
+    /**
+     * @return string[]
+     */
+    protected function retrieveChangedFiles($package_name, $lockdata, $version_from, $version_to) : array
     {
         $lock_data_obj = new ComposerLockData();
         $lock_data_obj->setData($lockdata);

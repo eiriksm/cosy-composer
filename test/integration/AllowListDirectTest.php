@@ -20,7 +20,7 @@ class AllowListDirectTest extends ComposerUpdateIntegrationBase
         self::assertEquals($this->hasUpdatedString, false);
     }
 
-    protected function createUpdateJsonFromData($package, $version, $new_version)
+    protected function createUpdateJsonFromData($package, $version, $new_version) : string
     {
         return '{
     "installed": [

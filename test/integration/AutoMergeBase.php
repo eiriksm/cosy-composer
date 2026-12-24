@@ -34,7 +34,7 @@ abstract class AutoMergeBase extends ComposerUpdateIntegrationBase
         return NamedPrs::createFromArray([
             'psrlog113114' => [
                 'base' => [
-                    'sha' => 456,
+                    'sha' => '456',
                 ],
                 'head' => [
                     'ref' => 'psrlog113114',

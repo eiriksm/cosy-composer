@@ -12,13 +12,13 @@ class UpdateConcurrentClosedStillRelevantTest extends ComposerUpdateIntegrationB
     public function setUp() : void
     {
         parent::setUp();
-        $this->sha = 123;
+        $this->sha = '123';
         $this->updateJson = '{"installed": [{"name": "psr/cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"},{"name": "psr/log", "version": "1.1.3", "latest": "1.1.4", "latest-status": "semver-safe-update"}]}';
     }
 
     public function testUpdateConcurrentWithOutdatedBranch() : void
     {
-        $this->sha = 456;
+        $this->sha = '456';
         $this->runtestExpectedOutput();
         // This means we expect the first package (psr/cache) to be updated, since the PR is out of date. This should
         // show in the messages then.

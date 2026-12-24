@@ -15,13 +15,13 @@ class UpdateConcurrentOutdatedBranchTest extends ComposerUpdateIntegrationBase
     public function setUp() : void
     {
         parent::setUp();
-        $this->sha = 123;
+        $this->sha = '123';
         $this->updateJson = '{"installed": [{"name": "psr/cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"},{"name": "psr/log", "version": "1.1.3", "latest": "1.1.4", "latest-status": "semver-safe-update"}]}';
     }
 
     public function testUpdateConcurrentWithOutdatedBranch() : void
     {
-        $this->sha = 456;
+        $this->sha = '456';
         $this->runtestExpectedOutput();
         // This means we expect the first package (psr/cache) to be updated, since the PR is out of date. This should
         // show in the messages then.
@@ -32,7 +32,7 @@ class UpdateConcurrentOutdatedBranchTest extends ComposerUpdateIntegrationBase
 
     public function testUpdateConcurrentWithOutdatedBranchGitlabException() : void
     {
-        $this->sha = 567;
+        $this->sha = '567';
         $this->runtestExpectedOutput();
         // This means we expect the first package (psr/cache) to be updated, since the PR is out of date. This should
         // show in the messages then.
@@ -43,14 +43,14 @@ class UpdateConcurrentOutdatedBranchTest extends ComposerUpdateIntegrationBase
 
     protected function createPullRequest(Slug $slug, array $params)
     {
-        if ($this->sha == 123) {
+        if ($this->sha == '123') {
             return parent::createPullRequest($slug, $params);
         }
-        if ($this->sha == 567) {
+        if ($this->sha == '567') {
             // Throw the gitlab one.
             throw new RuntimeException('Totally already exists');
         }
-        if ($this->sha == 456) {
+        if ($this->sha == '456') {
             throw new ValidationFailedException('I want you to update please');
         }
     }

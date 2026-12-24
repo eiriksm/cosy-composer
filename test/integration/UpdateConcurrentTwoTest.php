@@ -16,14 +16,14 @@ class UpdateConcurrentTwoTest extends ComposerUpdateIntegrationBase
     public function setUp() : void
     {
         parent::setUp();
-        $this->sha = 123;
+        $this->sha = '123';
 
         $this->updateJson = '{"installed": [{"name": "psr/cache", "version": "1.0.0", "latest": "1.0.1", "latest-status": "semver-safe-update"},{"name": "psr/log", "version": "1.1.3", "latest": "1.1.4", "latest-status": "semver-safe-update"}]}';
     }
 
     public function testUpdateConcurrentWithOutdatedBranch() : void
     {
-        $this->sha = 456;
+        $this->sha = '456';
         $this->runtestExpectedOutput();
         // This means we expect the first package (psr/cache) to be updated, since the PR is out of date. This should
         // show in the messages then.
@@ -98,7 +98,7 @@ class UpdateConcurrentTwoTest extends ComposerUpdateIntegrationBase
 
     public function testBypassedPackageDoesNotConsumeConcurrentLimitBudget(): void
     {
-        $this->sha = 456;
+        $this->sha = '456';
         $this->setConcurrentUpdatesBypassPackages(['psr/cache']);
         $this->runtestExpectedOutput();
 
@@ -132,7 +132,7 @@ class UpdateConcurrentTwoTest extends ComposerUpdateIntegrationBase
     {
         // psr/cache's PR is outdated, so it gets recreated, which would
         // normally count towards the concurrent limit budget.
-        $this->sha = 456;
+        $this->sha = '456';
         $this->setConcurrentLimitWithSecurityBypass();
         $this->markPackageAsSecurityUpdate('psr/cache');
         $this->runtestExpectedOutput();

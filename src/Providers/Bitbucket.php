@@ -46,7 +46,7 @@ class Bitbucket extends AbstractProvider implements LoggerAwareInterface
         $this->client->authenticate(Client::AUTH_OAUTH_TOKEN, $user);
     }
 
-    public function repoIsPrivate(Slug $slug)
+    public function repoIsPrivate(Slug $slug) : bool
     {
         return (bool) $this->getRepo($slug)["is_private"];
     }
@@ -84,7 +84,7 @@ class Bitbucket extends AbstractProvider implements LoggerAwareInterface
         );
     }
 
-    public function getBranchesFlattened(Slug $slug)
+    public function getBranchesFlattened(Slug $slug) : array
     {
         $branches = $this->getBranches($slug);
 
@@ -497,7 +497,7 @@ class Bitbucket extends AbstractProvider implements LoggerAwareInterface
         ]);
     }
 
-    public static function tokenIndicatesUserAppPassword($token)
+    public static function tokenIndicatesUserAppPassword($token) : bool
     {
         return strlen($token) < 50 && strpos($token, ':') !== false;
     }

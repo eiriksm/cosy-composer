@@ -94,7 +94,10 @@ class NamedPrs
         return $this->knownGroupPrs;
     }
 
-    public function getAllPrsNamed()
+    /**
+     * @return array<string, array<string, mixed>>
+     */
+    public function getAllPrsNamed() : array
     {
         $named = [];
         foreach ($this->prs as $name => $pr) {

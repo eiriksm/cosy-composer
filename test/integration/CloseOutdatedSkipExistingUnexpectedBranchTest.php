@@ -33,7 +33,7 @@ class CloseOutdatedSkipExistingUnexpectedBranchTest extends CloseOutdatedBase
         return NamedPrs::createFromArray([
             'psrlog100114' => [
                 'base' => [
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'number' => 456,
                 'title' => 'Update psr/log from 1.0.0 to 1.1.4',

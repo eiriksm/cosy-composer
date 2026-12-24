@@ -33,7 +33,7 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
     /**
      * The commit each branch points to, when not the default one.
      *
-     * @var array<string, mixed>
+     * @var array<string, string>
      */
     protected $branchShas = [];
 
@@ -130,7 +130,7 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
         $this->setAlerts([
             'doctrine/annotations' => true,
         ]);
-        $this->branchShas = ['security-branch' => 456];
+        $this->branchShas = ['security-branch' => '456'];
         $this->hasAutoMerge = true;
         $this->runtestExpectedOutput();
         self::assertFalse($this->findMessage('The main branch has changed since we started', $this->cosy));
@@ -262,10 +262,10 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider getExistingPrBaseShas
      */
-    public function testUnchangedPrAgainstSecurityBranchIsNotPushedAgain(int $base_sha, bool $expect_push) : void
+    public function testUnchangedPrAgainstSecurityBranchIsNotPushedAgain(string $base_sha, bool $expect_push) : void
     {
         $this->setAlerts(['doctrine/annotations' => true]);
-        $this->branchShas = ['security-branch' => 456];
+        $this->branchShas = ['security-branch' => '456'];
         $this->cosy->run();
         self::assertCount(1, $this->prParamsArray);
         $this->openPrFromLastRun($base_sha);
@@ -275,23 +275,23 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
     }
 
     /**
-     * @return array<string, array{int, bool}>
+     * @return array<string, array{string, bool}>
      */
     public static function getExistingPrBaseShas() : array
     {
         return [
-            'tip of the security branch' => [456, false],
-            'tip of the default branch' => [123, false],
-            'outdated' => [789, true],
+            'tip of the security branch' => ['456', false],
+            'tip of the default branch' => ['123', false],
+            'outdated' => ['789', true],
         ];
     }
 
     public function testChangedPrAgainstSecurityBranchIsPushed() : void
     {
         $this->setAlerts(['doctrine/annotations' => true]);
-        $this->branchShas = ['security-branch' => 456];
+        $this->branchShas = ['security-branch' => '456'];
         $this->cosy->run();
-        $this->openPrFromLastRun(456);
+        $this->openPrFromLastRun('456');
         // The fix is the same, but another package in the update is not.
         $this->lockVersionOverrides = ['drupal/captcha' => '2.0.6'];
         $this->cosy->run();
@@ -342,7 +342,7 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
         $this->setGroupRule();
         $this->cosy->run();
         self::assertStringContainsString('| doctrine/annotations | `1.13.3` | `1.14.3` |', $this->prParams['body']);
-        $this->openPrFromLastRun(123);
+        $this->openPrFromLastRun('123');
         $this->setGroupRule();
         $this->existingPrs['recaptcha']['body'] = str_replace('`1.14.3`', sprintf('`%s`', $version), $this->existingPrs['recaptcha']['body']);
         $this->cosy->run();
@@ -381,7 +381,7 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
     /**
      * Run again with the PR from the previous run being open.
      */
-    protected function openPrFromLastRun(int $base_sha) : void
+    protected function openPrFromLastRun(string $base_sha) : void
     {
         $head = $this->prParams['head'];
         $pr = $this->createExistingPr($head, $this->prParams['title']);
@@ -484,7 +484,7 @@ class UpdateIndirectWithDirectSecurityTest extends ComposerUpdateIntegrationBase
         return NamedPrs::createFromArray($this->existingPrs);
     }
 
-    protected function getDefaultShaForBranch(string $branch)
+    protected function getDefaultShaForBranch(string $branch) : ?string
     {
         return $this->branchShas[$branch] ?? parent::getDefaultShaForBranch($branch);
     }

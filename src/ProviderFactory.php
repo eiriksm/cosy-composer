@@ -11,7 +11,7 @@ use Violinist\Slug\Slug;
 
 class ProviderFactory
 {
-    public function createFromHost(Slug $slug, $url)
+    public function createFromHost(Slug $slug, $url) : ProviderInterface
     {
         $host = $slug->getProvider();
         $provider = null;

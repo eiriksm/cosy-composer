@@ -41,11 +41,11 @@ class GitCommandsErrorsTest extends ComposerUpdateIntegrationBase
         self::assertEmpty($this->prParams);
     }
 
-    protected function getDefaultSha() : ?int
+    protected function getDefaultSha() : ?string
     {
         // Someone pushed to the main branch after we started.
         if ($this->mainBranchMovesWhenCommitting && $this->hasCommitted) {
-            return 456;
+            return '456';
         }
         return parent::getDefaultSha();
     }

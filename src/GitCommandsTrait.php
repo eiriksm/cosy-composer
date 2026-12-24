@@ -187,6 +187,9 @@ trait GitCommandsTrait
         return $this->getPrClient()->getDefaultBase($this->getSlug(), $target_branch);
     }
 
+    /**
+     * @return mixed
+     */
     protected function createPullrequest($pr_params)
     {
         $this->log('Creating pull request from ' . $pr_params['head']);

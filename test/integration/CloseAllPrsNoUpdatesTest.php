@@ -31,7 +31,7 @@ update_data:
             'title' => 'Update psr/log from 1.0.0 to 1.0.1',
             'base' => [
                 'ref' => 'master',
-                'sha' => 123,
+                'sha' => '123',
             ],
             'head' => [
                 'ref' => 'psrlog100101',
@@ -46,7 +46,7 @@ update_data:
             'title' => 'Update psr/log from 1.0.0 to 1.1.0',
             'base' => [
                 'ref' => 'master',
-                'sha' => 123,
+                'sha' => '123',
             ],
             'head' => [
                 'ref' => 'psrlog100110',

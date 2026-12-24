@@ -81,7 +81,7 @@ class Github extends AbstractProvider
         $this->client->authenticate($user, null, AuthMethod::ACCESS_TOKEN);
     }
 
-    public function repoIsPrivate(Slug $slug)
+    public function repoIsPrivate(Slug $slug) : bool
     {
         return (bool) $this->getRepo($slug)['private'];
     }
@@ -111,7 +111,7 @@ class Github extends AbstractProvider
         );
     }
 
-    public function getBranchesFlattened(Slug $slug)
+    public function getBranchesFlattened(Slug $slug) : array
     {
         $branches = $this->getBranches($slug);
 
@@ -160,6 +160,9 @@ class Github extends AbstractProvider
         }
     }
 
+    /**
+     * @return string|null
+     */
     public function getDefaultBase(Slug $slug, $default_branch)
     {
         $branches = $this->getBranches($slug);

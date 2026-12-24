@@ -50,7 +50,7 @@ update_data:
             'title' => 'Update group `PSR packages`',
             'base' => [
                 'ref' => 'master',
-                'sha' => 123,
+                'sha' => '123',
             ],
             'head' => [
                 'ref' => 'psr-packages',

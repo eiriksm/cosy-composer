@@ -43,7 +43,10 @@ class BlockListTest extends ComposerUpdateIntegrationBase
         // This is a no-op for now. It's here for the base class.
     }
 
-    public function getBlockListOptions()
+    /**
+     * @return array<int, array{string}>
+     */
+    public function getBlockListOptions() : array
     {
         return [
             [

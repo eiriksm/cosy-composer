@@ -17,7 +17,7 @@ abstract class LabelTestBase extends ComposerUpdateIntegrationBase
     protected $labelsAdded = [];
     protected $expectedLabelAdding = false;
 
-    protected function getBranchesFlattened()
+    protected function getBranchesFlattened() : array
     {
         if (!$this->isUpdate) {
             return [];
@@ -41,7 +41,7 @@ abstract class LabelTestBase extends ComposerUpdateIntegrationBase
         return NamedPrs::createFromArray([
             'psrlog113114' => [
                 'base' => [
-                    'sha' => 456,
+                    'sha' => '456',
                 ],
                 'title' => 'not the same as the other',
                 'number' => 666,
@@ -72,7 +72,10 @@ abstract class LabelTestBase extends ComposerUpdateIntegrationBase
         self::assertEquals($this->expectedLabelAdding, !empty($this->labelsAdded));
     }
 
-    public function getUpdateVariations()
+    /**
+     * @return array<int, array{bool}>
+     */
+    public function getUpdateVariations() : array
     {
         return [
             [true],

@@ -39,7 +39,7 @@ class BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest extends Compose
                     'ref' => 'my_prefixviolinistpsrlog',
                 ],
                 'base' => [
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'title' => 'Update psr/log from 1.0.0 to 1.1.4',
                 'body' => 'If you have a high test coverage index, and your tests for this pull request are passing, it should be both safe and recommended to merge this update.

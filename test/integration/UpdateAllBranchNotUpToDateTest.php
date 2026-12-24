@@ -75,7 +75,7 @@ This is an automated pull request from [Violinist](https://violinist.io/): Conti
             $body = md5($body . time());
         }
         // This sha is what the base class will return.
-        $sha = 123;
+        $sha = '123';
         if ($this->changeSha) {
             $sha = md5($sha . time());
         }

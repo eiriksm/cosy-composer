@@ -44,7 +44,7 @@ update_data:
             'title' => 'Update dependencies of psr/log',
             'base' => [
                 'ref' => 'master',
-                'sha' => 123,
+                'sha' => '123',
             ],
             'head' => [
                 'ref' => 'psrlog-deps',

@@ -80,7 +80,7 @@ update_data:
                 'title' => 'Update psr/log',
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => $branch,

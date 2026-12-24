@@ -41,7 +41,7 @@ class CloseOutdatedDifferentAuthorTest extends CloseOutdatedBase
                 'title' => 'Test update',
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100114',
@@ -52,7 +52,7 @@ class CloseOutdatedDifferentAuthorTest extends CloseOutdatedBase
                 'title' => 'Test update',
                 'base' => [
                     'ref' => 'notmaster',
-                    'sha' => 456,
+                    'sha' => '456',
                 ],
                 'head' => [
                     'ref' => 'psrlog100113',
@@ -70,7 +70,7 @@ class CloseOutdatedDifferentAuthorTest extends CloseOutdatedBase
                 ],
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100112',
@@ -86,7 +86,7 @@ class CloseOutdatedDifferentAuthorTest extends CloseOutdatedBase
                 ],
                 'base' => [
                     'ref' => 'master',
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'psrlog100111',

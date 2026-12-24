@@ -27,7 +27,7 @@ class AutomergeUpdateAllSecNoUpdateTest extends AutoMergeBase
         return NamedPrs::createFromArray([
             'violinistall' => [
                 'base' => [
-                    'sha' => 456,
+                    'sha' => '456',
                 ],
                 'head' => [
                     'ref' => 'violinistall',

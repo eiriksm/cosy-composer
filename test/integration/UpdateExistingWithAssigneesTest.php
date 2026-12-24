@@ -40,7 +40,10 @@ class UpdateExistingWithAssigneesTest extends ComposerUpdateIntegrationBase
         self::assertNotEmpty($this->prParams["assignees"]);
     }
 
-    public function exceptionDataProvider()
+    /**
+     * @return array<int, array{class-string<\Throwable>}>
+     */
+    public function exceptionDataProvider() : array
     {
         return [
             [

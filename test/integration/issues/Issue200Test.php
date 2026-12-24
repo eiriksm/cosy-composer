@@ -14,7 +14,7 @@ class Issue200Test extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = 'v.1.9.2';
     protected ?string $composerAssetFiles = 'composer164';
 
-    protected function createUpdateJsonFromData($package, $version, $new_version)
+    protected function createUpdateJsonFromData($package, $version, $new_version) : string
     {
         return sprintf('{"installed": [{"name": "%s", "version": "%s", "latest": "%s", "latest-status": "up-to-date"}]}', $package, $version, $new_version);
     }

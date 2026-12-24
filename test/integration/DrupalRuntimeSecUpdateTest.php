@@ -83,7 +83,7 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
         file_put_contents($lock_file, $lock_contents);
     }
 
-    protected function incrementVersion($version)
+    protected function incrementVersion($version) : string
     {
         $version_array = explode('.', $version);
         $key = 2;
@@ -106,7 +106,10 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
         // Empty on purpose, since we place those files more dynamically.
     }
 
-    public function getDrupalUpdatesAndSec()
+    /**
+     * @return array<int, array{string, string, bool}>
+     */
+    public function getDrupalUpdatesAndSec() : array
     {
         return [
             [

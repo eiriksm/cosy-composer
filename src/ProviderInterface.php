@@ -19,10 +19,19 @@ interface ProviderInterface
 
     public function authenticatePrivate(string $user, ?string $token) : void;
 
+    /**
+     * @return bool
+     */
     public function repoIsPrivate(Slug $slug);
 
+    /**
+     * @return string|null
+     */
     public function getDefaultBranch(Slug $slug);
 
+    /**
+     * @return string[]
+     */
     public function getBranchesFlattened(Slug $slug);
 
     public function getPrsNamed(Slug $slug) : NamedPrs;
@@ -36,6 +45,9 @@ interface ProviderInterface
 
     public function getDefaultBaseTimestamp(Slug $slug, string $default_branch) : ?string;
 
+    /**
+     * @return mixed
+     */
     public function createFork($user, $repo, $fork_user);
 
     /**
@@ -62,5 +74,8 @@ interface ProviderInterface
      */
     public function createPullRequest(Slug $slug, $params);
 
+    /**
+     * @return mixed
+     */
     public function updatePullRequest(Slug $slug, $id, $params);
 }

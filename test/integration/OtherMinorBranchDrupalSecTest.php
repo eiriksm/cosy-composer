@@ -19,7 +19,7 @@ class OtherMinorBranchDrupalSecTest extends DrupalRuntimeSecUpdateTest
         $this->cosy->setHttpClient($client);
     }
 
-    public function getDrupalUpdatesAndSec()
+    public function getDrupalUpdatesAndSec() : array
     {
         return [
             [

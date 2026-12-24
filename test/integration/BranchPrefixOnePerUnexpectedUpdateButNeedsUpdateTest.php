@@ -35,7 +35,7 @@ class BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest extends ComposerUpdat
         return NamedPrs::createFromArray([
             'my_prefixviolinistpsrlog' => [
                 'base' => [
-                    'sha' => 123,
+                    'sha' => '123',
                 ],
                 'head' => [
                     'ref' => 'my_prefixviolinistpsrlog',

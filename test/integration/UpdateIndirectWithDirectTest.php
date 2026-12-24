@@ -40,7 +40,7 @@ class UpdateIndirectWithDirectTest extends ComposerUpdateIntegrationBase
         self::assertEquals('Update dependencies of drupal/recaptcha', $this->prParams["title"]);
     }
 
-    protected function createUpdateJsonFromData($package, $version, $new_version)
+    protected function createUpdateJsonFromData($package, $version, $new_version) : string
     {
         return '{"installed": [{"name": "doctrine/annotations", "version": "1.13.3", "latest": "2.0.5", "latest-status": "semver-safe-update"}, {"name": "drupal/captcha", "version": "2.0.4", "latest": "2.0.5", "latest-status": "semver-safe-update"}]}';
     }

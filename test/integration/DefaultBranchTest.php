@@ -28,7 +28,10 @@ class DefaultBranchTest extends ComposerUpdateIntegrationBase
         self::assertEquals($this->prParams['base'], $expected_default_branch);
     }
 
-    public static function defaultBranchProvider()
+    /**
+     * @return array<int, array{bool, string}>
+     */
+    public static function defaultBranchProvider() : array
     {
         return [
             [

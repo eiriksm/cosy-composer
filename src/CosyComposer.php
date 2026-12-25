@@ -1292,11 +1292,7 @@ class CosyComposer
         if (!$config->getNumberOfAllowedPrs()) {
             return false;
         }
-        $package_name_in_composer_json = $item->name;
-        try {
-            $package_name_in_composer_json = Helpers::getComposerJsonName($composer_json_data, $item->name, $this->composerJsonDir);
-        } catch (\Exception $e) {
-        }
+        $package_name_in_composer_json = Helpers::getComposerJsonNameOrFallback($composer_json_data, $item->name, $this->composerJsonDir);
         $maximum_age = $config->getConfigForPackage($package_name_in_composer_json)->getMaximumUpdateRequestAge();
         if ($maximum_age === '') {
             return false;

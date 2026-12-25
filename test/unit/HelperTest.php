@@ -33,6 +33,143 @@ class HelperTest extends TestCase
         self::assertEquals($expected, Helpers::createBranchNameForGroup($rule, $config));
     }
 
+    /**
+     * @param array<string, mixed> $violinist_config
+     */
+    private static function createConfig(array $violinist_config) : Config
+    {
+        return Config::createFromComposerData((object) [
+            'extra' => (object) [
+                'violinist' => (object) $violinist_config,
+            ],
+        ]);
+    }
+
+    /**
+     * @dataProvider securityUpdateBypassesConcurrentLimitProvider
+     *
+     * @param array<string, mixed> $violinist_config
+     */
+    public function testSecurityUpdateBypassesConcurrentLimit(array $violinist_config, bool $security_update, bool $expected): void
+    {
+        self::assertSame($expected, Helpers::securityUpdateBypassesConcurrentLimit(self::createConfig($violinist_config), $security_update));
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>, bool, bool}>
+     */
+    public static function securityUpdateBypassesConcurrentLimitProvider(): array
+    {
+        return [
+            'security update allowed through the limit' => [
+                ['allow_security_updates_on_concurrent_limit' => 1],
+                true,
+                true,
+            ],
+            'security update not allowed through the limit' => [
+                [],
+                true,
+                false,
+            ],
+            'not a security update' => [
+                ['allow_security_updates_on_concurrent_limit' => 1],
+                false,
+                false,
+            ],
+        ];
+    }
+
+    /**
+     * @dataProvider getConcurrentLimitBypassPackageProvider
+     *
+     * @param array<string, mixed> $violinist_config
+     * @param string[] $package_names
+     */
+    public function testGetConcurrentLimitBypassPackage(array $violinist_config, array $package_names, ?string $expected): void
+    {
+        self::assertSame($expected, Helpers::getConcurrentLimitBypassPackage(self::createConfig($violinist_config), $package_names));
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>, string[], string|null}>
+     */
+    public static function getConcurrentLimitBypassPackageProvider(): array
+    {
+        return [
+            'no bypass list' => [
+                [],
+                ['vendor/package'],
+                null,
+            ],
+            'no package matches' => [
+                ['concurrent_updates_bypass_packages' => ['other/*']],
+                ['vendor/package'],
+                null,
+            ],
+            'the first package that matches' => [
+                ['concurrent_updates_bypass_packages' => ['vendor/*']],
+                ['other/package', 'vendor/package', 'vendor/second'],
+                'vendor/package',
+            ],
+        ];
+    }
+
+    /**
+     * @dataProvider countsTowardsConcurrentLimitProvider
+     *
+     * @param array<string, mixed> $violinist_config
+     * @param string[] $package_names
+     */
+    public function testCountsTowardsConcurrentLimit(array $violinist_config, array $package_names, bool $security_bypasses_limit, bool $expected): void
+    {
+        self::assertSame($expected, Helpers::countsTowardsConcurrentLimit(self::createConfig($violinist_config), $package_names, $security_bypasses_limit));
+    }
+
+    /**
+     * @return array<string, array{array<string, mixed>, string[], bool, bool}>
+     */
+    public static function countsTowardsConcurrentLimitProvider(): array
+    {
+        return [
+            'no limit set' => [
+                ['concurrent_updates_bypass_packages' => ['vendor/*']],
+                ['vendor/package'],
+                false,
+                true,
+            ],
+            'no limit set, security update' => [
+                [],
+                ['vendor/package'],
+                true,
+                true,
+            ],
+            'not exempt' => [
+                ['number_of_concurrent_updates' => 1, 'concurrent_updates_bypass_packages' => ['other/*']],
+                ['vendor/package'],
+                false,
+                true,
+            ],
+            'bypass package' => [
+                ['number_of_concurrent_updates' => 1, 'concurrent_updates_bypass_packages' => ['vendor/*']],
+                ['vendor/package'],
+                false,
+                false,
+            ],
+            'one package of a group bypasses' => [
+                ['number_of_concurrent_updates' => 1, 'concurrent_updates_bypass_packages' => ['vendor/*']],
+                ['other/package', 'vendor/package'],
+                false,
+                false,
+            ],
+            'security update allowed through the limit' => [
+                ['number_of_concurrent_updates' => 1],
+                ['vendor/package'],
+                true,
+                false,
+            ],
+        ];
+    }
+
     public static function branchNameProvider()
     {
         return [

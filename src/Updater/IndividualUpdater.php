@@ -82,16 +82,9 @@ class IndividualUpdater extends BaseUpdater
         }
         foreach ($data as $item) {
             $item_name = $item->getPackageName();
-            $security_update = false;
-            $package_name_in_composer_json = $item_name;
-            try {
-                $package_name_in_composer_json = Helpers::getComposerJsonName($cdata, $item_name, $this->composerJsonDir);
-            } catch (\Exception $e) {
-            }
+            $package_name_in_composer_json = Helpers::getComposerJsonNameOrFallback($cdata, $item_name, $this->composerJsonDir);
             // The name of a group is the name of the rule, and not a package.
-            if (!$item instanceof GroupUpdateItem && isset($alerts[$package_name_in_composer_json])) {
-                $security_update = true;
-            }
+            $security_update = !$item instanceof GroupUpdateItem && isset($alerts[$package_name_in_composer_json]);
             // If the alerts are only for the related packages, we have to check
             // that the update actually changed one of them before we create a
             // security PR.
@@ -105,23 +98,20 @@ class IndividualUpdater extends BaseUpdater
             if ($max_number_of_prs) {
                 $this->log(sprintf('Current count of PRs is %d', $this->getPrCount()));
             }
-            // Security updates allowed through a reached limit, and packages configured to
-            // bypass the limit, should never eat into the shared concurrent limit budget
-            // themselves. Otherwise they could still end up blocking a package that is not
-            // exempt from the limit, which would defeat the purpose of the exemption.
             $counts_towards_concurrent_limit = true;
             $exceeds_limit_as_regular_update = false;
             if ($max_number_of_prs) {
                 $item_config = $item instanceof GroupUpdateItem ? $config->getConfigForRuleObject($item->getRule()) : $config;
-                $security_bypasses_limit = $security_update && $item_config->shouldAllowSecurityUpdatesOnConcurrentLimit();
-                $bypass_package = $security_bypasses_limit ? null : $this->getConcurrentLimitBypassPackage($item, $package_name_in_composer_json, $config);
-                $counts_towards_concurrent_limit = !$security_bypasses_limit && $bypass_package === null;
+                $security_bypasses_limit = Helpers::securityUpdateBypassesConcurrentLimit($item_config, $security_update);
+                $concurrent_limit_package_names = $this->getConcurrentLimitPackageNames($item, $package_name_in_composer_json);
+                $counts_towards_concurrent_limit = Helpers::countsTowardsConcurrentLimit($config, $concurrent_limit_package_names, $security_bypasses_limit);
                 if ($this->getPrCount() >= $max_number_of_prs) {
                     if ($security_bypasses_limit) {
                         $exceeds_limit_as_regular_update = !in_array($item_name, $is_allowed_out_of_date_pr)
-                            && $this->getConcurrentLimitBypassPackage($item, $package_name_in_composer_json, $config) === null;
+                            && Helpers::countsTowardsConcurrentLimit($config, $concurrent_limit_package_names, false);
                         $this->log(sprintf('The concurrent limit (%d) is reached, but the update of %s is a security update, so we will try to update it anyway.', $max_number_of_prs, $package_name_in_composer_json));
                     } elseif (!in_array($item_name, $is_allowed_out_of_date_pr)) {
+                        $bypass_package = Helpers::getConcurrentLimitBypassPackage($config, $concurrent_limit_package_names);
                         if ($bypass_package !== null) {
                             $this->log(sprintf('The concurrent limit (%d) is reached, but %s is configured to bypass the concurrent limit, so we will try to update it anyway.', $max_number_of_prs, $bypass_package));
                         } else {
@@ -167,25 +157,22 @@ class IndividualUpdater extends BaseUpdater
         );
     }
 
-    private function getConcurrentLimitBypassPackage(UpdateItemInterface $item, string $package_name_in_composer_json, Config $config): ?string
+    /**
+     * @return string[]
+     */
+    private function getConcurrentLimitPackageNames(UpdateItemInterface $item, string $package_name_in_composer_json): array
     {
-        if ($item instanceof GroupUpdateItem) {
-            foreach ($item->getData() as $data) {
-                if (empty($data->name) || !is_string($data->name)) {
-                    continue;
-                }
-                if ($config->shouldBypassConcurrentLimitForPackage($data->name)) {
-                    return $data->name;
-                }
+        if (!$item instanceof GroupUpdateItem) {
+            return [$package_name_in_composer_json];
+        }
+
+        $package_names = [];
+        foreach ($item->getData() as $data) {
+            if (!empty($data->name) && is_string($data->name)) {
+                $package_names[] = $data->name;
             }
-            return null;
         }
-
-        if ($config->shouldBypassConcurrentLimitForPackage($package_name_in_composer_json)) {
-            return $package_name_in_composer_json;
-        }
-
-        return null;
+        return $package_names;
     }
 
     /**
@@ -302,7 +289,7 @@ class IndividualUpdater extends BaseUpdater
                 $security_update = false;
                 // The exemption from the concurrent limit for security updates
                 // does not apply after all.
-                $counts_towards_concurrent_limit = $this->getConcurrentLimitBypassPackage($item, $item->getPackageName(), $global_config) === null;
+                $counts_towards_concurrent_limit = Helpers::countsTowardsConcurrentLimit($global_config, $this->getConcurrentLimitPackageNames($item, $item->getPackageName()), false);
                 // An existing PR is already open, so updating that one does not
                 // add to the number of PRs.
                 if ($exceeds_limit_as_regular_update && !array_key_exists($branch_name, $prs_named)) {
@@ -850,7 +837,7 @@ class IndividualUpdater extends BaseUpdater
                 $security_update = false;
                 // The exemption from the concurrent limit for security updates
                 // does not apply after all.
-                $counts_towards_concurrent_limit = $this->getConcurrentLimitBypassPackage($item_object, $package_name_in_composer_json, $global_config) === null;
+                $counts_towards_concurrent_limit = Helpers::countsTowardsConcurrentLimit($global_config, $this->getConcurrentLimitPackageNames($item_object, $package_name_in_composer_json), false);
                 // An existing PR is already open, so updating that one does not
                 // add to the number of PRs.
                 if ($exceeds_limit_as_regular_update && !array_key_exists($branch_name, $prs_named_array)) {

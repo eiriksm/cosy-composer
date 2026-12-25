@@ -170,6 +170,66 @@ class Helpers
         throw new \Exception('Could not find ' . $name . ' in composer.json.');
     }
 
+    /**
+     * @param \stdClass $cdata
+     * @param string|null $tmp_dir
+     */
+    public static function getComposerJsonNameOrFallback($cdata, string $name, $tmp_dir) : string
+    {
+        try {
+            return self::getComposerJsonName($cdata, $name, $tmp_dir);
+        } catch (\Exception $e) {
+            return $name;
+        }
+    }
+
+    /**
+     * Whether a security update may be created past a reached concurrent limit.
+     *
+     * For a group, pass the config of its rule, since the rule can set
+     * allow_security_updates_on_concurrent_limit.
+     */
+    public static function securityUpdateBypassesConcurrentLimit(Config $config, bool $security_update) : bool
+    {
+        return $security_update && $config->shouldAllowSecurityUpdatesOnConcurrentLimit();
+    }
+
+    /**
+     * Security updates allowed through a reached limit, and packages configured
+     * to bypass the limit, should never eat into the shared concurrent limit
+     * budget themselves. Otherwise they could still end up blocking a package
+     * that is not exempt from the limit, which would defeat the purpose of the
+     * exemption.
+     *
+     * @param string[] $package_names
+     * @param bool $security_bypasses_limit
+     *   The result of securityUpdateBypassesConcurrentLimit(). Pass false to
+     *   ask whether the update counts as a regular update.
+     */
+    public static function countsTowardsConcurrentLimit(Config $config, array $package_names, bool $security_bypasses_limit) : bool
+    {
+        if (!$config->getNumberOfAllowedPrs()) {
+            return true;
+        }
+        if ($security_bypasses_limit) {
+            return false;
+        }
+        return self::getConcurrentLimitBypassPackage($config, $package_names) === null;
+    }
+
+    /**
+     * @param string[] $package_names
+     */
+    public static function getConcurrentLimitBypassPackage(Config $config, array $package_names) : ?string
+    {
+        foreach ($package_names as $package_name) {
+            if ($config->shouldBypassConcurrentLimitForPackage($package_name)) {
+                return $package_name;
+            }
+        }
+        return null;
+    }
+
     public static function shouldUpdatePr($branch_name, $pr_params, NamedPrs $prs_named_obj) : bool
     {
         $prs_named = $prs_named_obj->getAllPrsNamed();

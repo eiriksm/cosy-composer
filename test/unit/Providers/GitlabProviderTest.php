@@ -79,6 +79,24 @@ class GitlabProviderTest extends ProvidersTestBase
     }
 
     /**
+     * Labels are added to the ones already there, instead of replacing them.
+     */
+    public function testAddLabelsKeepsExistingLabels() : void
+    {
+        $mock_mrs = $this->createMock(MergeRequests::class);
+        $mock_mrs->expects($this->once())
+            ->method('update')
+            ->with('testUser/testRepo', 42, ['add_labels' => 'dependencies,security'])
+            ->willReturn(['iid' => 42]);
+        $mock_client = $this->getMockClient();
+        $mock_client->method('mergeRequests')
+            ->willReturn($mock_mrs);
+        $provider = $this->getProvider($mock_client);
+        $slug = Slug::createFromUrl('http://gitlab.com/testUser/testRepo');
+        $this->assertTrue($provider->addLabels(['number' => 42], $slug, ['dependencies', 'security']));
+    }
+
+    /**
      * Automerge gives up after 20 attempts, waiting a little longer each time.
      */
     public function testAutomergeGivesUpAfterTwentyAttempts() : void

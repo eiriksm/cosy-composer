@@ -238,7 +238,9 @@ class Gitlab extends AbstractProvider
     public function addLabels(array $pr_data, Slug $slug, array $labels): bool
     {
         $gitlab_params = [
-            'labels' => implode(',', $labels),
+            // Using "labels" here would replace the labels already on the merge
+            // request, including the ones someone added by hand.
+            'add_labels' => implode(',', $labels),
         ];
         $id = $pr_data['number'];
         try {

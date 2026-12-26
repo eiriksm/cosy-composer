@@ -19,7 +19,7 @@ class Issue90Test extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForFromUpdateOutput = '1.0.0';
     protected ?string $packageVersionForToUpdateOutput = '1.0.2';
     protected ?string $composerAssetFiles = 'composer-psr-log';
-    protected $called = false;
+    protected bool $called = false;
 
     public function testChangelogCalledWithReference() : void
     {

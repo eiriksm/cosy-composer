@@ -17,7 +17,7 @@ class CloseOutdatedUpdateBranchTest extends CloseOutdatedBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected ?string $composerAssetFiles = 'composer.close.outdated';
     protected $expectedClosedPrs = [123, 124, 125];
-    private $exceptionClass = ValidationFailedException::class;
+    private string $exceptionClass = ValidationFailedException::class;
 
     public function setUp() : void
     {

@@ -4,10 +4,10 @@ namespace eiriksm\CosyComposerTest\integration;
 
 class GroupsForDrupalCoreAndContribTest extends ComposerUpdateIntegrationBase
 {
-    private $foundContribMessage = false;
-    private $foundCoreMessage = false;
-    private $stdout = '';
-    private $errorOutput = '';
+    private bool $foundContribMessage = false;
+    private bool $foundCoreMessage = false;
+    private string $stdout = '';
+    private string $errorOutput = '';
     protected ?string $composerAssetFiles = 'composer-group-contrib-and-core';
     protected $updateJson = '{
     "installed": [

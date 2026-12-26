@@ -4,7 +4,7 @@ namespace eiriksm\CosyComposerTest\integration;
 
 class GroupsCorrectCommandTest extends ComposerUpdateIntegrationBase
 {
-    private $correctCommand = false;
+    private bool $correctCommand = false;
     protected ?string $composerAssetFiles = 'composer.tg';
     protected $updateJson = '{
     "installed": [

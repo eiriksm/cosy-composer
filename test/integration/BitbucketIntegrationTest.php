@@ -12,8 +12,8 @@ class BitbucketIntegrationTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected ?string $composerAssetFiles = 'composer.close.outdated';
 
-    private $foundMessage = false;
-    private $commandStringToFind = null;
+    private bool $foundMessage = false;
+    private ?string $commandStringToFind = null;
 
     public function setUp(): void
     {

@@ -10,7 +10,7 @@ use Violinist\Slug\Slug;
 class UpdateConcurrentOutdatedBranchTest extends ComposerUpdateIntegrationBase
 {
     protected ?string $composerAssetFiles = 'composer.concurrent.update_branch';
-    private $sha;
+    private ?string $sha = null;
 
     public function setUp() : void
     {

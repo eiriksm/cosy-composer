@@ -16,7 +16,7 @@ class Issue98Test extends ComposerUpdateIntegrationBase
     protected ?string $packageForUpdateOutput = 'eirik/private-pack';
     protected ?string $packageVersionForFromUpdateOutput = '1.0.0';
     protected ?string $packageVersionForToUpdateOutput = '1.0.2';
-    protected $calledCorrectly = false;
+    protected bool $calledCorrectly = false;
     protected ?string $composerAssetFiles = 'composer-json-private';
 
     public function testIssue98() : void

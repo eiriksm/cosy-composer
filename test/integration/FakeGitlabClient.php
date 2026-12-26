@@ -7,8 +7,8 @@ use Gitlab\Client;
 
 class FakeGitlabClient extends Client
 {
-
-    protected $calls = [];
+    /** @var array<int, array<int, mixed>> */
+    protected array $calls = [];
 
     public function appendCall($call) : void
     {
@@ -24,9 +24,9 @@ class FakeGitlabClient extends Client
     {
         return (new class($this) extends MergeRequests {
 
-            private $client;
+            private FakeGitlabClient $client;
 
-            public function __construct(Client $client)
+            public function __construct(FakeGitlabClient $client)
             {
                 parent::__construct($client);
                 $this->client = $client;

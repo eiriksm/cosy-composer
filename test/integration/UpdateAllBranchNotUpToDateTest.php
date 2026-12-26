@@ -7,9 +7,9 @@ use eiriksm\CosyComposer\Providers\NamedPrs;
 class UpdateAllBranchNotUpToDateTest extends UpdateAllBase
 {
 
-    protected $changeTitle = false;
-    protected $changeBody = false;
-    protected $changeSha = false;
+    protected bool $changeTitle = false;
+    protected bool $changeBody = false;
+    protected bool $changeSha = false;
 
     public function testUpdateAllNotUpToDateTitle() : void
     {

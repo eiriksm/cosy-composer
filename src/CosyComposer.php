@@ -142,7 +142,8 @@ class CosyComposer
     private $prParamsCreator;
 
     /**
-     * @param array $tokens
+     * @param array<string, string> $tokens
+     *   The tokens, keyed by host name.
      */
     public function setTokens(array $tokens) : void
     {
@@ -382,7 +383,8 @@ class CosyComposer
                 continue;
             }
             $value = $env_parts[1];
-            $this->getLogger()->log('info', new Message("Exporting ENV variable $key: $value"));
+            // The value is often a secret, so we only want the name in the log.
+            $this->getLogger()->log('info', new Message("Exporting ENV variable $key"));
             putenv($env_string);
             $_ENV[$key] = $value;
         }
@@ -417,6 +419,9 @@ class CosyComposer
         }
     }
 
+    /**
+     * @param string[] $all_outdated_package_names
+     */
     protected function closePrsForNoLongerRelevantPackages(NamedPrs $prs_named, array $all_outdated_package_names, $composer_lock_data, $default_branch, Config $config) : void
     {
         $lock_package_names = [];
@@ -1445,6 +1450,8 @@ class CosyComposer
 
     /**
      * Executes a command.
+     *
+     * @param string[] $command
      */
     protected function execCommand(array $command, $log = true, $timeout = 120, $env = [])
     {
@@ -1463,6 +1470,10 @@ class CosyComposer
         $this->getLogger()->log('info', new Message($message, $type), $context);
     }
 
+    /**
+     * @param array<string, mixed> $alerts
+     *   The security advisories, keyed by package name.
+     */
     protected function attachDrupalAdvisories(array &$alerts) : void
     {
         // Also though. If the only alert we have is for the package with

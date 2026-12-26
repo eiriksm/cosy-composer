@@ -216,11 +216,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:\\$assigneesAllowed has no type specified\\.$#"
-			count: 1
-			path: src/CosyComposer.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposer\\\\CosyComposer\\:\\:\\$urlArray has no type specified\\.$#"
 			count: 1
 			path: src/CosyComposer.php
@@ -339,16 +334,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ListFilterer\\\\IndirectWithDirectFilterer\\:\\:mergeChildrenWithUpdates\\(\\) return type has no value type specified in iterable type array\\.$#"
 			count: 1
 			path: src/ListFilterer/IndirectWithDirectFilterer.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\LockDataComparer\\:\\:\\$afterData has no type specified\\.$#"
-			count: 1
-			path: src/LockDataComparer.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\LockDataComparer\\:\\:\\$beforeData has no type specified\\.$#"
-			count: 1
-			path: src/LockDataComparer.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Message\\:\\:__construct\\(\\) has parameter \\$message with no type specified\\.$#"
@@ -496,11 +481,6 @@ parameters:
 			path: src/PrParamsCreator.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:\\$assigneesAllowed has no type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactory\\:\\:getCwd\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/ProcessFactory.php
@@ -514,16 +494,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactoryWrapper\\:\\:getProcess\\(\\) has parameter \\$input with no type specified\\.$#"
 			count: 1
 			path: src/ProcessFactoryWrapper.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:\\$line has no type specified\\.$#"
-			count: 1
-			path: src/ProcessWrapper.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:\\$ourExitCode has no type specified\\.$#"
-			count: 1
-			path: src/ProcessWrapper.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderFactory\\:\\:createFromHost\\(\\) has parameter \\$url with no type specified\\.$#"
@@ -841,27 +811,7 @@ parameters:
 			path: src/Providers/PublicGithubWrapper.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\Providers\\\\PublicGithubWrapper\\:\\:\\$httpClient has no type specified\\.$#"
-			count: 1
-			path: src/Providers/PublicGithubWrapper.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:__construct\\(\\) has parameter \\$token with no type specified\\.$#"
-			count: 1
-			path: src/TokenChooser.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:\\$otherTokens has no type specified\\.$#"
-			count: 1
-			path: src/TokenChooser.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:\\$token has no type specified\\.$#"
-			count: 1
-			path: src/TokenChooser.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\TokenChooser\\:\\:\\$url has no type specified\\.$#"
 			count: 1
 			path: src/TokenChooser.php
 
@@ -1047,11 +997,6 @@ parameters:
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:switchBranch\\(\\) has parameter \\$clean with no type specified\\.$#"
-			count: 1
-			path: src/Updater/BaseUpdater.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposer\\\\Updater\\\\BaseUpdater\\:\\:\\$assigneesAllowed has no type specified\\.$#"
 			count: 1
 			path: src/Updater/BaseUpdater.php
 

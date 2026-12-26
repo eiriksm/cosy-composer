@@ -358,34 +358,16 @@ class CosyComposer
         if (!$this->project) {
             return;
         }
-        $env = $this->project->getEnvString();
-        if (empty($env)) {
-            return;
-        }
-        // One per line.
-        $env_array = preg_split("/\r\n|\n|\r/", $env);
-        if (empty($env_array)) {
-            return;
-        }
-        foreach ($env_array as $env_string) {
-            if (empty($env_string)) {
-                continue;
-            }
-            $env_parts = explode('=', $env_string, 2);
-            if (count($env_parts) != 2) {
-                continue;
-            }
+        foreach ($this->project->getEnvVariables() as $key => $value) {
             // We do not allow to override ENV vars.
-            $key = $env_parts[0];
             $existing_env = getenv($key);
             if ($existing_env) {
                 $this->getLogger()->log('info', new Message("The ENV variable $key was skipped because it exists and can not be overwritten"));
                 continue;
             }
-            $value = $env_parts[1];
             // The value is often a secret, so we only want the name in the log.
             $this->getLogger()->log('info', new Message("Exporting ENV variable $key"));
-            putenv($env_string);
+            putenv("$key=$value");
             $_ENV[$key] = $value;
         }
     }

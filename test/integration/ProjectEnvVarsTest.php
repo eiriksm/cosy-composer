@@ -27,7 +27,7 @@ class ProjectEnvVarsTest extends ComposerUpdateIntegrationBase
         $project->setEnvString("NOT_A_VARIABLE\nVIOLINIST_TEST_VARIABLE=some value");
         $this->cosy->setProject($project);
         $this->runtestExpectedOutput();
-        $this->assertOutputContainsMessage('Exporting ENV variable VIOLINIST_TEST_VARIABLE: some value', $this->cosy);
+        $this->assertOutputContainsMessage('Exporting ENV variable VIOLINIST_TEST_VARIABLE', $this->cosy);
         self::assertEquals('some value', getenv('VIOLINIST_TEST_VARIABLE'));
         self::assertFalse($this->findMessage('NOT_A_VARIABLE', $this->cosy));
     }

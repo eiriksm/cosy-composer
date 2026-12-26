@@ -38,8 +38,11 @@ trait GitCommandsTrait
 
     /**
      * @param UpdateListItem|UpdateListItem[]|null $item
+     * @param \DateTimeImmutable|null $open_since
+     *   When the package got the first of the update requests this one
+     *   replaces, if any are still open.
      */
-    protected function commitFiles($msg, $item = null, string $updateType = 'unknown') : void
+    protected function commitFiles($msg, $item = null, string $updateType = 'unknown', ?\DateTimeImmutable $open_since = null) : void
     {
         $command = array_filter([
             'git', "commit",
@@ -48,7 +51,7 @@ trait GitCommandsTrait
             '-m',
             $msg,
         ]);
-        $metadata = $this->getCommitMetadata($item, $updateType);
+        $metadata = $this->getCommitMetadata($item, $updateType, $open_since);
         if (!empty($metadata)) {
             $command[] = '-m';
             $command[] = sprintf("%s\n%s", Helpers::getCommitMessageSeparator(), Yaml::dump($metadata));
@@ -66,7 +69,7 @@ trait GitCommandsTrait
      * @param UpdateListItem|UpdateListItem[]|null $item
      * @return array<string, mixed>
      */
-    protected function getCommitMetadata($item, string $updateType) : array
+    protected function getCommitMetadata($item, string $updateType, ?\DateTimeImmutable $open_since = null) : array
     {
         $metadata = [
             'violinist_metadata' => [
@@ -74,6 +77,9 @@ trait GitCommandsTrait
                 'type' => $updateType,
             ],
         ];
+        if ($open_since) {
+            $metadata['violinist_metadata']['open_since'] = $open_since->format(\DateTimeInterface::ATOM);
+        }
         if ($item instanceof UpdateListItem) {
             $metadata['update_data'] = [
                 'package' => $item->getPackageName(),
@@ -105,12 +111,12 @@ trait GitCommandsTrait
         return $creator;
     }
 
-    protected function commitFilesForPackage(UpdateListItem $item, Config $config, $is_dev = false) : void
+    protected function commitFilesForPackage(UpdateListItem $item, Config $config, $is_dev = false, ?\DateTimeImmutable $open_since = null) : void
     {
         $this->cleanRepoForCommit();
         $creator = $this->getCommitCreator($config);
         $msg = $creator->generateMessage($item, $is_dev);
-        $this->commitFiles($msg, $item, 'package');
+        $this->commitFiles($msg, $item, 'package', $open_since);
     }
 
     /**

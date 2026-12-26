@@ -1055,8 +1055,15 @@ class CosyComposer
         $this->closePrsForNoLongerRelevantPackages($prs_named, $all_outdated_package_names, $composer_lock_after_installing, $default_branch, $config);
         $is_allowed_out_of_date_pr = [];
         $has_up_to_date_security_pr = [];
+        // Whether each package that is checked is frozen, keyed by its name.
+        $is_frozen = [];
         $one_pr_per_dependency = $config->shouldUseOnePullRequestPerPackage();
         foreach ($data as $delta => $item) {
+            $is_frozen[$item->name] = $this->isFrozenByUpdateRequestAge($item, $config, $prs_named, $security_alerts, $composer_json_data, $direct_with_child_alerts);
+            if ($is_frozen[$item->name]) {
+                unset($data[$delta]);
+                continue;
+            }
             $branch_name = Helpers::createBranchName($item, $one_pr_per_dependency, $config);
             if (in_array($branch_name, $branches_flattened)) {
                 // Is there a PR for this?
@@ -1140,8 +1147,17 @@ class CosyComposer
             $filterer = IndirectWithDirectFilterer::create($composer_lock_after_installing, $composer_json_data);
             // The indirect dependencies are still in the list, and would bring back
             // the direct ones we just skipped. The existing PR already covers those.
-            $data = array_filter($filterer->filter($data), function ($item) use ($has_up_to_date_security_pr) {
-                return !isset($has_up_to_date_security_pr[$item->name]);
+            // The same goes for frozen packages. A direct dependency that is only
+            // outdated through its indirect dependencies is new in the list, so it
+            // is checked for freezing here.
+            $data = array_filter($filterer->filter($data), function ($item) use ($has_up_to_date_security_pr, &$is_frozen, $config, $prs_named, $security_alerts, $composer_json_data, $direct_with_child_alerts) {
+                if (isset($has_up_to_date_security_pr[$item->name])) {
+                    return false;
+                }
+                if (!isset($is_frozen[$item->name])) {
+                    $is_frozen[$item->name] = $this->isFrozenByUpdateRequestAge($item, $config, $prs_named, $security_alerts, $composer_json_data, $direct_with_child_alerts);
+                }
+                return !$is_frozen[$item->name];
             });
         }
         if (!count($data)) {
@@ -1257,6 +1273,47 @@ class CosyComposer
                 $this->log(sprintf('The project uses a custom vendor-dir (%s). Extends configs are only looked up in the vendor folder next to composer.json, so an extends package installed in the custom vendor-dir will not be found', $vendor_dir));
             }
         }
+    }
+
+    /**
+     * Whether to leave a package alone because its update request is too old.
+     *
+     * With number_of_concurrent_updates and maximum_update_request_age set, a
+     * package that has had an open update request for longer than that is
+     * frozen: the update request no longer counts toward the limit and is not
+     * updated, and the package gets no new update request for newer versions,
+     * until someone closes or merges it. Security updates are never frozen,
+     * also when the security alert is for an indirect dependency that is
+     * updated with the package.
+     *
+     * @param array<mixed> $security_alerts
+     * @param mixed $composer_json_data
+     * @param array<string, bool> $direct_with_child_alerts
+     *   Direct dependencies that would be updated because of an indirect
+     *   dependency with a security alert.
+     */
+    private function isFrozenByUpdateRequestAge(\stdClass $item, Config $config, NamedPrs $prs_named, array $security_alerts, $composer_json_data, array $direct_with_child_alerts) : bool
+    {
+        if (!$config->getNumberOfAllowedPrs()) {
+            return false;
+        }
+        $package_name_in_composer_json = Helpers::getComposerJsonNameOrFallback($composer_json_data, $item->name, $this->composerJsonDir);
+        $maximum_age = $config->getConfigForPackage($package_name_in_composer_json)->getMaximumUpdateRequestAge();
+        if ($maximum_age === '') {
+            return false;
+        }
+        $open_since = $prs_named->getOpenSinceForPackage($item->name);
+        if (!$open_since || !UpdateRequestAge::isOlderThan($open_since, $maximum_age, new \DateTimeImmutable())) {
+            return false;
+        }
+        if (isset($security_alerts[$package_name_in_composer_json]) || isset($security_alerts[$item->name]) || isset($direct_with_child_alerts[$item->name])) {
+            $this->log(sprintf('Not freezing %s, even though it has had an open update request since %s, longer than maximum_update_request_age (%s), because it is a security update', $item->name, $open_since->format('Y-m-d'), $maximum_age));
+            return false;
+        }
+        $this->log(sprintf('Skipping %s because it has had an open update request since %s, longer than maximum_update_request_age (%s). It no longer counts toward number_of_concurrent_updates. Close or merge it to get a new one.', $item->name, $open_since->format('Y-m-d'), $maximum_age), Message::PR_EXISTS, [
+            'package' => $item->name,
+        ]);
+        return true;
     }
 
     protected function handleUpdateAll($initial_composer_lock_data, $composer_lock_after_installing, $alerts, Config $config, $default_base, $default_branch, NamedPrs $prs_named) : void

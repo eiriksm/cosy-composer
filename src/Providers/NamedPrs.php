@@ -58,6 +58,11 @@ class NamedPrs
                 return;
             }
             if (!empty($yaml["update_data"]["package"]) && is_string($yaml["update_data"]["package"])) {
+                // An update request that replaced one that was still open
+                // records when the first of them was opened.
+                if (isset($yaml["violinist_metadata"]["open_since"])) {
+                    $pr_data['open_since'] = $yaml["violinist_metadata"]["open_since"];
+                }
                 if (empty($this->knownPackagePrs[$yaml["update_data"]["package"]])) {
                     $this->knownPackagePrs[$yaml["update_data"]["package"]] = [];
                 }
@@ -140,5 +145,47 @@ class NamedPrs
             $relevant_prs = $this->knownPackagePrs[$package];
         }
         return $relevant_prs;
+    }
+
+    /**
+     * When the package got the first of the update requests that are open now.
+     *
+     * Uses the creation time of each open update request for the package, or
+     * the open_since time from its commit metadata when it replaced one that
+     * was still open. Null when the package has no open update request with
+     * a usable time.
+     */
+    public function getOpenSinceForPackage(string $package) : ?\DateTimeImmutable
+    {
+        $open_since = null;
+        foreach ($this->getPrsFromPackage($package) as $pr) {
+            foreach ([$pr['open_since'] ?? null, $pr['created_at'] ?? null] as $value) {
+                $date = self::createDate($value);
+                if ($date && (!$open_since || $date < $open_since)) {
+                    $open_since = $date;
+                }
+            }
+        }
+        return $open_since;
+    }
+
+    /**
+     * @param mixed $value
+     *   A date string, or a Unix timestamp (YAML reads an unquoted date as
+     *   one).
+     */
+    private static function createDate($value) : ?\DateTimeImmutable
+    {
+        if (is_int($value)) {
+            return new \DateTimeImmutable('@' . $value);
+        }
+        if (!is_string($value) || $value === '') {
+            return null;
+        }
+        try {
+            return new \DateTimeImmutable($value);
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 }

@@ -185,6 +185,8 @@ abstract class BaseUpdater implements UpdaterInterface
 
     /**
      * Executes a command.
+     *
+     * @param string[] $command
      */
     protected function execCommand(array $command, $log = true, $timeout = 120, $env = [])
     {
@@ -341,7 +343,7 @@ abstract class BaseUpdater implements UpdaterInterface
      * @param $package_name
      * @param $pre_update_data
      * @param $post_update_data
-     * @return array
+     * @return string[]
      * @throws \Exception
      */
     public function getReleaseLinks($lockdata, $package_name, $pre_update_data, $post_update_data) : array

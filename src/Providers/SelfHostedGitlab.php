@@ -9,7 +9,8 @@ class SelfHostedGitlab extends Gitlab
 {
 
     /**
-     * {@inheritdoc}
+     * @param array<string, int|string> $url
+     *   The URL of the instance, as returned by parse_url().
      */
     public function __construct(Client $client, array $url)
     {

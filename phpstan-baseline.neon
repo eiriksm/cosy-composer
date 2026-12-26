@@ -1466,11 +1466,6 @@ parameters:
 			path: test/integration/AutomergeMethodTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeMethodTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeMethodTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeMethodTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeMethodTest.php
@@ -1482,11 +1477,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityNoUpdateTest\\:\\:\\$hasAutoMerge has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeSecurityNoUpdateTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityNoUpdateTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeSecurityNoUpdateTest.php
 
@@ -1506,11 +1496,6 @@ parameters:
 			path: test/integration/AutomergeSecurityUpdateTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityUpdateTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeSecurityUpdateTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityUpdateTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeSecurityUpdateTest.php
@@ -1522,11 +1507,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeTest\\:\\:\\$hasAutoMerge has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeTest.php
 
@@ -1546,11 +1526,6 @@ parameters:
 			path: test/integration/AutomergeUpdateAllSecNoUpdateTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecNoUpdateTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllSecNoUpdateTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecNoUpdateTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeUpdateAllSecNoUpdateTest.php
@@ -1566,11 +1541,6 @@ parameters:
 			path: test/integration/AutomergeUpdateAllSecTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllSecTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeUpdateAllSecTest.php
@@ -1582,11 +1552,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllTest\\:\\:\\$hasAutoMerge has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeUpdateAllTest.php
 
@@ -2236,11 +2201,6 @@ parameters:
 			path: test/integration/LabelsNoUpdateTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsNoUpdateTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/LabelsNoUpdateTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsNoUpdateTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
 			count: 1
 			path: test/integration/LabelsNoUpdateTest.php
@@ -2257,11 +2217,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsTest\\:\\:\\$expectedLabelAdding has no type specified\\.$#"
-			count: 1
-			path: test/integration/LabelsTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
 			count: 1
 			path: test/integration/LabelsTest.php
 
@@ -2547,11 +2502,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectWithDirectTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectWithDirectTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectWithDirectTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectWithDirectTest.php
 

@@ -27,7 +27,6 @@ class UpdateIndirectWithDirectTest extends ComposerUpdateIntegrationBase
 {
     protected ?string $composerAssetFiles = 'composer.indirect.direct.multiple_options';
     protected $hasUpdatedPsrLog = false;
-    protected $hasUpdatedPsrCache = false;
     protected ?string $packageForUpdateOutput = 'drupal/recaptcha';
     protected $checkPrUrl = true;
 

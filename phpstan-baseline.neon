@@ -226,86 +226,6 @@ parameters:
 			path: src/CosyComposer.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchName\\(\\) has parameter \\$config with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchName\\(\\) has parameter \\$item with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchName\\(\\) has parameter \\$one_per_package with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchNameFromVersions\\(\\) has parameter \\$config with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchNameFromVersions\\(\\) has parameter \\$package with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchNameFromVersions\\(\\) has parameter \\$version_from with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:createBranchNameFromVersions\\(\\) has parameter \\$version_to with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:getComposerJsonName\\(\\) has parameter \\$cdata with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:getComposerJsonName\\(\\) has parameter \\$name with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:getComposerJsonName\\(\\) has parameter \\$tmp_dir with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:handleAutoMerge\\(\\) has parameter \\$pullRequest with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:handleAutoMerge\\(\\) has parameter \\$security_update with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:handleLabels\\(\\) has parameter \\$pullRequest with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:handleLabels\\(\\) has parameter \\$security_update with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:shouldUpdatePr\\(\\) has parameter \\$branch_name with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Helpers\\:\\:shouldUpdatePr\\(\\) has parameter \\$pr_params with no type specified\\.$#"
-			count: 1
-			path: src/Helpers.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ListFilterer\\\\IndirectWithDirectFilterer\\:\\:__construct\\(\\) has parameter \\$composer_json with no type specified\\.$#"
 			count: 1
 			path: src/ListFilterer/IndirectWithDirectFilterer.php
@@ -349,16 +269,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposer\\\\LockDataComparer\\:\\:\\$beforeData has no type specified\\.$#"
 			count: 1
 			path: src/LockDataComparer.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Message\\:\\:__construct\\(\\) has parameter \\$message with no type specified\\.$#"
-			count: 1
-			path: src/Message.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Message\\:\\:__construct\\(\\) has parameter \\$type with no type specified\\.$#"
-			count: 1
-			path: src/Message.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:checkDirectory\\(\\) has parameter \\$dir with no type specified\\.$#"
@@ -506,16 +416,6 @@ parameters:
 			path: src/ProcessFactory.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactory\\:\\:getProcess\\(\\) has parameter \\$input with no type specified\\.$#"
-			count: 1
-			path: src/ProcessFactory.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProcessFactoryWrapper\\:\\:getProcess\\(\\) has parameter \\$input with no type specified\\.$#"
-			count: 1
-			path: src/ProcessFactoryWrapper.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:\\$line has no type specified\\.$#"
 			count: 1
 			path: src/ProcessWrapper.php
@@ -524,11 +424,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposer\\\\ProcessWrapper\\:\\:\\$ourExitCode has no type specified\\.$#"
 			count: 1
 			path: src/ProcessWrapper.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderFactory\\:\\:createFromHost\\(\\) has parameter \\$url with no type specified\\.$#"
-			count: 1
-			path: src/ProviderFactory.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\ProviderInterface\\:\\:closePullRequestWithComment\\(\\) has parameter \\$comment with no type specified\\.$#"
@@ -1151,52 +1046,7 @@ parameters:
 			path: src/Updater/IndividualUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$alerts with no type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$cdata with no type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$data with no type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$default_base with no type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$default_branch with no type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$hostname with no type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$initial_lock_file_data with no type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$is_allowed_out_of_date_pr with no type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$lockdata with no type specified\\.$#"
-			count: 1
-			path: src/Updater/IndividualUpdater.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\IndividualUpdater\\:\\:handleUpdate\\(\\) has parameter \\$one_pr_per_dependency with no type specified\\.$#"
 			count: 1
 			path: src/Updater/IndividualUpdater.php
 
@@ -1256,52 +1106,7 @@ parameters:
 			path: src/Updater/IndividualUpdater.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$alerts with no type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$cdata with no type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$data with no type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$default_base with no type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$default_branch with no type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$hostname with no type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$initial_lock_file_data with no type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$is_allowed_out_of_date_pr with no type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$lockdata with no type specified\\.$#"
-			count: 1
-			path: src/Updater/UpdaterInterface.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\Updater\\\\UpdaterInterface\\:\\:handleUpdate\\(\\) has parameter \\$one_pr_per_dependency with no type specified\\.$#"
 			count: 1
 			path: src/Updater/UpdaterInterface.php
 

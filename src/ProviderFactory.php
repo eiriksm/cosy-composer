@@ -11,6 +11,9 @@ use Violinist\Slug\Slug;
 
 class ProviderFactory
 {
+    /**
+     * @param array<string, int|string> $url
+     */
     public function createFromHost(Slug $slug, $url) : ProviderInterface
     {
         $host = $slug->getProvider();

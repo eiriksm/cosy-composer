@@ -40,7 +40,7 @@ class PrParamsCreator
      *
      * @param \eiriksm\ViolinistMessages\UpdateListItem[] $update_list
      */
-    public function createBody($item, $post_update_data, $changelog = null, $security_update = false, array $update_list = [], $changed_files = [], $release_notes_for_package = [], ?string $repo_url = null)
+    public function createBody($item, $post_update_data, $changelog = null, $security_update = false, array $update_list = [], $changed_files = [], $release_notes_for_package = [], ?string $repo_url = null) : string
     {
         $update = new ViolinistUpdate();
         $update->setName($item->name);

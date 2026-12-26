@@ -2,6 +2,7 @@
 
 namespace eiriksm\CosyComposer;
 
+use Symfony\Component\Process\Process;
 use Violinist\SymfonyCloudSecurityChecker\SecurityChecker;
 
 class NativeComposerChecker extends SecurityChecker
@@ -71,7 +72,7 @@ class NativeComposerChecker extends SecurityChecker
     /**
      * @param string[] $command
      */
-    protected function getProcess(array $command)
+    protected function getProcess(array $command) : Process
     {
         $env = [
             'PATH' => __DIR__ . '/../../../../vendor/bin' . ':' . getenv('PATH'),

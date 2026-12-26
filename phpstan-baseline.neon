@@ -366,17 +366,7 @@ parameters:
 			path: src/NativeComposerChecker.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:getProcess\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/NativeComposerChecker.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:cleanupBody\\(\\) has parameter \\$body with no type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:createBody\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/PrParamsCreator.php
 

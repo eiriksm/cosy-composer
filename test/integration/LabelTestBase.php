@@ -12,9 +12,18 @@ use Violinist\ProjectData\ProjectData;
  */
 abstract class LabelTestBase extends ComposerUpdateIntegrationBase
 {
+    /**
+     * @var bool
+     */
     protected $isUpdate = false;
 
+    /**
+     * @var string[]
+     */
     protected $labelsAdded = [];
+    /**
+     * @var bool
+     */
     protected $expectedLabelAdding = false;
 
     protected function getBranchesFlattened() : array

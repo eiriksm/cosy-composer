@@ -14,7 +14,13 @@ class CommitMessageTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForFromUpdateOutput = '1.0.0';
     protected ?string $packageVersionForToUpdateOutput = '1.0.2';
     protected ?string $composerAssetFiles = 'composer-commit';
+    /**
+     * @var bool
+     */
     protected $hasCorrectCommit = false;
+    /**
+     * @var string
+     */
     protected $commitCommand = '';
 
     public function tearDown() : void

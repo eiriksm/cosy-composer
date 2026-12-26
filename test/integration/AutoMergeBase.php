@@ -8,6 +8,9 @@ use Violinist\Slug\Slug;
 
 abstract class AutoMergeBase extends ComposerUpdateIntegrationBase
 {
+    /**
+     * @var bool
+     */
     protected $isUpdate = false;
 
     protected function getBranchesFlattened() : array

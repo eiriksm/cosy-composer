@@ -15,6 +15,10 @@ class ProcessWrapper extends Process
 
     protected $line;
 
+    /**
+     * @param string[] $command
+     * @param array<string, mixed>|null $env
+     */
     public function __construct(array $command, ?string $cwd = null, ?array $env = null, $input = null, ?float $timeout = 60)
     {
         parent::__construct($command, $cwd, $env, $input, $timeout);
@@ -29,6 +33,9 @@ class ProcessWrapper extends Process
         $this->executor = $executor;
     }
 
+    /**
+     * @param array<string, mixed> $env
+     */
     public function run(?callable $callback = null, array $env = []) : int
     {
         $env = 1 < \func_num_args() ? func_get_arg(1) : null;

@@ -10,7 +10,6 @@ use eiriksm\CosyComposer\Providers\NamedPrs;
 class AutomergeUpdateAllSecNoUpdateTest extends AutoMergeBase
 {
     protected ?string $composerAssetFiles = 'composer.automerge_update_all_sec';
-    protected $hasUpdatedPsrLog = false;
     protected ?string $packageForUpdateOutput = 'psr/log';
     protected ?string $packageVersionForFromUpdateOutput = '1.1.3';
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';

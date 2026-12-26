@@ -383,7 +383,8 @@ class CosyComposer
                 continue;
             }
             $value = $env_parts[1];
-            $this->getLogger()->log('info', new Message("Exporting ENV variable $key: $value"));
+            // The value is often a secret, so we only want the name in the log.
+            $this->getLogger()->log('info', new Message("Exporting ENV variable $key"));
             putenv($env_string);
             $_ENV[$key] = $value;
         }

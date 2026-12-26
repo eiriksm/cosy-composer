@@ -48,10 +48,9 @@ class IndirectWithDirectFilterer implements FilterInterface
         $lock_data = ComposerLockData::createFromString(json_encode($this->lockData));
         $list_of_lists = array_map(function (IndirectWithDirectFilterListItem $list_item) use ($lock_data) {
             $return = [];
+            // The reasons are always packages in composer.json, since
+            // findRequiresForPackage() only returns those.
             foreach ($list_item->getReasons() as $reason) {
-                if (!$this->isInComposerJson($reason->name)) {
-                    continue;
-                }
                 $package = $lock_data->getPackageData($reason->name);
                 $return[] = (object) [
                     'name' => $reason->name,
@@ -73,12 +72,6 @@ class IndirectWithDirectFilterer implements FilterInterface
         // think is the plan behind this loop here.
         foreach ($list_of_lists as $list_list) {
             foreach ($list_list as $item) {
-                if (empty($item->child_with_update)) {
-                    continue;
-                }
-                if (empty($item->name)) {
-                    continue;
-                }
                 if ($item->child_with_update !== $item->name) {
                     continue;
                 }

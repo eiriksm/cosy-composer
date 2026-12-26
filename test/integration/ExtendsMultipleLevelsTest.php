@@ -21,6 +21,10 @@ class ExtendsMultipleLevelsTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('The chain of extends is "vendor/shared-violinist-drupal" -> "violinist-drupal-config.json" -> "vendor/shared-violinist-common" -> "violinist-base-config.json"', $this->cosy);
     }
 
+    /**
+     * @param string $dir
+     * @param string $filename
+     */
     protected function createComposerFileFromFixtures($dir, $filename) : void
     {
         // Root config that extends shared-violinist-drupal

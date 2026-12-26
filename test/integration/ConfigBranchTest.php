@@ -25,7 +25,7 @@ class ConfigBranchTest extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider getEnvVariations
      */
-    public function testConfigBranch($env) : void
+    public function testConfigBranch(string $env) : void
     {
         $project = new ProjectData();
         $project->setEnvString($env);

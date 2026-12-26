@@ -8,16 +8,18 @@ use PHPUnit\Framework\TestCase;
 class LockDataComparerTest extends TestCase
 {
     /**
+     * @param \eiriksm\ViolinistMessages\UpdateListItem[] $expected_update_list
+     *
      * @dataProvider getTestLockData
      */
-    public function testLockData(\stdClass $before, \stdClass $after, $expected_update_list) : void
+    public function testLockData(\stdClass $before, \stdClass $after, array $expected_update_list) : void
     {
         $comparer = new LockDataComparer($before, $after);
         self::assertEquals($expected_update_list, $comparer->getUpdateList());
     }
 
     /**
-     * @return array<int, array{\stdClass, \stdClass, mixed}>
+     * @return array<int, array{\stdClass, \stdClass, \eiriksm\ViolinistMessages\UpdateListItem[]}>
      */
     public function getTestLockData() : array
     {

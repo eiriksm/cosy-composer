@@ -10,7 +10,7 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider getDrupalUpdatesAndSec
      */
-    public function testDrupalSecUpdates($version, $package, $sec) : void
+    public function testDrupalSecUpdates(string $version, string $package, bool $sec) : void
     {
         $composer_contents = json_encode([
             'require' => [
@@ -57,13 +57,13 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
         return ["composer", "require", '-n', '--no-ansi', "$package:$new_version", '--update-with-dependencies'];
     }
 
-    public function placeUpdatedLockFile($version, $package) : void
+    public function placeUpdatedLockFile(string $version, string $package) : void
     {
         $new_version = $this->incrementVersion($version);
         $this->placeComposerLock($new_version, $package);
     }
 
-    public function placeComposerLock($version, $package) : void
+    public function placeComposerLock(string $version, string $package) : void
     {
         $lock_contents = json_encode([
             'packages-dev' => [],
@@ -83,7 +83,7 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
         file_put_contents($lock_file, $lock_contents);
     }
 
-    protected function incrementVersion($version) : string
+    protected function incrementVersion(string $version) : string
     {
         $version_array = explode('.', $version);
         $key = 2;
@@ -95,7 +95,7 @@ class DrupalRuntimeSecUpdateTest extends ComposerUpdateIntegrationBase
         return $new_version;
     }
 
-    protected function getMockOutputWithUpdates($package, $version) : void
+    protected function getMockOutputWithUpdates(string $package, string $version) : void
     {
         $new_version = $this->incrementVersion($version);
         $this->getMockOutputWithUpdate($package, $version, $new_version);

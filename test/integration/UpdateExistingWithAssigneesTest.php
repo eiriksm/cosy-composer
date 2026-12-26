@@ -17,9 +17,11 @@ class UpdateExistingWithAssigneesTest extends ComposerUpdateIntegrationBase
     protected ?string $composerAssetFiles = 'composer.update_assignees';
 
     /**
+     * @param class-string<\Throwable> $exception_class
+     *
      * @dataProvider exceptionDataProvider
      */
-    public function testPrUpdatedWhenConflict($exception_class) : void
+    public function testPrUpdatedWhenConflict(string $exception_class) : void
     {
         $project = new ProjectData();
         $project->setRoles(['agency']);

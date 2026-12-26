@@ -1766,26 +1766,6 @@ parameters:
 			path: test/integration/BitbucketIntegrationTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListFromExtendTest\\:\\:massageComposerJson\\(\\) has parameter \\$composer_contents with no type specified\\.$#"
-			count: 1
-			path: test/integration/BlockListFromExtendTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListTest\\:\\:massageComposerJson\\(\\) has parameter \\$composer_contents with no type specified\\.$#"
-			count: 1
-			path: test/integration/BlockListTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListTest\\:\\:testNoUpdatesBecauseBlockListedWildcard\\(\\) has parameter \\$opt with no type specified\\.$#"
-			count: 1
-			path: test/integration/BlockListTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BlockListTest\\:\\:testNoUpdatesBecauseBlocklisted\\(\\) has parameter \\$opt with no type specified\\.$#"
-			count: 1
-			path: test/integration/BlockListTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/BranchPrefixOnePerTest.php
@@ -2021,21 +2001,6 @@ parameters:
 			path: test/integration/ComposerUpdateUpdateTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ConfigBranchTest\\:\\:testConfigBranch\\(\\) has parameter \\$env with no type specified\\.$#"
-			count: 1
-			path: test/integration/ConfigBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DefaultBranchTest\\:\\:testUpdates\\(\\) has parameter \\$expected_default_branch with no type specified\\.$#"
-			count: 1
-			path: test/integration/DefaultBranchTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DefaultBranchTest\\:\\:testUpdates\\(\\) has parameter \\$set_security with no type specified\\.$#"
-			count: 1
-			path: test/integration/DefaultBranchTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\DevDepsRemovedIndirectTest\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/DevDepsRemovedIndirectTest.php
@@ -2049,76 +2014,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalContribGroupRuleTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/DrupalContribGroupRuleTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:getMockOutputWithUpdates\\(\\) has parameter \\$package with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:getMockOutputWithUpdates\\(\\) has parameter \\$version with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:incrementVersion\\(\\) has parameter \\$version with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeComposerLock\\(\\) has parameter \\$package with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeComposerLock\\(\\) has parameter \\$version with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeUpdatedLockFile\\(\\) has parameter \\$package with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:placeUpdatedLockFile\\(\\) has parameter \\$version with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:testDrupalSecUpdates\\(\\) has parameter \\$package with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:testDrupalSecUpdates\\(\\) has parameter \\$sec with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalRuntimeSecUpdateTest\\:\\:testDrupalSecUpdates\\(\\) has parameter \\$version with no type specified\\.$#"
-			count: 1
-			path: test/integration/DrupalRuntimeSecUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ExtendsMultipleLevelsTest\\:\\:createComposerFileFromFixtures\\(\\) has parameter \\$dir with no type specified\\.$#"
-			count: 1
-			path: test/integration/ExtendsMultipleLevelsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\ExtendsMultipleLevelsTest\\:\\:createComposerFileFromFixtures\\(\\) has parameter \\$filename with no type specified\\.$#"
-			count: 1
-			path: test/integration/ExtendsMultipleLevelsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FakeGitlab\\:\\:getDefaultBase\\(\\) has parameter \\$default_branch with no type specified\\.$#"
-			count: 1
-			path: test/integration/FakeGitlab.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FakeGitlab\\:\\:getdefaultBranch\\(\\) has parameter \\$slug with no type specified\\.$#"
-			count: 1
-			path: test/integration/FakeGitlab.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\FakeGitlabClient\\:\\:appendCall\\(\\) has parameter \\$call with no type specified\\.$#"
@@ -2526,17 +2421,7 @@ parameters:
 			path: test/integration/UpdateConcurrentTwoTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateExistingWithAssigneesTest\\:\\:testPrUpdatedWhenConflict\\(\\) has parameter \\$exception_class with no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateExistingWithAssigneesTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateGitlabAssigneesTest\\:\\:getMockProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateGitlabAssigneesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateGitlabAssigneesTest\\:\\:testPrUpdatedWhenConflict\\(\\) has parameter \\$exception_class with no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateGitlabAssigneesTest.php
 
@@ -2664,21 +2549,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue145Test\\:\\:\\$numberOfIstalls has no type specified\\.$#"
 			count: 1
 			path: test/integration/issues/Issue145Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue200Test\\:\\:createUpdateJsonFromData\\(\\) has parameter \\$new_version with no type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue200Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue200Test\\:\\:createUpdateJsonFromData\\(\\) has parameter \\$package with no type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue200Test.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue200Test\\:\\:createUpdateJsonFromData\\(\\) has parameter \\$version with no type specified\\.$#"
-			count: 1
-			path: test/integration/issues/Issue200Test.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\issues\\\\Issue211Test\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -2961,11 +2831,6 @@ parameters:
 			path: test/unit/ListFilterer/IndirectWithDirectTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\LockDataComparerTest\\:\\:testLockData\\(\\) has parameter \\$expected_update_list with no type specified\\.$#"
-			count: 1
-			path: test/unit/LockDataComparerTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\NamedPrsTest\\:\\:testFromCommit\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/NamedPrsTest.php
@@ -2994,16 +2859,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\PrParamsTest\\:\\:testPrParamsForGroup\\(\\) has parameter \\$expected with no type specified\\.$#"
 			count: 1
 			path: test/unit/PrParamsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProviderFactoryTest\\:\\:testCreateFromHost\\(\\) has parameter \\$class with no type specified\\.$#"
-			count: 1
-			path: test/unit/ProviderFactoryTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\ProviderFactoryTest\\:\\:testCreateFromHost\\(\\) has parameter \\$url with no type specified\\.$#"
-			count: 1
-			path: test/unit/ProviderFactoryTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\GithubProviderTest\\:\\:testCreateFork\\(\\) has no return type specified\\.$#"
@@ -3274,28 +3129,3 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\Providers\\\\PublicGithubWrapperTest\\:\\:testUpdatePullRequestWrongStatusCode\\(\\) has parameter \\$mock_response with no type specified\\.$#"
 			count: 1
 			path: test/unit/Providers/PublicGithubWrapperTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\TokenChooserTest\\:\\:testTokenChooser\\(\\) has parameter \\$check_url with no type specified\\.$#"
-			count: 1
-			path: test/unit/TokenChooserTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\TokenChooserTest\\:\\:testTokenChooser\\(\\) has parameter \\$expected with no type specified\\.$#"
-			count: 1
-			path: test/unit/TokenChooserTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\TokenChooserTest\\:\\:testTokenChooser\\(\\) has parameter \\$extra_tokens with no type specified\\.$#"
-			count: 1
-			path: test/unit/TokenChooserTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\TokenChooserTest\\:\\:testTokenChooser\\(\\) has parameter \\$main_token with no type specified\\.$#"
-			count: 1
-			path: test/unit/TokenChooserTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\TokenChooserTest\\:\\:testTokenChooser\\(\\) has parameter \\$main_url with no type specified\\.$#"
-			count: 1
-			path: test/unit/TokenChooserTest.php

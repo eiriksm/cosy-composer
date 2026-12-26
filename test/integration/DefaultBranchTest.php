@@ -14,7 +14,7 @@ class DefaultBranchTest extends ComposerUpdateIntegrationBase
     /**
      * @dataProvider defaultBranchProvider
      */
-    public function testUpdates($set_security, $expected_default_branch) : void
+    public function testUpdates(bool $set_security, string $expected_default_branch) : void
     {
         if ($set_security) {
             $checker = $this->createMock(SecurityChecker::class);

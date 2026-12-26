@@ -13,9 +13,11 @@ use Violinist\Slug\Slug;
 class ProviderFactoryTest extends TestCase
 {
     /**
+     * @param class-string $class
+     *
      * @dataProvider getHostAndClass
      */
-    public function testCreateFromHost($url, $class) : void
+    public function testCreateFromHost(string $url, string $class) : void
     {
         $pf = new ProviderFactory();
         $slug = Slug::createFromUrl($url);

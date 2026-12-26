@@ -13,7 +13,7 @@ class BlockListTest extends ComposerUpdateIntegrationBase
      *
      * @dataProvider getBlockListOptions
      */
-    public function testNoUpdatesBecauseBlocklisted($opt) : void
+    public function testNoUpdatesBecauseBlocklisted(string $opt) : void
     {
         $composer_contents = '{"require": {"drupal/core": "8.0.0"}, "extra": {"violinist": { "' . $opt . '": ["eiriksm/fake-package"]}}}';
         $this->massageComposerJson($composer_contents);
@@ -28,7 +28,7 @@ class BlockListTest extends ComposerUpdateIntegrationBase
      *
      * @dataProvider getBlockListOptions
      */
-    public function testNoUpdatesBecauseBlockListedWildcard($opt) : void
+    public function testNoUpdatesBecauseBlockListedWildcard(string $opt) : void
     {
         $composer_contents = '{"require": {"drupal/core": "8.0.0"}, "extra": {"violinist": { "' . $opt . '": ["eiriksm/*"]}}}';
         $this->massageComposerJson($composer_contents);
@@ -38,7 +38,7 @@ class BlockListTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('No updates found', $this->cosy);
     }
 
-    protected function massageComposerJson(&$composer_contents) : void
+    protected function massageComposerJson(string &$composer_contents) : void
     {
         // This is a no-op for now. It's here for the base class.
     }

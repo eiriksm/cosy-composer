@@ -7,7 +7,6 @@ namespace eiriksm\CosyComposerTest\integration;
  */
 class DevDepsRemovedIndirectTest extends ComposerUpdateIntegrationBase
 {
-    protected $usesDirect = false;
     protected ?string $packageForUpdateOutput = 'psr/log';
     protected ?string $packageVersionForFromUpdateOutput = '1.0.1';
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';

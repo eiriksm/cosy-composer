@@ -29,7 +29,6 @@ class UpdateIndirectWithDirectTest extends ComposerUpdateIntegrationBase
     protected $hasUpdatedPsrLog = false;
     protected $hasUpdatedPsrCache = false;
     protected ?string $packageForUpdateOutput = 'drupal/recaptcha';
-    protected $usesDirect = false;
     protected $checkPrUrl = true;
 
     public function testUpdateCorrectOne() : void

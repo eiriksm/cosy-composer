@@ -18,7 +18,6 @@ class AutomergeUpdateAllSecTest extends AutoMergeBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected $hasAutoMerge = true;
     protected $checkPrUrl = true;
-    protected $usesDirect = false;
 
     public function setUp() : void
     {

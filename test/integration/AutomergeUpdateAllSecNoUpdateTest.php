@@ -17,7 +17,6 @@ class AutomergeUpdateAllSecNoUpdateTest extends AutoMergeBase
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected $hasAutoMerge = false;
     protected $checkPrUrl = true;
-    protected $usesDirect = false;
 
     protected function getPrsNamed() : NamedPrs
     {

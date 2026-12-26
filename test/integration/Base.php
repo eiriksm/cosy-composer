@@ -18,8 +18,6 @@ abstract class Base extends TestCase
     use GetCosyTrait;
     use GetExecuterTrait;
 
-    protected $usesDirect = true;
-
     protected $defaultSha = '123';
 
     protected $updateJson;

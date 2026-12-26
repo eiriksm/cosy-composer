@@ -884,10 +884,6 @@ class CosyComposer
         // wildcard block list) through its own config->blocklist.
         foreach ($data as $delta => $item) {
             $block_list = $config->getConfigForPackage($item->name)->getBlockList();
-            if (!is_array($block_list)) {
-                $this->log('The format for the package block list was not correct. Expected an array, got ' . gettype($block_list), Message::VIOLINIST_ERROR);
-                continue;
-            }
             if (in_array($item->name, $block_list)) {
                 $this->log(sprintf('Skipping update of %s because it is on the block list', $item->name), Message::BLACKLISTED, [
                     'package' => $item->name,

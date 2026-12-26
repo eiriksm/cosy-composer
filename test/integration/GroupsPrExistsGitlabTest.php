@@ -8,7 +8,10 @@ use Violinist\Slug\Slug;
 class GroupsPrExistsGitlabTest extends GroupsPrExistsTest
 {
 
-    protected function createPullRequest(Slug $slug, array $params)
+    /**
+     * @return array<string, mixed>
+     */
+    protected function createPullRequest(Slug $slug, array $params) : array
     {
         throw new RuntimeException('The PR exists already yeah');
     }

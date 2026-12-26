@@ -17,7 +17,7 @@ class UpdateGitlabAssigneesTest extends UpdateExistingWithAssigneesTest
         parent::setUp();
     }
 
-    protected function getMockProvider()
+    protected function getMockProvider() : FakeGitlab
     {
         if (!$this->myProvider instanceof FakeGitlab) {
             $this->myProvider = new FakeGitlab(new FakeGitlabClient());

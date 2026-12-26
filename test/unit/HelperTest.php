@@ -18,7 +18,7 @@ class HelperTest extends TestCase
      *
      * @dataProvider branchNameProvider
      */
-    public function testBranchName($item, $one_per_package, $config, $expected)
+    public function testBranchName($item, $one_per_package, $config, $expected) : void
     {
         $this->assertEquals($expected, Helpers::createBranchName($item, $one_per_package, $config));
     }
@@ -28,7 +28,7 @@ class HelperTest extends TestCase
      *
      * @dataProvider branchNameProviderGroup
      */
-    public function testGroupBranch(\stdClass $rule, Config $config, $expected)
+    public function testGroupBranch(\stdClass $rule, Config $config, $expected) : void
     {
         self::assertEquals($expected, Helpers::createBranchNameForGroup($rule, $config));
     }
@@ -170,7 +170,10 @@ class HelperTest extends TestCase
         ];
     }
 
-    public static function branchNameProvider()
+    /**
+     * @return array<int, array{\stdClass, bool, Config|null, string}>
+     */
+    public static function branchNameProvider() : array
     {
         return [
             [
@@ -228,7 +231,10 @@ class HelperTest extends TestCase
         ];
     }
 
-    public static function branchNameProviderGroup()
+    /**
+     * @return array<int, array{\stdClass, Config, string}>
+     */
+    public static function branchNameProviderGroup() : array
     {
         return [
             [
@@ -332,7 +338,7 @@ class HelperTest extends TestCase
     /**
      * @dataProvider composerOutdatedCommandProvider
      */
-    public function testCreateComposerOutdatedCommandFromConfig($outdated_flag, $direct, $expected)
+    public function testCreateComposerOutdatedCommandFromConfig($outdated_flag, $direct, $expected) : void
     {
         $config = $this->getMockBuilder(Config::class)
             ->disableOriginalConstructor()
@@ -349,12 +355,15 @@ class HelperTest extends TestCase
     /**
      * @dataProvider shouldUpdatePrProvider
      */
-    public function testShouldUpdatePr($branch_name, $pr_params, NamedPrs $prs_named, $expected)
+    public function testShouldUpdatePr($branch_name, $pr_params, NamedPrs $prs_named, $expected) : void
     {
         self::assertSame($expected, Helpers::shouldUpdatePr($branch_name, $pr_params, $prs_named));
     }
 
-    public static function shouldUpdatePrProvider()
+    /**
+     * @return array<string, array{string, array<string, string>, NamedPrs, bool}>
+     */
+    public static function shouldUpdatePrProvider() : array
     {
         $base_pr = [
             'head' => ['ref' => 'my-branch'],
@@ -509,7 +518,10 @@ class HelperTest extends TestCase
         return $logger;
     }
 
-    public static function composerOutdatedCommandProvider()
+    /**
+     * @return array<string, array{string, bool, string[]}>
+     */
+    public static function composerOutdatedCommandProvider() : array
     {
         return [
             'patch and direct' => [

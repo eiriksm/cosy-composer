@@ -2,7 +2,6 @@
 
 namespace eiriksm\CosyComposer;
 
-use eiriksm\CosyComposer\Exceptions\ChdirException;
 use eiriksm\CosyComposer\Exceptions\GitCloneException;
 use eiriksm\CosyComposer\Exceptions\OutsideProcessingHoursException;
 use eiriksm\CosyComposer\Exceptions\PullRequestNotOpenException;
@@ -651,9 +650,9 @@ class CosyComposer
                 $this->log($this->getLastStdErr());
                 throw new GitCloneException('Problem with git clone of the config branch. Exit code was ' . $clone_result);
             }
-            if (!$this->chdir($this->composerJsonDir)) {
-                throw new ChdirException('Problem with changing dir to the clone dir of the config branch.');
-            }
+            // The LocalFilesystemAdapter from getLocalAdapterForTempDir() has
+            // already created the directory, so changing to it can not fail.
+            $this->chdir($this->composerJsonDir);
         }
         $this->composerGetter = new ComposerFileGetter($local_adapter);
         if (!$this->composerGetter->hasComposerFile()) {

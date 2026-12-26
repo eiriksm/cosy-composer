@@ -68,6 +68,9 @@ class NativeComposerChecker extends SecurityChecker
         return $backwards_compatible_result;
     }
 
+    /**
+     * @param string[] $command
+     */
     protected function getProcess(array $command)
     {
         $env = [

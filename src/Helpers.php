@@ -31,6 +31,9 @@ class Helpers
         return self::createBranchNameFromNameAndConfig($name, $rule_config);
     }
 
+    /**
+     * @return string[]
+     */
     public static function createComposerOutdatedCommandFromConfig(Config $config, bool $direct_only = false) : array
     {
         $composer_outdated_command = [

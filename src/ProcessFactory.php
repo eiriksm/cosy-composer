@@ -9,10 +9,14 @@ class ProcessFactory implements ProcessFactoryInterface
 {
 
     /**
-     * @var array
+     * @var array<string, mixed>|null
      */
     protected $env;
 
+    /**
+     * @param string[] $command
+     * @param array<string, mixed>|null $env
+     */
     public function getProcess(array $command, ?string $cwd = null, ?array $env = null, $input = null, ?float $timeout = 60)
     {
         if (!$cwd) {
@@ -23,7 +27,7 @@ class ProcessFactory implements ProcessFactoryInterface
     }
 
     /**
-     * @return array
+     * @return array<string, mixed>
      */
     public function getEnv()
     {

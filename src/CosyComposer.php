@@ -117,6 +117,14 @@ class CosyComposer
     private $isPrivate = false;
 
     /**
+     * The directory of the composer executable that ALTERNATE_COMPOSER_PATH
+     * replaces during a run.
+     *
+     * @var string
+     */
+    protected $composerBinDir = '/usr/local/bin';
+
+    /**
      * @var SecurityCheckerFactory
      */
     private $checkerFactory;
@@ -593,17 +601,18 @@ class CosyComposer
         // Support an alternate composer version based on env var.
         if (!empty($_ENV['ALTERNATE_COMPOSER_PATH'])) {
             $allow_list = [
-                '/usr/local/bin/composer22',
+                $this->composerBinDir . '/composer22',
             ];
             if (!in_array($_ENV['ALTERNATE_COMPOSER_PATH'], $allow_list)) {
                 throw new \InvalidArgumentException('The alternate composer path is not allowed');
             }
             $this->log('Trying to use composer from ' . $_ENV['ALTERNATE_COMPOSER_PATH']);
-            if (file_exists('/usr/local/bin/composer')) {
-                rename('/usr/local/bin/composer', '/usr/local/bin/composer.bak');
+            $composer_path = $this->composerBinDir . '/composer';
+            if (file_exists($composer_path)) {
+                rename($composer_path, $composer_path . '.bak');
             }
-            copy($_ENV['ALTERNATE_COMPOSER_PATH'], '/usr/local/bin/composer');
-            chmod('/usr/local/bin/composer', 0755);
+            copy($_ENV['ALTERNATE_COMPOSER_PATH'], $composer_path);
+            chmod($composer_path, 0755);
         }
         // Try to get the php version as well.
         $this->execCommand(['php', '--version']);
@@ -1461,8 +1470,9 @@ class CosyComposer
         $this->chdir('/tmp');
         $this->log('Cleaning up after update check.');
         $this->execCommand(['rm', '-rf', $this->tmpDir], false, 300);
-        if (file_exists('/usr/local/bin/composer.bak')) {
-            rename('/usr/local/bin/composer.bak', '/usr/local/bin/composer');
+        $composer_path = $this->composerBinDir . '/composer';
+        if (file_exists($composer_path . '.bak')) {
+            rename($composer_path . '.bak', $composer_path);
         }
     }
 

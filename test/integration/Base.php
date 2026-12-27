@@ -10,7 +10,6 @@ use eiriksm\CosyComposerTest\GetCosyTrait;
 use eiriksm\CosyComposerTest\GetExecuterTrait;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Symfony\Component\Console\Input\InputDefinition;
 use Violinist\Slug\Slug;
 
 abstract class Base extends TestCase
@@ -146,18 +145,6 @@ abstract class Base extends TestCase
     {
         mkdir($directory);
         $c->setTmpDir($directory);
-    }
-
-    /**
-     * @return InputDefinition&MockObject
-     */
-    protected function getMockDefinition() : MockObject
-    {
-        // Create a mock app, that can respond to things.
-        $mock_definition = $this->createMock(InputDefinition::class);
-        $mock_definition->method('getOptions')
-            ->willReturn([]);
-        return $mock_definition;
     }
 
     protected function getMockProvider()

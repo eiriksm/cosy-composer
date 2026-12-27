@@ -8,7 +8,9 @@ use eiriksm\CosyComposer\Helpers;
 use eiriksm\CosyComposerTest\GetCosyTrait;
 use eiriksm\CosyComposerTest\GetExecuterTrait;
 use PHPUnit\Framework\TestCase;
+use Psr\Http\Client\ClientInterface;
 use Psr\Log\LoggerInterface;
+use Violinist\ProjectData\ProjectData;
 
 class CosyComposerUnitTest extends TestCase
 {
@@ -163,5 +165,46 @@ class CosyComposerUnitTest extends TestCase
             ['0', false],
             ['derp', true],
         ];
+    }
+
+    public function testGetHttpClientCreatesDefaultClient() : void
+    {
+        $c = new CosyComposer($this->createMock(CommandExecuter::class));
+        $client = $c->getHttpClient();
+        self::assertInstanceOf(ClientInterface::class, $client);
+        // The same client should be used every time.
+        self::assertSame($client, $c->getHttpClient());
+    }
+
+    public function testGetOutputWithOtherLogger() : void
+    {
+        $c = $this->getMockCosy();
+        $c->setLogger($this->createMock(LoggerInterface::class));
+        self::assertEquals([], $c->getOutput());
+    }
+
+    public function testGetLocalAdapterForTempDirUsesProjectComposerJsonDir() : void
+    {
+        $dir = sprintf('%s/%s', sys_get_temp_dir(), uniqid('violinist-test-', true));
+        $c = $this->getMockCosy();
+        $project = new ProjectData();
+        $project->setComposerJsonDir('sub/dir');
+        $c->setProject($project);
+        $c->getLocalAdapterForTempDir($dir);
+        self::assertEquals($dir, $c->getTmpDir());
+        // The adapter creates the composer.json directory inside the temp dir.
+        self::assertDirectoryExists($dir . '/sub/dir');
+        rmdir($dir . '/sub/dir');
+        rmdir($dir . '/sub');
+        rmdir($dir);
+    }
+
+    public function testChdirToMissingDirectory() : void
+    {
+        $c = $this->getMockCosy();
+        $method = new \ReflectionMethod($c, 'chdir');
+        $method->setAccessible(true);
+        self::assertFalse($method->invoke($c, '/this/directory/does/not/exist'));
+        self::assertNotEquals('/this/directory/does/not/exist', $c->getCwd());
     }
 }

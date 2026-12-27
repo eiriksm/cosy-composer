@@ -8,7 +8,10 @@ use Violinist\Slug\Slug;
 
 class GroupsPrExistsTest extends ComposerUpdateIntegrationBase
 {
-    private $prsUpdated = [];
+    /**
+     * @var array<int, bool>
+     */
+    private array $prsUpdated = [];
     protected ?string $composerAssetFiles = 'composer-group-contrib-and-core';
     protected $updateJson = '{
     "installed": [

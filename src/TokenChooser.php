@@ -6,9 +6,12 @@ use function peterpostmann\uri\parse_uri;
 
 class TokenChooser
 {
-    private $url;
-    private $token;
-    private $otherTokens = [];
+    private string $url;
+    private ?string $token = null;
+    /**
+     * @var array<string, string>
+     */
+    private array $otherTokens = [];
 
     /**
      * @param array<string, string> $other_tokens

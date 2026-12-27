@@ -26,7 +26,7 @@ class PublicGithubWrapper extends Github
      */
     private $project;
 
-    private $httpClient;
+    private ?HttpClient $httpClient = null;
 
     /**
      * @param string $userToken

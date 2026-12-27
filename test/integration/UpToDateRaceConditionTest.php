@@ -11,8 +11,8 @@ class UpToDateRaceConditionTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.0.2';
     protected ?string $packageForUpdateOutput = 'psr/log';
 
-    private $hasPushed = false;
-    private $prsNamedCount = 0;
+    private bool $hasPushed = false;
+    private int $prsNamedCount = 0;
 
     public function testUpdatesRunButErrorPushing() : void
     {

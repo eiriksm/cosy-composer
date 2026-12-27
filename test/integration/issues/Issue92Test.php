@@ -16,8 +16,8 @@ class Issue92Test extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForFromUpdateOutput = '1.0.0';
     protected ?string $packageVersionForToUpdateOutput = '1.0.2';
     protected ?string $composerAssetFiles = 'composer-psr-log';
-    protected $called = false;
-    protected $errorOutput = '';
+    protected bool $called = false;
+    protected string $errorOutput = '';
 
     public function testIssue92() : void
     {

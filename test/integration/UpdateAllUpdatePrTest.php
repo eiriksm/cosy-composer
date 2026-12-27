@@ -11,7 +11,10 @@ use Violinist\Slug\Slug;
 class UpdateAllUpdatePrTest extends UpdateAllBase
 {
     protected $composerJson = 'composer.allow_all_assignees.json';
-    protected $prParams = [];
+    /**
+     * @var array<string, mixed>
+     */
+    protected array $prParams = [];
 
     /**
      * @dataProvider exceptionDataProvider

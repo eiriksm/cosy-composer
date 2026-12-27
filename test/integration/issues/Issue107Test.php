@@ -19,7 +19,7 @@ class Issue107Test extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForToUpdateOutput = '1.0.2';
     protected ?string $composerAssetFiles = 'composer-psr-log';
 
-    protected $checkedOutAfterCommitError = false;
+    protected bool $checkedOutAfterCommitError = false;
 
     public function testCheckoutAfterCommitError() : void
     {

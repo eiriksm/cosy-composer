@@ -15,14 +15,29 @@ abstract class ComposerUpdateIntegrationBase extends Base
 
     protected ?string $composerAssetFiles = null;
 
+    /**
+     * @var string
+     */
     protected $fakePrUrl = 'http://example.com/pr';
 
+    /**
+     * @var bool
+     */
     protected $checkPrUrl = false;
 
+    /**
+     * @var array<string, mixed>
+     */
     protected $prParams = [];
 
+    /**
+     * @var array<int, array<string, mixed>>
+     */
     protected $prParamsArray = [];
 
+    /**
+     * @var bool
+     */
     protected $hasAutoMerge = false;
 
     /**

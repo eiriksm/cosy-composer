@@ -4,8 +4,8 @@ namespace eiriksm\CosyComposerTest\integration;
 
 class UpdateConcurrentTwoInConfigBranchTest extends UpdateConcurrentTwoTest
 {
-    private $configBranchCloneDir;
-    private $hasCheckedOutFirst = false;
+    private ?string $configBranchCloneDir = null;
+    private bool $hasCheckedOutFirst = false;
     private int $concurrentUpdatesLimit = 1;
     /** @var array<int, string> */
     private $bypassPackages = [];

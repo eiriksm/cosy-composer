@@ -8,9 +8,9 @@ namespace eiriksm\CosyComposerTest\integration;
 class AllowListTest extends ComposerUpdateIntegrationBase
 {
     protected ?string $composerAssetFiles = 'composer.allow';
-    protected $hasUpdatedPsrLog = false;
-    protected $hasUpdatedPsrCache = false;
-    protected $hasPatchOnly = false;
+    protected bool $hasUpdatedPsrLog = false;
+    protected bool $hasUpdatedPsrCache = false;
+    protected bool $hasPatchOnly = false;
     protected ?string $packageForUpdateOutput = 'psr/cache';
 
     public function testAllowList() : void

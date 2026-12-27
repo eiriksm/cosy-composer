@@ -12,10 +12,10 @@ class AuthExportTest extends ComposerUpdateIntegrationBase
     const FAKE_BITBUCKET_TOKEN = 'totally-bitty-bucket';
     const FAKE_GITLAB_TOKEN = 'this-is-gitlab-right-here';
 
-    private $hasExportedGithub = false;
-    private $hasExportedGitlab = false;
-    private $hasExportedBitbucket = false;
-    private $hasExportedGitlabSelfHosted = false;
+    private bool $hasExportedGithub = false;
+    private bool $hasExportedGitlab = false;
+    private bool $hasExportedBitbucket = false;
+    private bool $hasExportedGitlabSelfHosted = false;
 
     // Let's just reuse another asset file.
     protected ?string $composerAssetFiles = 'composer.allow';

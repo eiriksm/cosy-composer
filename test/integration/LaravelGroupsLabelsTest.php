@@ -33,7 +33,10 @@ class LaravelGroupsLabelsTest extends ComposerUpdateIntegrationBase
 }
 JSON;
 
-    private $labelsByHead = [];
+    /**
+     * @var array<string, string[]>
+     */
+    private array $labelsByHead = [];
 
     public function testGroupRulesApplyDifferentLabels() : void
     {

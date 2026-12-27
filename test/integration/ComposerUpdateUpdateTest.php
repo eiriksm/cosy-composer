@@ -13,7 +13,7 @@ use Violinist\Slug\Slug;
 
 class ComposerUpdateUpdateTest extends ComposerUpdateIntegrationBase
 {
-    protected $commandWeAreLookingForCalled = false;
+    protected bool $commandWeAreLookingForCalled = false;
 
     public function testUpdatesFoundButProviderDoesNotAuthenticate() : void
     {

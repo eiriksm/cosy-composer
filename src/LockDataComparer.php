@@ -7,7 +7,13 @@ use Violinist\ComposerLockData\ComposerLockData;
 
 class LockDataComparer
 {
+    /**
+     * @var ComposerLockData
+     */
     protected $beforeData;
+    /**
+     * @var ComposerLockData
+     */
     protected $afterData;
 
     public function __construct(\stdClass $before, \stdClass $after)

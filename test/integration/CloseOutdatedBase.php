@@ -10,7 +10,13 @@ use Violinist\Slug\Slug;
  */
 abstract class CloseOutdatedBase extends ComposerUpdateIntegrationBase
 {
+    /**
+     * @var int[]
+     */
     protected $closedPrs = [];
+    /**
+     * @var int[]
+     */
     protected $expectedClosedPrs = [];
 
     public function setUp() : void

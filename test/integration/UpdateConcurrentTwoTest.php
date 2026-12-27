@@ -9,6 +9,9 @@ use Violinist\SymfonyCloudSecurityChecker\SecurityChecker;
 
 class UpdateConcurrentTwoTest extends ComposerUpdateIntegrationBase
 {
+    /**
+     * @var string
+     */
     protected $sha;
     protected ?string $composerAssetFiles = 'composer.concurrent.two';
     protected string $psrCachePrTitle = 'Update psr/cache from 1.0.0 to 1.0.1';

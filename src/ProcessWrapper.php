@@ -6,6 +6,9 @@ use Symfony\Component\Process\Process;
 
 class ProcessWrapper extends Process
 {
+    /**
+     * @var int|null
+     */
     protected $ourExitCode;
 
     /**
@@ -13,6 +16,9 @@ class ProcessWrapper extends Process
      */
     protected $executor;
 
+    /**
+     * @var string[]
+     */
     protected $line;
 
     /**

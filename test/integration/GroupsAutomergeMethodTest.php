@@ -27,7 +27,10 @@ class GroupsAutomergeMethodTest extends ComposerUpdateIntegrationBase
 JSON;
     protected $hasAutoMerge = true;
 
-    private $autoMergeMethodsByHead = [];
+    /**
+     * @var array<string, string>
+     */
+    private array $autoMergeMethodsByHead = [];
 
     public function testGroupRulesApplyDifferentAutoMergeMethods() : void
     {

@@ -10,8 +10,14 @@ class CosyComposerHelperUnitTest extends TestCase
 
     const TEMP_DIR_NAME = 'my-completely-unique-test-dir';
 
-    private $filesToUnlink = [];
-    private $dirsToUnlink = [];
+    /**
+     * @var string[]
+     */
+    private array $filesToUnlink = [];
+    /**
+     * @var string[]
+     */
+    private array $dirsToUnlink = [];
 
     public function setUp(): void
     {

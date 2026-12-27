@@ -10,7 +10,7 @@ class Issue145Test extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForFromUpdateOutput = '1.0.0';
     protected ?string $packageVersionForToUpdateOutput = '1.1.3';
     protected ?string $composerAssetFiles = 'composer145';
-    private $numberOfIstalls = 0;
+    private int $numberOfIstalls = 0;
 
     public function testIssue145() : void
     {

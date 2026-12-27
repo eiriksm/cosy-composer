@@ -10,7 +10,6 @@ class AllowListDirectTestNoOtherAllowListTest extends ComposerUpdateIntegrationB
     protected ?string $composerAssetFiles = 'composer.always_allow_direct_dependencies_no_other_allow';
     protected $hasUpdatedConsole = false;
     protected $hasUpdatedString = false;
-    protected $usesDirect = false;
     protected ?string $packageForUpdateOutput = 'psr/cache';
 
     public function testAllowList() : void

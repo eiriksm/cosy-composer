@@ -8,7 +8,6 @@ class UpdateIndirectTwoAncestorsTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForFromUpdateOutput = '1.1.1';
     protected ?string $packageVersionForToUpdateOutput = '1.1.2';
     protected ?string $composerAssetFiles = 'composer.indirect.multi_ancestors';
-    protected $usesDirect = false;
     protected $checkPrUrl = true;
 
     public function testUpdateIndirectSeveral() : void

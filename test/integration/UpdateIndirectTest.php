@@ -8,7 +8,6 @@ class UpdateIndirectTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForFromUpdateOutput = 'v1.23.0';
     protected ?string $packageVersionForToUpdateOutput = 'v1.24.0';
     protected ?string $composerAssetFiles = 'composer.indirect';
-    protected $usesDirect = false;
     protected $checkPrUrl = true;
 
     public function testUpdateIndirect() : void

@@ -11,14 +11,11 @@ use Violinist\SymfonyCloudSecurityChecker\SecurityChecker;
 class AutomergeUpdateAllSecTest extends AutoMergeBase
 {
     protected ?string $composerAssetFiles = 'composer.automerge_update_all_sec';
-    protected $hasUpdatedPsrLog = false;
-    protected $hasUpdatedPsrCache = false;
     protected ?string $packageForUpdateOutput = 'psr/log';
     protected ?string $packageVersionForFromUpdateOutput = '1.1.3';
     protected ?string $packageVersionForToUpdateOutput = '1.1.4';
     protected $hasAutoMerge = true;
     protected $checkPrUrl = true;
-    protected $usesDirect = false;
 
     public function setUp() : void
     {

@@ -1331,11 +1331,6 @@ parameters:
 			path: test/integration/AllowListDirectDevTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectDevTest\\:\\:\\$usesDirect has no type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListDirectDevTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTest\\:\\:createUpdateJsonFromData\\(\\) has parameter \\$new_version with no type specified\\.$#"
 			count: 1
 			path: test/integration/AllowListDirectTest.php
@@ -1361,11 +1356,6 @@ parameters:
 			path: test/integration/AllowListDirectTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTest\\:\\:\\$usesDirect has no type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListDirectTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTestNoOtherAllowListTest\\:\\:createUpdateJsonFromData\\(\\) has parameter \\$new_version with no type specified\\.$#"
 			count: 1
 			path: test/integration/AllowListDirectTestNoOtherAllowListTest.php
@@ -1387,11 +1377,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTestNoOtherAllowListTest\\:\\:\\$hasUpdatedString has no type specified\\.$#"
-			count: 1
-			path: test/integration/AllowListDirectTestNoOtherAllowListTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AllowListDirectTestNoOtherAllowListTest\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/AllowListDirectTestNoOtherAllowListTest.php
 
@@ -1481,32 +1466,12 @@ parameters:
 			path: test/integration/AutomergeMethodTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeMethodTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeMethodTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeMethodTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeMethodTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityNoUpdateTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeSecurityNoUpdateTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityNoUpdateTest\\:\\:\\$hasAutoMerge has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeSecurityNoUpdateTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityNoUpdateTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeSecurityNoUpdateTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityNoUpdateTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeSecurityNoUpdateTest.php
 
@@ -1521,32 +1486,12 @@ parameters:
 			path: test/integration/AutomergeSecurityUpdateTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityUpdateTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeSecurityUpdateTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeSecurityUpdateTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeSecurityUpdateTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeTest\\:\\:\\$hasAutoMerge has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeTest.php
 
@@ -1561,21 +1506,6 @@ parameters:
 			path: test/integration/AutomergeUpdateAllSecNoUpdateTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecNoUpdateTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllSecNoUpdateTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecNoUpdateTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllSecNoUpdateTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecNoUpdateTest\\:\\:\\$usesDirect has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllSecNoUpdateTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeUpdateAllSecTest.php
@@ -1586,42 +1516,12 @@ parameters:
 			path: test/integration/AutomergeUpdateAllSecTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllSecTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllSecTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllSecTest\\:\\:\\$usesDirect has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllSecTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeUpdateAllTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllTest\\:\\:\\$hasAutoMerge has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
-			count: 1
-			path: test/integration/AutomergeUpdateAllTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\AutomergeUpdateAllTest\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/AutomergeUpdateAllTest.php
 
@@ -1742,11 +1642,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:\\$updateJson has no type specified\\.$#"
-			count: 1
-			path: test/integration/Base.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\Base\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/Base.php
 
@@ -2036,11 +1931,6 @@ parameters:
 			path: test/integration/DefaultBranchTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\DevDepsRemovedIndirectTest\\:\\:\\$usesDirect has no type specified\\.$#"
-			count: 1
-			path: test/integration/DevDepsRemovedIndirectTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\DrupalContribAndCoreWithAssigneesTest\\:\\:\\$updateJson has no type specified\\.$#"
 			count: 1
 			path: test/integration/DrupalContribAndCoreWithAssigneesTest.php
@@ -2276,16 +2166,6 @@ parameters:
 			path: test/integration/LabelsNoUpdateTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsNoUpdateTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/LabelsNoUpdateTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsNoUpdateTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
-			count: 1
-			path: test/integration/LabelsNoUpdateTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsTest\\:\\:testLabels\\(\\) has parameter \\$should_have_updated with no type specified\\.$#"
 			count: 1
 			path: test/integration/LabelsTest.php
@@ -2297,16 +2177,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsTest\\:\\:\\$expectedLabelAdding has no type specified\\.$#"
-			count: 1
-			path: test/integration/LabelsTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/LabelsTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LabelsTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
 			count: 1
 			path: test/integration/LabelsTest.php
 
@@ -2417,11 +2287,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBase\\:\\:\\$foundCommit has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateAllBase.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateAllBase\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateAllBase.php
 
@@ -2556,17 +2421,7 @@ parameters:
 			path: test/integration/UpdateIndirectActualProjectTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectActualProjectTest\\:\\:\\$usesDirect has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectActualProjectTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectButHasDirectTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectButHasDirectTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectButHasDirectTest\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectButHasDirectTest.php
 
@@ -2576,27 +2431,12 @@ parameters:
 			path: test/integration/UpdateIndirectSecondLevelTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectSecondLevelTest\\:\\:\\$usesDirect has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectSecondLevelTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectTest.php
 
 		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTest\\:\\:\\$usesDirect has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTwoAncestorsTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectTwoAncestorsTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectTwoAncestorsTest\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectTwoAncestorsTest.php
 
@@ -2617,21 +2457,6 @@ parameters:
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectWithDirectTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectWithDirectTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectWithDirectTest\\:\\:\\$hasUpdatedPsrCache has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectWithDirectTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectWithDirectTest\\:\\:\\$hasUpdatedPsrLog has no type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateIndirectWithDirectTest.php
-
-		-
-			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateIndirectWithDirectTest\\:\\:\\$usesDirect has no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateIndirectWithDirectTest.php
 

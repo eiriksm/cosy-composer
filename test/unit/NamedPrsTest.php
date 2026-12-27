@@ -50,6 +50,20 @@ update_data:
         self::assertContains('psr/cache', $known);
     }
 
+    public function testFromCommitWithInvalidYaml() : void
+    {
+        $commit_message = 'Update psr/log
+
+------
+update_data: [this is not valid yaml';
+        $named_prs = new NamedPrs();
+        $named_prs->addFromCommit($commit_message, [
+            'number' => 123,
+        ]);
+        self::assertEquals([], $named_prs->getKnownPackageNames());
+        self::assertEquals([], $named_prs->getPrsFromPackage('psr/log'));
+    }
+
     public function testGroupFromCommit() : void
     {
         $commit_message = 'Update group my-group
@@ -73,5 +87,28 @@ update_data:
         // Group PRs should not be treated as PRs for a single package.
         self::assertEquals([], $named_prs->getKnownPackageNames());
         self::assertArrayHasKey('my-group-branch', $named_prs->getAllPrsNamed());
+    }
+
+    public function testGroupFromCommitWithoutPackages() : void
+    {
+        $commit_message = 'Update group my-group
+
+------
+violinist_metadata:
+    source: violinist
+    type: group
+update_data:
+    - { from: 1.0.0, to: 1.1.0 }
+    - { package: [vendor/package-a], from: 2.0.0, to: 2.0.1 }';
+        $named_prs = new NamedPrs();
+        $named_prs->addFromCommit($commit_message, [
+            'number' => 123,
+            'head' => ['ref' => 'my-group-branch'],
+        ]);
+        // Without a package name in the update data, there is nothing to know
+        // the group PR by.
+        self::assertEquals([], $named_prs->getKnownGroupPrs());
+        // It is still not treated as a PR for a single package.
+        self::assertEquals([], $named_prs->getKnownPackageNames());
     }
 }

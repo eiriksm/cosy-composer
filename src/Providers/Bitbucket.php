@@ -119,6 +119,7 @@ class Bitbucket extends AbstractProvider implements LoggerAwareInterface
                 'number' => $pr["id"],
                 'title' => $pr["title"],
                 'body' => !empty($pr['description']) ? $pr['description'] : '',
+                'created_at' => $pr["created_on"] ?? null,
                 'user' => [
                     'login' => !empty($pr["author"]["uuid"]) ? $pr["author"]["uuid"] : null,
                 ],

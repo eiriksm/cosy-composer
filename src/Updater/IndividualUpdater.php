@@ -885,7 +885,14 @@ class IndividualUpdater extends BaseUpdater
                     return;
                 }
             }
-            $this->commitFilesForPackage($list_item, $config, $is_require_dev);
+            // The age that maximum_update_request_age checks counts from the
+            // first update request for the package, also when this one
+            // replaces it. So record when the open ones were first opened.
+            $open_since = null;
+            if ($global_config->getNumberOfAllowedPrs() && $config->getMaximumUpdateRequestAge() !== '') {
+                $open_since = $prs_named->getOpenSinceForPackage($package_name);
+            }
+            $this->commitFilesForPackage($list_item, $config, $is_require_dev, $open_since);
             $this->runAuthExport($hostname);
             $this->pushCode($branch_name, $default_base, $lock_file_contents, $default_branch, $is_missing_update, $target_branch);
             $pullRequest = $this->createPullrequest($pr_params);

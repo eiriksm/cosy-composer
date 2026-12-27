@@ -1211,8 +1211,6 @@ class CosyComposer
     {
         if (!$this->prParamsCreator instanceof PrParamsCreator) {
             $this->prParamsCreator = new PrParamsCreator($this->messageFactory, $this->project);
-            $this->prParamsCreator->setAssigneesAllowed($this->assigneesAllowed);
-            $this->prParamsCreator->setLogger($this->getLogger());
         }
         return $this->prParamsCreator;
     }

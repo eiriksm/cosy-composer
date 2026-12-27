@@ -33,4 +33,40 @@ class UpdateAllAssigneesTest extends UpdateAllBase
         $this->cosy->run();
         self::assertEquals($found_assignees, true);
     }
+
+    /**
+     * Test the assignees when the project has no agency or enterprise role.
+     *
+     * @param string[] $expected_assignees
+     *
+     * @dataProvider assigneesProvider
+     */
+    public function testUpdateAllAssigneesProgrammatic(bool $setting, array $expected_assignees) : void
+    {
+        $this->cosy->setAssigneesAllowed($setting);
+        $assignees = null;
+        $this->getMockProvider()->method('createPullRequest')
+            ->willReturnCallback(function ($slug, $pr_params) use (&$assignees) {
+                $assignees = $pr_params['assignees'];
+                return [
+                    'html_url' => 'https://example.com/pr/1',
+                ];
+            });
+        $this->cosy->run();
+        self::assertFalse($this->findMessage('Caught exception while running update all', $this->cosy));
+        self::assertSame($expected_assignees, $assignees);
+        $ignored_message = $this->findMessage('Configuration was detected for assignees, but will be ignored', $this->cosy);
+        self::assertSame(!$setting, (bool) $ignored_message);
+    }
+
+    /**
+     * @return array<string, array{bool, string[]}>
+     */
+    public static function assigneesProvider() : array
+    {
+        return [
+            'allowed' => [true, ['user1', 'user2']],
+            'not allowed' => [false, []],
+        ];
+    }
 }

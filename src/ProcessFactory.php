@@ -16,6 +16,7 @@ class ProcessFactory implements ProcessFactoryInterface
     /**
      * @param string[] $command
      * @param array<string, mixed>|null $env
+     * @param mixed $input
      */
     public function getProcess(array $command, ?string $cwd = null, ?array $env = null, $input = null, ?float $timeout = 60)
     {

@@ -5,7 +5,7 @@ namespace eiriksm\CosyComposerTest\integration;
 class BlockListFromExtendTest extends BlockListTest
 {
 
-    protected function massageComposerJson(&$composer_contents) : void
+    protected function massageComposerJson(string &$composer_contents) : void
     {
         $new_contents = (object) [];
         parent::massageComposerJson($composer_contents);

@@ -21,11 +21,14 @@ class FakeGitlab extends Gitlab
         return $this->fakeClient;
     }
 
-    public function getdefaultBranch($slug) : string
+    public function getdefaultBranch(Slug $slug) : string
     {
         return 'main';
     }
 
+    /**
+     * @param string $default_branch
+     */
     public function getDefaultBase(Slug $slug, $default_branch) : string
     {
         return 'abab';

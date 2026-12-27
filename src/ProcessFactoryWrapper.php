@@ -30,6 +30,7 @@ class ProcessFactoryWrapper implements ProcessFactoryInterface
      *
      * @param string[] $command
      * @param array<string, mixed>|null $env
+     * @param mixed $input
      *
      * @return \Symfony\Component\Process\Process
      */

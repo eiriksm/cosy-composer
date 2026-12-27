@@ -65,6 +65,10 @@ class Helpers
 
     /**
      * Helper to create branch name.
+     *
+     * @param \stdClass $item
+     * @param bool $one_per_package
+     * @param Config|null $config
      */
     public static function createBranchName($item, $one_per_package = false, $config = null) : string
     {
@@ -99,6 +103,12 @@ class Helpers
         return self::COMMIT_MESSAGE_SEPARATOR;
     }
 
+    /**
+     * @param string $package
+     * @param string $version_from
+     * @param string $version_to
+     * @param Config|null $config
+     */
     public static function createBranchNameFromVersions($package, $version_from, $version_to, $config = null) : string
     {
         $item_string = sprintf('%s%s%s', $package, $version_from, $version_to);
@@ -112,6 +122,11 @@ class Helpers
         return $prefix.$result;
     }
 
+    /**
+     * @param \stdClass $cdata
+     * @param string $name
+     * @param string|null $tmp_dir
+     */
     public static function getComposerJsonName($cdata, $name, $tmp_dir) : string
     {
         if (!empty($cdata->{'require-dev'}->{$name})) {
@@ -230,6 +245,10 @@ class Helpers
         return null;
     }
 
+    /**
+     * @param string $branch_name
+     * @param array<string, mixed> $pr_params
+     */
     public static function shouldUpdatePr($branch_name, $pr_params, NamedPrs $prs_named_obj) : bool
     {
         $prs_named = $prs_named_obj->getAllPrsNamed();
@@ -279,6 +298,10 @@ class Helpers
         return true;
     }
 
+    /**
+     * @param array<string, mixed> $pullRequest
+     * @param bool $security_update
+     */
     public static function handleAutoMerge(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false) : void
     {
         if ($config->shouldAutoMerge($security_update)) {
@@ -307,6 +330,10 @@ class Helpers
         return false;
     }
 
+    /**
+     * @param array<string, mixed> $pullRequest
+     * @param bool $security_update
+     */
     public static function handleLabels(ProviderInterface $client, LoggerInterface $logger, Slug $slug, Config $config, $pullRequest, $security_update = false) : void
     {
         $labels = $config->getLabels();

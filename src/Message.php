@@ -55,6 +55,9 @@ class Message implements \Stringable
 
     /**
      * Message constructor.
+     *
+     * @param string $message
+     * @param string $type
      */
     public function __construct($message, $type = self::MESSAGE)
     {

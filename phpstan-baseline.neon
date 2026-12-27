@@ -366,17 +366,7 @@ parameters:
 			path: src/NativeComposerChecker.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\NativeComposerChecker\\:\\:getProcess\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: src/NativeComposerChecker.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:cleanupBody\\(\\) has parameter \\$body with no type specified\\.$#"
-			count: 1
-			path: src/PrParamsCreator.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposer\\\\PrParamsCreator\\:\\:createBody\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: src/PrParamsCreator.php
 
@@ -1791,16 +1781,6 @@ parameters:
 			path: test/integration/BranchPrefixOnePerTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest.php
-
-		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\BranchPrefixOnePerUnexpectedUpdateTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
 			count: 1
 			path: test/integration/BranchPrefixOnePerUnexpectedUpdateTest.php
@@ -2216,11 +2196,6 @@ parameters:
 			path: test/integration/GroupsForDrupalCoreAndContribTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsPrExistsGitlabTest\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/GroupsPrExistsGitlabTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\GroupsPrExistsTest\\:\\:createPullRequest\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/integration/GroupsPrExistsTest.php
@@ -2319,26 +2294,6 @@ parameters:
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\LaravelGroupsLabelsTest\\:\\:\\$updateJson has no type specified\\.$#"
 			count: 1
 			path: test/integration/LaravelGroupsLabelsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NativeCheckerTest\\:\\:testNativeChecker\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NativeCheckerTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NativeCheckerTest\\:\\:testNativeCheckerAbandonedMessage\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NativeCheckerTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NativeCheckerTest\\:\\:testNativeCheckerBadJson\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NativeCheckerTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\NativeCheckerTest\\:\\:testNativeCheckerEmptyOutput\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/NativeCheckerTest.php
 
 		-
 			message: "#^Property eiriksm\\\\CosyComposerTest\\\\integration\\\\NotUpdateDevDepsTest\\:\\:\\$checkPrUrl has no type specified\\.$#"
@@ -2529,11 +2484,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateExistingWithAssigneesTest\\:\\:testPrUpdatedWhenConflict\\(\\) has parameter \\$exception_class with no type specified\\.$#"
 			count: 1
 			path: test/integration/UpdateExistingWithAssigneesTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateGitlabAssigneesTest\\:\\:getMockProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/integration/UpdateGitlabAssigneesTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\integration\\\\UpdateGitlabAssigneesTest\\:\\:testPrUpdatedWhenConflict\\(\\) has parameter \\$exception_class with no type specified\\.$#"
@@ -2826,31 +2776,6 @@ parameters:
 			path: test/unit/CosyComposerUnitTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:branchNameProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/HelperTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:branchNameProviderGroup\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/HelperTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:composerOutdatedCommandProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/HelperTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:shouldUpdatePrProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/HelperTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:testBranchName\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/HelperTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:testBranchName\\(\\) has parameter \\$config with no type specified\\.$#"
 			count: 1
 			path: test/unit/HelperTest.php
@@ -2871,11 +2796,6 @@ parameters:
 			path: test/unit/HelperTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:testCreateComposerOutdatedCommandFromConfig\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/HelperTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:testCreateComposerOutdatedCommandFromConfig\\(\\) has parameter \\$direct with no type specified\\.$#"
 			count: 1
 			path: test/unit/HelperTest.php
@@ -2891,17 +2811,7 @@ parameters:
 			path: test/unit/HelperTest.php
 
 		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:testGroupBranch\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/HelperTest.php
-
-		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:testGroupBranch\\(\\) has parameter \\$expected with no type specified\\.$#"
-			count: 1
-			path: test/unit/HelperTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\HelperTest\\:\\:testShouldUpdatePr\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/HelperTest.php
 
@@ -2974,11 +2884,6 @@ parameters:
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\NamedPrsTest\\:\\:testGetKnownPackageNames\\(\\) has no return type specified\\.$#"
 			count: 1
 			path: test/unit/NamedPrsTest.php
-
-		-
-			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\PrParamsTest\\:\\:prParamsProvider\\(\\) has no return type specified\\.$#"
-			count: 1
-			path: test/unit/PrParamsTest.php
 
 		-
 			message: "#^Method eiriksm\\\\CosyComposerTest\\\\unit\\\\PrParamsTest\\:\\:testPrParams\\(\\) has parameter \\$expected with no type specified\\.$#"

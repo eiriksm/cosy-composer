@@ -202,7 +202,10 @@ Some other text here.';
         self::assertStringContainsString('https://github.com/vendor/package/releases/tag/1.0.1', $body);
     }
 
-    public static function prParamsProvider()
+    /**
+     * @return array<int, array{bool, Slug, Config, array<string, mixed>}>
+     */
+    public static function prParamsProvider() : array
     {
         return [
             [

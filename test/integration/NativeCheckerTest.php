@@ -13,7 +13,7 @@ class NativeCheckerTest extends ComposerUpdateIntegrationBase
     protected ?string $packageVersionForFromUpdateOutput = '10.2.1';
     protected ?string $packageVersionForToUpdateOutput = '10.2.2';
 
-    public function testNativeChecker()
+    public function testNativeChecker() : void
     {
         $native_checker = new NativeComposerChecker();
         $mock_process_factory = $this->createMock(ProcessFactoryInterface::class);
@@ -52,7 +52,7 @@ class NativeCheckerTest extends ComposerUpdateIntegrationBase
         self::assertEquals('[SECURITY] Update drupal/core-recommended from 10.2.1 to 10.2.2', $this->prParams["title"]);
     }
 
-    public function testNativeCheckerEmptyOutput()
+    public function testNativeCheckerEmptyOutput() : void
     {
         $native_checker = new NativeComposerChecker();
         $mock_process_factory = $this->createMock(ProcessFactoryInterface::class);
@@ -69,7 +69,7 @@ class NativeCheckerTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('No output from the composer audit command', $this->cosy);
     }
 
-    public function testNativeCheckerBadJson()
+    public function testNativeCheckerBadJson() : void
     {
         $native_checker = new NativeComposerChecker();
         $mock_process_factory = $this->createMock(ProcessFactoryInterface::class);
@@ -86,7 +86,7 @@ class NativeCheckerTest extends ComposerUpdateIntegrationBase
         $this->assertOutputContainsMessage('Invalid JSON found from parsing the security check data', $this->cosy);
     }
 
-    public function testNativeCheckerAbandonedMessage()
+    public function testNativeCheckerAbandonedMessage() : void
     {
         $native_checker = new NativeComposerChecker();
         $mock_process_factory = $this->createMock(ProcessFactoryInterface::class);

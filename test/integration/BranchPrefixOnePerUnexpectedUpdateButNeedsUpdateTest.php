@@ -25,7 +25,10 @@ class BranchPrefixOnePerUnexpectedUpdateButNeedsUpdateTest extends ComposerUpdat
         $this->assertOutputContainsMessage('Will try to update the PR based on settings.', $this->cosy);
     }
 
-    protected function createPullRequest(Slug $slug, array $params)
+    /**
+     * @return array<string, mixed>
+     */
+    protected function createPullRequest(Slug $slug, array $params) : array
     {
         throw new ValidationFailedException();
     }

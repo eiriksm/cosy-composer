@@ -25,7 +25,10 @@ class BranchPrefixOnePerUnexpectedUpdateButdoesNotNeedUpdateTest extends Compose
         $this->assertOutputContainsMessage('Skipping psr/log because a pull request already exists', $this->cosy);
     }
 
-    protected function createPullRequest(Slug $slug, array $params)
+    /**
+     * @return array<string, mixed>
+     */
+    protected function createPullRequest(Slug $slug, array $params) : array
     {
         throw new ValidationFailedException();
     }
